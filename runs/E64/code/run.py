@@ -1,4 +1,5 @@
 """沿用微调驱动，只有 28 个候选的 Val 完整时才进入正式 Test。"""
+import os
 import sys
 from pathlib import Path
 
@@ -10,6 +11,11 @@ STEPS = list(range(250, 7001, 250))
 
 
 class CompleteSweep(run.Job):
+    def sh(self, cmd, logname, gpu=True):
+        if os.environ.get("E64_RESERVED_GPU") == str(self.gpu) and "--eval-only" in sys.argv:
+            return run.run(cmd, self.ck / logname, self.env, self.gpu if gpu else None)
+        return super().sh(cmd, logname, gpu)
+
     def select_by_inlier_rate(self, ckpts, online):
         actual = [int(c.stem[5:]) for c in ckpts]
         if actual != STEPS:

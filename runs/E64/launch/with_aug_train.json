@@ -1,0 +1,2349 @@
+[
+ {
+  "start": "2026-12-01 11:06:00 +0800",
+  "end": "2026-12-01 11:08:23 +0800",
+  "status": "fail",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "500"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  }
+ },
+ {
+  "start": "2026-12-01 05:19:14 +0000",
+  "end": "2026-12-01 08:16:29 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "500"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 08:17:54 +0000",
+  "end": "2026-12-01 08:37:26 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "1000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 1000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_500.pt",
+    "sha256": "9d07f8bebf2c702b2e01dc3f5a191b43ece0c298356f3228490db8a835478a48"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 08:38:49 +0000",
+  "end": "2026-12-01 08:58:14 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "1500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 1500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1000.pt",
+    "sha256": "4032c407d8abd524386dec1e21c314826c3128fa1605912e33345e9a232ad5fd"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 08:59:15 +0000",
+  "end": "2026-12-01 09:18:28 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "2000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 2000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_1500.pt",
+    "sha256": "db2e2d19f684730ce9d83823ca4d7215908ba4ef08625253540cadd9e433a2e2"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 09:19:44 +0000",
+  "end": "2026-12-01 09:39:20 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "2500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 2500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2000.pt",
+    "sha256": "bcd562980fc2e913809b2a3f41956a81bc71b6c377265ea435d505c3a297714f"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 09:40:39 +0000",
+  "end": "2026-12-01 10:00:17 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "3000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 3000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_2500.pt",
+    "sha256": "145acb5f3a98ae9dfbccfe83042608d192fbfde354285d9216e344749defa150"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 10:01:32 +0000",
+  "end": "2026-12-01 10:21:05 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "3500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 3500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3000.pt",
+    "sha256": "86ec21e8a6307a3083060ec117afe02282470255a227555c424f8b2a0e1eb22f"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 10:22:24 +0000",
+  "end": "2026-12-01 10:42:05 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "4000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 4000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_3500.pt",
+    "sha256": "6a4d21e66c0a79111da87ecd96a15955c2863446b04f0d1690b31563ee43a088"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 10:43:22 +0000",
+  "end": "2026-12-01 11:02:52 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "4500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 4500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4000.pt",
+    "sha256": "1b8e2f213ca78b1fb5a342211bf9cc6f9bc03809bbf2ce429d452e317306113f"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 11:04:15 +0000",
+  "end": "2026-12-01 11:23:50 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "5000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 5000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_4500.pt",
+    "sha256": "647becb873af4c2aeaf89bf9462fcef947e86eee1fac8e324a2c69a0b8f2e667"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 11:25:03 +0000",
+  "end": "2026-12-01 11:44:33 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "5500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 5500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5000.pt",
+    "sha256": "141baaff368e1625c8e08638919729d6bb541eef280da45704d36cc3fc9ea439"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 11:45:54 +0000",
+  "end": "2026-12-01 12:05:11 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "6000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 6000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_5500.pt",
+    "sha256": "c997af94b63723a0e1ccc61556e0d05f179867af081759c360af8b51f55e13b1"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 12:06:29 +0000",
+  "end": "2026-12-01 12:25:51 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "6500",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6000.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6000.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 6500,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6000.pt",
+    "sha256": "39d928bf5cdaa03766392438baac836f613ea0ef77931874db0dbd260e9fa2de"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ },
+ {
+  "start": "2026-12-01 12:27:14 +0000",
+  "end": "2026-12-01 12:46:35 +0000",
+  "status": "ok",
+  "commit": "c505d0a251d5afbee332c12935ed1e2720638462",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "finetune.train",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/configs/with_aug.toml",
+   "--out",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug",
+   "--tb",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/tb/with_aug/scalars",
+   "--data",
+   "/remote-home/xufang/YGC/dataset/Moon-v2",
+   "--stop-at",
+   "7000",
+   "--resume",
+   "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6500.pt"
+  ],
+  "entry": "finetune.train",
+  "config_file": "runs/E64/configs/with_aug.toml",
+  "args": {
+   "model": {
+    "name": "roma",
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "native",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.05,
+    "refine_lr": 1.0,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false
+   },
+   "optim": {
+    "steps": 7000,
+    "batch": 4,
+    "lr": 5e-05,
+    "wd": 0.01,
+    "warmup": 0,
+    "warmup_start": 0.1,
+    "sched": "multistep",
+    "lr_min": 0.0,
+    "lr_milestones": [
+     6300
+    ],
+    "lr_gamma": 0.1,
+    "amp_growth_interval": 1000000,
+    "clip": 0.01,
+    "accum": 1,
+    "ema": 0.0
+   },
+   "run": {
+    "seed": 0,
+    "workers": 0,
+    "save_every": 250,
+    "rolling_checkpoint": false,
+    "save_at": [],
+    "save_zero": false,
+    "limit": 0,
+    "split": "train",
+    "select": "val_inlier_mean",
+    "log_update": false,
+    "stop_at": 0,
+    "save_optim": true,
+    "resume": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6500.pt",
+    "resume_epochs": true,
+    "segment_steps": 500,
+    "count_updates": true,
+    "eval_gpus": [],
+    "record_hashes": true,
+    "sweep": "all",
+    "halt_above": {},
+    "halt_below": {},
+    "save_on_halt": false,
+    "halt_window": 50,
+    "ddp": 0
+   },
+   "pseudo": {
+    "labels": "runs/E64/extra/labels.jsonl",
+    "top": 1.0,
+    "weight": 1.0,
+    "pair_weight": "",
+    "mask_fill": false,
+    "swap": 0.5,
+    "cls_soft": false,
+    "drop_top": 0.0,
+    "dense": "",
+    "dense_r": 8.0,
+    "dense_cert": 0.5,
+    "reg_tol": 0.0,
+    "fine_ramp": [],
+    "match_dir": "",
+    "match_r": 3.0,
+    "reg_loss": "robust",
+    "mixlap_w": 1.0,
+    "ema_target": 0.0,
+    "ema_alpha": 0.5,
+    "ema_ramp": [
+     2000,
+     4000
+    ]
+   },
+   "common": {
+    "shift": 32,
+    "flip": 0.5
+   }
+  },
+  "stop_at": 7000,
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0
+  },
+  "source_hashes": {
+   "weights": {
+    "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+    "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+   },
+   "labels": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/extra/labels.jsonl",
+    "sha256": "4358ccb291c2c84f819adda1fd3759b7945e3368524782b0c0a7a72e35d1bce9"
+   },
+   "resume": {
+    "path": "/remote-home/xufang/YGC/wt/roma-rl-316/runs/E64/ckpt/with_aug/ckpt_6500.pt",
+    "sha256": "15c12958ed287bec9608354d304ca7a39b290448aeff8ad4c3aa785dd8200be4"
+   }
+  },
+  "runtime_commit": "c505d0a251d5afbee332c12935ed1e2720638462"
+ }
+]

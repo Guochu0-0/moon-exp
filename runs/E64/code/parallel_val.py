@@ -11,11 +11,16 @@ from run import STEPS, run
 from workbench import launch
 
 R = run.REPO / "runs/E64"
+RELEASE = R / ".claims" / "release_eval_gpus"
+
+
+class GpuBusy(RuntimeError):
+    pass
 
 
 class Worker(run.Job):
     def sh(self, cmd, logname, gpu=True):
-        run.run(cmd, self.ck / logname, self.env, self.gpu if gpu else None)
+        run.run(cmd, self.ck / f"{self.worker}_{logname}", self.env, self.gpu if gpu else None)
 
 
 def query_gpu(gpu, fields):
@@ -32,7 +37,7 @@ def reserve(gpu):
         text=True, timeout=15,
     ).splitlines()
     if uuid in processes or int(memory) >= 100 or int(util):
-        raise RuntimeError(f"GPU {gpu} is occupied")
+        raise GpuBusy(f"GPU {gpu} is occupied")
     os.environ.update(CUDA_VISIBLE_DEVICES=gpu, CUDA_DEVICE_ORDER="PCI_BUS_ID")
     import torch
 
@@ -43,9 +48,37 @@ def reserve(gpu):
     return reservation
 
 
+def has_pending(method):
+    canonical = R / "sweep" / method
+    for step in STEPS:
+        name = f"step{step}"
+        if not any(path.exists() for path in (
+            canonical / "S" / "preds" / name,
+            canonical / "match" / name,
+            R / ".claims" / f"parallel_{method}_{step}",
+        )):
+            return True
+    return False
+
+
+def wait_and_reserve(gpu, method, wait):
+    while not RELEASE.exists():
+        if method and not has_pending(method):
+            print(f"all {method} candidates are scheduled", flush=True)
+            return None
+        try:
+            return reserve(gpu)
+        except GpuBusy:
+            if not wait:
+                raise
+            time.sleep(15)
+    return None
+
+
 def sweep(method, gpu, worker):
     config = run.C.load(R / "configs" / f"{method}.toml")
     job = Worker(R, method, config, gpu)
+    job.worker = worker
     run.validate_selection(config, job.version)
     canonical = job.sw
     raw = R / "raw" / worker
@@ -98,11 +131,14 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--method", choices=("with_aug", "no_aug"))
     action.add_argument("--after-pid", type=int)
+    parser.add_argument("--wait-for-idle", action="store_true")
     args = parser.parse_args()
     if args.after_pid:
-        while Path(f"/proc/{args.after_pid}").exists():
+        while not RELEASE.exists() and Path(f"/proc/{args.after_pid}").exists():
             time.sleep(2)
-    reservation = reserve(args.gpu)
+    reservation = wait_and_reserve(args.gpu, args.method, args.wait_for_idle)
+    if reservation is None:
+        return
     if args.method:
         launch.begin(R, args.worker, [sys.executable, *sys.argv],
                      entry="runs/E64/code/parallel_val.py")
@@ -114,8 +150,7 @@ def main():
         else:
             launch.end(R, args.worker, "ok")
     print(f"holding physical GPU {args.gpu} after evaluation", flush=True)
-    release = R / ".claims" / "release_eval_gpus"
-    while not release.exists():
+    while not RELEASE.exists():
         time.sleep(2)
     del reservation
 

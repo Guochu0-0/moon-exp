@@ -39,9 +39,20 @@ const pad = n => String(n).padStart(4, '0');
 // perturb：难版评测的扰动变体（<实验>/<变体>），SAR 底图套上它的已知 T，与 /api/pair 给出的检查点同一坐标系
 const imageURL = (exp, split, pair, kind, perturb) => `/img?${new URLSearchParams({ exp, split, pair, kind, ...(kind === 'sar' && perturb ? { perturb } : {}) })}`;
 const f2 = v => +v.toFixed(2);
+const transform = s => s?.H ? (s.fail ? null : s.H) : s?.A;
 
 // 仿射 A（光学 → SAR）的逆，写成 SVG matrix(a b c d e f)：把 SAR 坐标摆回光学坐标
 function inverse(A) {
+  if (A.length === 3) {
+    const [[a, b, c], [d, e, f], [g, h, i]] = A;
+    const p = e * i - f * h, q = c * h - b * i, r = b * f - c * e;
+    const s = f * g - d * i, t = a * i - c * g, u = c * d - a * f;
+    const v = d * h - e * g, w = b * g - a * h, z = a * e - b * d;
+    return { apply: (x, y) => {
+      const k = v * x + w * y + z;
+      return [(p * x + q * y + r) / k, (s * x + t * y + u) / k];
+    } };
+  }
   const [[a, b, c], [d, e, f]] = A, det = a * e - b * d;
   if (!det) return null;
   const p = e / det, q = -b / det, r = -d / det, s = a / det;
@@ -73,6 +84,7 @@ function arrows(cp, A, k) {
   let g = '';
   cp.opt.forEach(([ox, oy], i) => {
     const [ex, ey] = inv.apply(...cp.sar[i]), L = Math.hypot(ex - ox, ey - oy);
+    if (!Number.isFinite(L)) return;
     g += `<line class="arr" x1="${f2(ox)}" y1="${f2(oy)}" x2="${f2(ex)}" y2="${f2(ey)}"/>`;
     if (L > 4 * k) {
       const ux = (ex - ox) / L, uy = (ey - oy) / L, h = 7 * k, w = 4 * k;
@@ -238,9 +250,9 @@ export function mountVisual(isShown) {
     let d;
     try { d = await pairData(pair, false); } catch (err) { b.querySelector('.im').textContent = '读取失败'; return; }
     if (my !== ctxKey || !b.isConnected) return;
-    const [w, h] = d.size, m = d.method, k = w / 110;
+    const [w, h] = d.size, k = w / 110, matrix = transform(d.method);
     b.querySelector('.im').innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="${img(C.split, pair, 'opt')}" width="${w}" height="${h}"/>
-      ${m.A ? `<g class="ov">${arrows(d.checkpoints, m.A, k)}</g>` : ''}</svg>${m.A ? '' : `<span class="fail">失败</span>`}`;
+      ${matrix ? `<g class="ov">${arrows(d.checkpoints, matrix, k)}</g>` : ''}</svg>${matrix ? '' : `<span class="fail">失败</span>`}`;
   }
 
   // 散点：全图点击 = 以该处为中心放大 5 倍；放大后点点 = 选中，点空白 = 再放大 3 倍。
@@ -339,13 +351,13 @@ export function mountVisual(isShown) {
       ? `<span class="muted">conf 全部为 ${[...new Set(flat)].join(' / ')}，按分位数过滤不起作用</span>` : '';
     const caveats = point ? sides.filter(s => s.caveat).map(s => `<p class="caveat">${esc(s.label)}：${esc(s.caveat)}</p>`).join('') : '';
     const sideLabel = s => unlabelled() ? `内点率 ${rateText(s.inlier_rate)}${s.fail ? `（${esc(s.fail)}）` : ''}`
-      : s.A ? `误差 ${errTxt(s.error)} px` : `估计失败（${esc(s.fail)}）`;
+      : transform(s) ? `误差 ${errTxt(s.error)} px` : `估计失败（${esc(s.fail)}）`;
     const panes = V.view === 'raw'
       ? pane(d, null, '光学', '', 'opt') + pane(d, null, 'SAR', '', 'sar')
       : sides.map(s => pane(d, s, esc(s.label), sideLabel(s), V.view)).join('');
     const cap = {
-      swipe: '左侧为光学，右侧为按估计仿射变换到光学坐标系的 SAR；拖动下方滑杆改变分界位置。估计失败的一侧只显示光学原图。',
-      resid: '光学原图上标出检查点（黄圈）与残差：红色箭头从检查点指向其 SAR 真值经估计仿射变回光学坐标后的位置，按原尺寸绘制。',
+      swipe: '左侧为光学，右侧为配准到光学坐标系的 SAR。拖动下方滑杆改变分界位置。估计失败的一侧只显示光学原图。',
+      resid: '黄圈标出光学检查点。红色箭头指向对应 SAR 检查点经逆变换落在光学图上的位置。',
       raw: '光学与 SAR 原图，未做变换。',
       lines: `左为光学、右为 SAR，连线为方法给出的点对（RANSAC 之前的全部点）。内点、外点由估计仿射重新判定：残差不超过 ${d.inlier_px} px 为内点（绿），其余为外点（橙）；估计失败时不区分（灰）。`,
       dots: '光学图上的匹配点，颜色为该点经估计仿射映射后到对应 SAR 点的距离（残差），图例见下；估计失败时为灰色。',
@@ -457,6 +469,8 @@ export function mountVisual(isShown) {
   // 一个面板：底图 + 叠加层（叠加层随缩放重画，线宽、圆点在屏幕上大小不变）
   function pane(d, s, title, right, view) {
     const [w, h] = view === 'sar' ? d.sar_size : d.size, [sw, sh] = d.sar_size;
+    const side = s ? (s === d.method ? 'method' : 'ref') : view;
+    const matrix = transform(s);
     let full = [0, 0, w, h], base = '', msg = '';
     if (view === 'opt' || view === 'sar') base = `<image href="${img(d.split, d.pair, view, d.perturb)}" width="${w}" height="${h}"/>`;
     else if (view === 'lines') {
@@ -465,10 +479,18 @@ export function mountVisual(isShown) {
       base = `<image href="${img(d.split, d.pair, 'opt')}" width="${w}" height="${h}"/><image href="${img(d.split, d.pair, 'sar', d.perturb)}" x="${w + gap}" width="${sw}" height="${sh}"/>`;
     } else {
       base = `<image href="${img(d.split, d.pair, 'opt')}" width="${w}" height="${h}"/>`;
-      const inv = s.A && inverse(s.A);
-      if (view === 'swipe' && inv) base += `<g class="clip"><image href="${img(d.split, d.pair, 'sar', d.perturb)}" width="${sw}" height="${sh}" transform="matrix(${inv.m.map(f2).join(' ')})"/></g><line class="cut"/>`;
+      if (view === 'swipe' && matrix) {
+        const inv = inverse(matrix);
+        if (s.H) {
+          const q = new URLSearchParams({ split: d.split, pair: d.pair, method: d.method.key, side });
+          if (d.ref) q.set('ref', d.ref.key);
+          base += `<g class="clip"><image href="/projective.png?${esc(q.toString())}" width="${w}" height="${h}"/></g><line class="cut"/>`;
+        } else if (inv) {
+          base += `<g class="clip"><image href="${img(d.split, d.pair, 'sar', d.perturb)}" width="${sw}" height="${sh}" transform="matrix(${inv.m.map(f2).join(' ')})"/></g><line class="cut"/>`;
+        }
+      }
     }
-    if (s && !s.A && (view === 'swipe' || view === 'resid')) msg = '估计失败，只显示光学原图';
+    if (s && !matrix && (view === 'swipe' || view === 'resid')) msg = '估计失败，只显示光学原图';
     if (s && isPointView(view)) {
       const mt = s.matches;
       if (!mt) msg = '未配准没有点对';
@@ -477,7 +499,6 @@ export function mountVisual(isShown) {
       else if (mt.state === 'absent') msg = '没有点对（该 pair 出错）';
       else if (!mt.n) msg = '0 个点';
     }
-    const side = s ? (s === d.method ? 'method' : 'ref') : view;
     return `<div class="pane"><div class="ttl"><span>${title}</span><span class="num stat">${right}</span></div>
       <div class="box ${view === 'lines' ? 'ln' : ''}" style="aspect-ratio:${full[2]} / ${full[3]}"><svg class="zoom" data-side="${side}" data-full="${full.join(' ')}" viewBox="${full.join(' ')}">
       <defs><clipPath id="vc-${side}" clipPathUnits="userSpaceOnUse"><rect class="cliprect" x="0" y="${-1e4}" width="${2e4}" height="${2e4}"/></clipPath></defs>
@@ -509,7 +530,7 @@ export function mountVisual(isShown) {
   }
   function overlay(d, s, k, full) {
     if (interName(V.view) != null) return interPoints(V.iv?.data[side(s)], k);
-    if (V.view === 'resid') return arrows(d.checkpoints, s.A, k);
+    if (V.view === 'resid') return arrows(d.checkpoints, transform(s), k);
     const mt = s.matches;
     if (!mt || mt.state !== 'ok' || !mt.n) return '';
     const { ks } = confCut(mt, V.conf);

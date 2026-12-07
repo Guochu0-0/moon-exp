@@ -1,0 +1,10 @@
+id = "E66"
+title = "Moon-v2 无标注训练 AltO + IHN-1 的原生单应评测"
+data_version = "v2"
+parent = "E58"
+date = "2026-12-07"
+
+[methods.main]
+name = "AltO + IHN-1（原生单应）"
+ref = "E58/identity"
+caveat = "预测为 3×3 单应矩阵，测试误差使用 512×512 光学和 SAR 检查点"

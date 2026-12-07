@@ -23,20 +23,43 @@ SEED = 0
 
 
 def pair_error(A, opt_pts: np.ndarray, sar_pts: np.ndarray) -> float:
-    """光学检查点经仿射 A（光学 → SAR，2×3）映射后到 SAR 检查点的平均距离。A 为 None 即失败，返回 ∞。"""
-    if A is None:
+    """光学检查点经估计变换映射后，到 SAR 检查点的平均距离。无效投影计为 ∞。"""
+    residuals = checkpoint_residuals(A, opt_pts, sar_pts)
+    if residuals is None or not np.isfinite(residuals).all():
         return math.inf
-    A = np.asarray(A, dtype=np.float64).reshape(2, 3)
-    proj = opt_pts @ A[:, :2].T + A[:, 2]
-    return float(np.linalg.norm(proj - sar_pts, axis=1).mean())
+    return float(np.linalg.norm(residuals, axis=1).mean())
 
 
 def checkpoint_residuals(A, opt_pts: np.ndarray, sar_pts: np.ndarray) -> np.ndarray | None:
     """逐检查点残差向量（SAR 坐标系，N×2），供逐对可视化画箭头。"""
     if A is None:
         return None
-    A = np.asarray(A, dtype=np.float64).reshape(2, 3)
-    return opt_pts @ A[:, :2].T + A[:, 2] - sar_pts
+    return project(A, opt_pts) - sar_pts
+
+
+def project(transform, points: np.ndarray) -> np.ndarray:
+    """将点映射到目标坐标。无效的齐次投影以 NaN 表示。"""
+    matrix = np.asarray(transform, dtype=np.float64)
+    if matrix.shape != (3, 3):
+        matrix = matrix.reshape(2, 3)
+        return points @ matrix[:, :2].T + matrix[:, 2]
+    scale = np.max(np.abs(matrix))
+    if not np.isfinite(scale) or scale == 0:
+        return np.full_like(points, np.nan, dtype=np.float64)
+    matrix = matrix / scale
+    q = points @ matrix[:, :2].T + matrix[:, 2]
+    w = q[..., 2:3]
+    return np.divide(q[..., :2], w, out=np.full_like(q[..., :2], np.nan), where=np.abs(w) > 1e-12)
+
+
+def compose_affine(affine, transform) -> np.ndarray:
+    """左乘一个仿射，保留右侧变换的矩阵形状。"""
+    outer = np.asarray(affine, dtype=np.float64).reshape(2, 3)
+    inner = np.asarray(transform, dtype=np.float64)
+    if inner.shape == (3, 3):
+        return np.vstack((outer @ inner, inner[2]))
+    inner = inner.reshape(2, 3)
+    return np.column_stack((outer[:, :2] @ inner[:, :2], outer[:, :2] @ inner[:, 2] + outer[:, 2]))
 
 
 def auc(err: np.ndarray, T: float) -> float:

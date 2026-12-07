@@ -6,7 +6,7 @@
       exp.toml                              元数据：id、title、kind、parent、init、baseline、date、perturb、[methods.<m>]
       perturb/<variant>/<split>.json        perturb = true 时：方法 <m>__<variant> 的 SAR 侧已知扰动 T（workbench/perturb.py）
       notes.md                              可选：实验唯一的自由文本
-      preds/<method>/<split>.jsonl          每个 pair 一行：估计仿射（光学 → SAR，2×3）或失败原因
+      preds/<method>/<split>.jsonl          每个 pair 一行：估计仿射 A（2×3）、单应 H（3×3）或失败原因
       preds/<method>/<split>.meta.json      写入时的 commit 与 dirty
       preds/<method>/<split>_matches.npz    点对 N×5 (x_opt, y_opt, x_sar, y_sar, conf)，不进 git
       inter/<method>/<name>/meta.json       中间结果的种类、坐标系、说明、单位
@@ -61,6 +61,11 @@ class Pred:
     A: list | None          # 2×3，光学像素 → SAR 像素；None = 失败
     fail: str | None = None  # 失败原因：no_output / few_inliers / error: ...
     extra: dict = field(default_factory=dict)  # n_matches、n_inliers、sec 等附加字段
+    H: list | None = None    # 3×3，光学像素 → SAR 像素
+
+    @property
+    def transform(self):
+        return self.H if self.H is not None and self.fail is None else self.A
 
 
 @dataclass
@@ -220,7 +225,10 @@ class Run:
             pair, A, fail = d.pop("pair"), d.pop("A", None), d.pop("fail", None)
             if pair in out and self.data_version == CURRENT:
                 raise ValueError(f"{path} 含重复 patch 对：{pair}")
-            out[pair] = Pred(pair, A, fail, d)
+            H = d.pop("H", None)
+            if A is not None and H is not None:
+                raise ValueError(f"{path}: {pair} 含多个几何估计")
+            out[pair] = Pred(pair, A, fail, d, H)
         return out
 
     def matches(self, method: str, split: str, pair: str) -> np.ndarray | None:
@@ -578,16 +586,26 @@ class PredWriter:
         self._f = open(self.dir / f"{split}.jsonl", "w", encoding="utf-8")
         self._matches: dict[str, np.ndarray] = {}
 
-    def write(self, pair: str, A, fail: str | None = None, matches=None, conf=None, **extra):
+    def write(self, pair: str, A, fail: str | None = None, matches=None, conf=None, *, H=None, **extra):
+        if H is not None:
+            if A is not None:
+                raise ValueError("一个预测只能保存一种变换")
+            H = np.asarray(H, dtype=np.float64)
+            if H.shape != (3, 3):
+                raise ValueError(f"单应矩阵形状应为 3×3，实际为 {H.shape}")
+            if not np.isfinite(H).all():
+                H, fail = None, fail or "non_finite"
         if A is not None:
             A = np.asarray(A, dtype=np.float64).reshape(2, 3)
             if not np.isfinite(A).all():
                 A, fail = None, fail or "non_finite"
             else:
                 A = [[round(float(v), 6) for v in row] for row in A]
-        if A is None and fail is None:
+        if A is None and H is None and fail is None:
             fail = "no_output"
         rec = {"pair": pair, "A": A}
+        if H is not None:
+            rec["H"] = H.tolist()
         if fail:
             rec["fail"] = fail
         rec.update({k: _jsonable(v) for k, v in extra.items()})

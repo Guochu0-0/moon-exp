@@ -386,15 +386,20 @@ class Workbench:
             A, fail, extra = (pr.A, pr.fail, pr.extra) if pr else (None, "no_pred", {})
             out = {"exp": r.id, "caveat": r.method_info(m)["caveat"], "A": A, "fail": fail, "extra": extra,
                    "inlier_rate": validation.inlier_rate(pr) if unlabelled_val(r, split) else None,
-                   "matches": self._matches(r, m, split, p, A, matches_hash) if points else None,
+                   "matches": self._matches(r, m, split, p, pr.transform if pr else None, matches_hash)
+                   if points else None,
                    "inter": [{"name": k, **{f: meta[f] for f in INTER_META},
                               **self._inter_state(InterRef(r, m, k, split, p, meta))}
                              for k, meta in r.inters(m).items()] if points else None}
-        error = pair_error(ds, split, p, out["A"])
+            if pr and pr.H is not None:
+                out["H"] = pr.H
+        transform = out.get("H") if out["fail"] is None and "H" in out else out["A"]
+        error = pair_error(ds, split, p, transform)
         M = _to_view(_T(ds, split, p), T_view)
         if M is not None:
-            if out["A"] is not None:
-                out["A"] = _compose(M, out["A"]).tolist()
+            if transform is not None:
+                field = "H" if "H" in out else "A"
+                out[field] = protocol.compose_affine(M, transform).tolist()
             mt = out["matches"]
             if mt and mt.get("state") == "ok" and mt["n"]:
                 q = np.asarray(mt["sar"], np.float64)
@@ -445,8 +450,8 @@ class Workbench:
         x = x.astype(np.float64)
         resid = None
         if A is not None:
-            a = np.asarray(A, dtype=np.float64)
-            resid = np.round(np.linalg.norm(x[:, :2] @ a[:, :2].T + a[:, 2] - x[:, 2:4], axis=1), 3).tolist()
+            delta = protocol.checkpoint_residuals(A, x[:, :2], x[:, 2:4])
+            resid = np.round(np.linalg.norm(delta, axis=1), 3).tolist()
         conf = x[:, 4]
         return {"state": "ok", "n": len(x), "opt": np.round(x[:, :2], 2).tolist(), "sar": np.round(x[:, 2:4], 2).tolist(),
                 "conf": np.round(conf, 4).tolist() if np.isfinite(conf).any() else None, "resid": resid}
@@ -647,6 +652,30 @@ class Workbench:
         ok = re.fullmatch(r"[\w.-]+", rid) and re.fullmatch(r"[\w.-]+", v)
         return bool(ok) and (self.runs_dir / rid / "perturb" / v).is_dir()
 
+    def projective_png(self, q: dict) -> bytes:
+        side = q.get("side", "method")
+        if side not in ("method", "ref"):
+            raise EditError("无效的结果侧")
+        pair = self.pair({**q, "points": "0"})
+        result = pair[side]
+        if not result or not result.get("H") or result["fail"]:
+            raise EditError("没有可用于显示的单应矩阵")
+        H = tuple(map(tuple, result["H"]))
+        return self._projective_png(pair["split"], pair["pair"], tuple(pair["size"]),
+                                    pair["perturb"], pair["data_version"], H)
+
+    @lru_cache(maxsize=32)
+    def _projective_png(self, split, pair, size, perturb_key, version, H):
+        from PIL import Image
+
+        src = self.image_png(split, pair, "sar", perturb_key, version)
+        with Image.open(io.BytesIO(src)) as image:
+            sar = np.asarray(image)
+        w, h = size
+        y, x = np.mgrid[:h, :w] + 0.5
+        mapped = protocol.project(H, np.stack((x, y), axis=-1))
+        return inter.png(inter.sample_gray(sar, mapped[..., 0], mapped[..., 1]))
+
 
 def _T(ds, split: str, pair: str):
     return ds.T(split, pair) if isinstance(ds, perturb.PerturbedView) else None
@@ -659,12 +688,7 @@ def _to_view(T_own, T_view):
     if np.allclose(a, b):
         return None
     Li = np.linalg.inv(a[:, :2])
-    return _compose(b, np.c_[Li, -Li @ a[:, 2]])
-
-
-def _compose(T, A):
-    H = lambda M: np.r_[np.asarray(M, np.float64).reshape(2, 3), [[0, 0, 1]]]
-    return (H(T) @ H(A))[:2]
+    return protocol.compose_affine(b, np.c_[Li, -Li @ a[:, 2]])
 
 
 def _restrict(res: dict, pairs: list[str]) -> dict:
@@ -784,6 +808,8 @@ def make_handler(wb: Workbench):
                     return self.send_json(wb.inter_data(q))
                 if path == "/inter.png":
                     return self.send(wb.inter_png(q), "image/png")
+                if path == "/projective.png":
+                    return self.send(wb.projective_png(q), "image/png")
                 if path == "/img":
                     if q.get("split") in SPLIT_DIRS and q.get("kind") in ("opt", "sar") and q.get("pair"):
                         pk = q.get("perturb") or None

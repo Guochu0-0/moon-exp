@@ -64,6 +64,11 @@ def warp(flow: np.ndarray, size: tuple[int, int], other: np.ndarray) -> np.ndarr
     cy, cx = np.mgrid[0:H, 0:W] + 0.5                        # frame 像素中心（角点原点坐标）
     f = _bilinear(flow, cx * w / W - 0.5, cy * h / H - 0.5)
     tx, ty = cx + f[..., 0], cy + f[..., 1]                    # 另一模态里的对应点（角点原点坐标）
+    return sample_gray(other, tx, ty)
+
+
+def sample_gray(other: np.ndarray, tx: np.ndarray, ty: np.ndarray) -> np.ndarray:
+    """从灰度影像按角点原点坐标采样，返回越界透明的 RGBA。"""
     oh, ow = other.shape[:2]
     inside = np.isfinite(tx) & np.isfinite(ty) & (tx >= 0) & (tx <= ow) & (ty >= 0) & (ty <= oh)
     v = np.round(_bilinear(other, np.nan_to_num(tx) - 0.5, np.nan_to_num(ty) - 0.5)).astype(np.uint8)

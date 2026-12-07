@@ -1,0 +1,4 @@
+base = "_c16_f8__seed2"
+
+[rloo]
+fine_policy_levels = [16, 8, 4, 2]

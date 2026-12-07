@@ -30,6 +30,7 @@ from baselines.data import Data
 from geometry import ORIGINAL_SIZE, corner_displacement, invalid_matrix, original_homography, verify_coordinates
 from moonlib.data_version import CURRENT, manifest_sha256, root_for, sha256
 from moonlib.inputs import get
+from precision import install_warp_retry, verify_warp_retry
 from workbench import launch, protocol
 from workbench.dataset import Dataset
 from workbench.records import PredWriter, tomllib
@@ -122,9 +123,13 @@ def train(trainer, keys, cfg, root, deadline, checkpoint, state):
     with ScalarWriter(RUN / "tb" / METHOD / "scalars") as writer:
         for epoch in range(first_epoch, cfg["epochs"]):
             started = time.monotonic()
-            for i, (_, images) in enumerate(trainer._train_data_feeder, 1):
-                losses, _ = trainer._train_batch(as_batch(images, keys))
+            for i, (pairs, images) in enumerate(trainer._train_data_feeder, 1):
                 step = epoch * steps + i
+                try:
+                    losses, _ = trainer._train_batch(as_batch(images, keys))
+                except torch.linalg.LinAlgError:
+                    print(f"AltO solve failed at step {step}: {list(pairs)}", flush=True)
+                    raise
                 if not all(math.isfinite(float(loss)) for loss in losses):
                     raise FloatingPointError(f"Nonfinite official AltO loss at step {step}: {losses}")
                 if i == 1 or i % 50 == 0 or i == steps:
@@ -224,8 +229,10 @@ def main():
     verify_coordinates(GeometryUtils, torch)
     print("Verified official warp direction, resize coordinates and affine scoring", flush=True)
     if args.verify:
+        verify_warp_retry(GeometryUtils)
         return
 
+    install_warp_retry(GeometryUtils)
     root = root_for(CURRENT, default=REPO.parent.parent / "dataset" / "Moon-v2")
     deadline = time.monotonic() + args.segment_hours * 3600
     CKPT.mkdir(parents=True, exist_ok=True)
@@ -234,6 +241,7 @@ def main():
                  config_file=str(CONFIG.relative_to(REPO)), args={**cfg, **vars(args), "data_root": str(root)},
                  config={"data_version": CURRENT, "geometry_model": "homography",
                          "image_size": cfg["image_size"], "optical": cfg["optical"], "sar": cfg["sar"]},
+                 warp_retry="float64 on a float32 inversion error, with the same four-corner geometry",
                  versions={"torch": torch.__version__, "torchvision": torchvision.__version__,
                            "kornia": kornia.__version__, "opencv": cv2.__version__})
     result = "fail"

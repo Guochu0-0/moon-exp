@@ -1,5 +1,21 @@
 {
-  "commit": "563b7380344287951e1dea843b781505407531e4",
-  "dirty": true,
-  "migrated_from": "/remote-home/xufang/YGC/results/baselines/anymatch_loftr/test.npz"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "98eabddb72a4cafd4261c1f94804fc13073a7c28073d29c2adab7c05ff42dc5d",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/anymatch_loftr/val.npz",
+   "prediction_sha256": "4518954f2686e808ecd528bd8a317c220a474b6a9070a7b1e4210ca788f4b369"
+  },
+  "test": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/anymatch_loftr/test.npz",
+   "prediction_sha256": "9179a73e04275db62c34845a67d2cd49214c3905c05e7cfef2b6785fa851e989"
+  }
+ }
 }

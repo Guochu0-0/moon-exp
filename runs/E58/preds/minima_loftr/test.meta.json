@@ -1,5 +1,21 @@
 {
-  "commit": "563b7380344287951e1dea843b781505407531e4",
-  "dirty": true,
-  "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_loftr/test.npz"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "0db057d17fceed55437e330ac76c0fb5b493cb60b8ea8042c5a0fc906fa5d71a",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_loftr/val.npz",
+   "prediction_sha256": "c2e4e4c10c57b85efc3ca24bc49d52a39d7816ea6d5bbadc1a669a92db3fc21d"
+  },
+  "test": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_loftr/test.npz",
+   "prediction_sha256": "9446a57d934a922b0e508302153fb9cbc2f4b64ec5b73d0269667596e7bdecdd"
+  }
+ }
 }

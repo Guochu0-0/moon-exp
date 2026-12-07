@@ -1,4 +1,65 @@
 id = "E58"
-title = "原 Val 与 Test 合并后的训练末步评测"
-parent = "E55"
+title = "Moon-v2 Test 基线重评"
+data_version = "v2"
+parent = "B0"
+baseline = true
 date = "2026-11-25"
+
+[methods.identity]
+name = "未配准（恒等变换）"
+
+[methods.spsg]
+name = "SuperPoint + SuperGlue（原版 outdoor 权重）"
+
+[methods.splg]
+name = "SuperPoint + LightGlue（原版）"
+
+[methods.rift2]
+name = "RIFT2"
+
+[methods.redfeat]
+name = "ReDFeat（官方 VIS-SAR 权重）"
+caveat = "地球光学–SAR 监督预训练；未在月球数据训练"
+
+[methods.minima_splg]
+name = "MINIMA-SuperPoint + LightGlue"
+
+[methods.loftr]
+name = "LoFTR（原版 outdoor 权重）"
+
+[methods.xoftr]
+name = "XoFTR（原版）"
+
+[methods.minima_xoftr]
+name = "MINIMA-XoFTR"
+
+[methods.minima_eloftr]
+name = "MINIMA-ELoFTR"
+
+[methods.minima_loftr]
+name = "MINIMA-LoFTR"
+
+[methods.ma_eloftr]
+name = "MatchAnything-ELoFTR"
+
+[methods.anymatch_edm]
+name = "AnyMatch-EDM"
+
+[methods.anymatch_loftr]
+name = "AnyMatch-LoFTR"
+
+[methods.roma]
+name = "RoMa v1（原版 outdoor 权重）"
+caveat = "点对数量为从稠密匹配场采样的 10000 点"
+
+[methods.gdros_os_lsr]
+name = "GDROS OS · 官方 LSR"
+
+[methods.minima_roma]
+name = "MINIMA-RoMa"
+
+[methods.ma_roma]
+name = "MatchAnything-RoMa"
+
+[methods.anymatch_roma__minmax]
+name = "AnyMatch-RoMa，SAR min–max 映射"

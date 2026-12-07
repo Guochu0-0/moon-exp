@@ -1,6 +1,23 @@
 {
-  "commit": "768a737235109596d273af8cee71605481334f53",
-  "dirty": false,
-  "host": "afb5eacb8165",
-  "written": "2026-11-25 23:42:20 +0800"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "f862f65df2a00e3171e9fa6fcdf726043005d7d317b6e574f646b9e7e58a1e52",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "768a737235109596d273af8cee71605481334f53",
+   "dirty": false,
+   "host": "afb5eacb8165",
+   "written": "2026-11-25 23:41:55 +0800",
+   "prediction_sha256": "25028c92c60cceb0b349ce04e3a52177665d4930658a82d923ef15935e9fe44e"
+  },
+  "test": {
+   "commit": "768a737235109596d273af8cee71605481334f53",
+   "dirty": false,
+   "host": "afb5eacb8165",
+   "written": "2026-11-25 23:42:20 +0800",
+   "prediction_sha256": "2ca543ada54612fca6189758f52c0d6cd053d67e4f44eb8fc645e97417410ba2"
+  }
+ }
 }

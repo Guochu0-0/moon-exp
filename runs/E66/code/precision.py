@@ -47,9 +47,10 @@ def verify_warp_retry(geometry):
     install_warp_retry(RetryProbe)
     offsets = torch.tensor([[[5.0, -3.0]] * 4], requires_grad=True)
     matrix = RetryProbe.get_batch_homography_from_corners_offset(128, 128, offsets)
-    image = torch.rand(1, 1, 128, 128)
-    expected = geometry.get_batch_warped_image_from_homography(image, matrix)
+    image = torch.linspace(0, 1, 128 * 128).reshape(1, 1, 128, 128)
+    expected = torch.zeros_like(image)
+    expected[..., 3:, :-5] = image[..., :-3, 5:]
     result = RetryProbe.get_batch_warped_image_from_homography(image, matrix)
-    torch.testing.assert_close(result, expected, atol=3e-5, rtol=0)
+    torch.testing.assert_close(result, expected, atol=1e-5, rtol=0)
     result.square().mean().backward()
     assert offsets.grad is not None and torch.isfinite(offsets.grad).all()

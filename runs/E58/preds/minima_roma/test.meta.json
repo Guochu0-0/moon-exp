@@ -1,5 +1,21 @@
 {
-  "commit": "563b7380344287951e1dea843b781505407531e4",
-  "dirty": true,
-  "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_roma/test.npz"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "fc53eeeb19cc29d6bf4a0eaed49b742384eeec18d861868f936d33f2e34d8e3f",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_roma/val.npz",
+   "prediction_sha256": "0879ce289995a2546abd4f79ee73b7cebbd3605756b244f8eed12270767e458f"
+  },
+  "test": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_roma/test.npz",
+   "prediction_sha256": "85e60e471f9a286e9bc08bfe2823cf341dd681220d9f139dea5f6e955d96a92f"
+  }
+ }
 }

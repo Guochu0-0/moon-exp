@@ -1,6 +1,22 @@
 {
-  "commit": "768a737235109596d273af8cee71605481334f53",
-  "dirty": false,
-  "host": "afb5eacb8165",
-  "written": "2026-11-25 23:41:25 +0800"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "ee2bc618f987649f59e0ef5d24bcb41648b3785a9a93b754e3d17792b4e6e586",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "563b7380344287951e1dea843b781505407531e4",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/minima_eloftr/val.npz",
+   "prediction_sha256": "becc1dcc0c3c132e68e5c9d66247c6500a73c466a85e9bc7bc882655991c7556"
+  },
+  "test": {
+   "commit": "768a737235109596d273af8cee71605481334f53",
+   "dirty": false,
+   "host": "afb5eacb8165",
+   "written": "2026-11-25 23:41:25 +0800",
+   "prediction_sha256": "74284404ef149c5ee5532d0787e678040bc24fa1fee774338fac5047d27a28c2"
+  }
+ }
 }

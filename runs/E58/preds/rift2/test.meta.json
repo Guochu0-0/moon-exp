@@ -1,5 +1,22 @@
 {
-  "commit": "cb293a84c2b9f076817f457c6bf0da60df6ea6a9",
-  "dirty": true,
-  "migrated_from": "/remote-home/xufang/YGC/results/baselines/rift2/test.npz"
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "prediction_sha256": "dea9f4b9563fc76cec4433f9b6cc77425ea2747d862363d9658541282634acc0",
+ "source_data_version": "v1",
+ "source_splits": {
+  "val": {
+   "commit": "35e68b070fec6fd038109d2ae962aaafe7408e2e",
+   "dirty": true,
+   "host": "e36d63048d55",
+   "written": "2026-11-25 23:26:42 +0800",
+   "prediction_sha256": "7711956a0eeac4cb89cc655bc5cc38f6ff1bd5d2d6ec77dbcd7a11cfaf8c8551"
+  },
+  "test": {
+   "commit": "cb293a84c2b9f076817f457c6bf0da60df6ea6a9",
+   "dirty": true,
+   "migrated_from": "/remote-home/xufang/YGC/results/baselines/rift2/test.npz",
+   "prediction_sha256": "c225956d08afa10238123921a3b2a9ff0673b460ec210bc23b9c814e9be641e8"
+  }
+ }
 }

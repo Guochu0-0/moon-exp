@@ -97,7 +97,7 @@ def save_checkpoint(path, trainer, epoch, cfg):
     staged.replace(path)
 
 
-def train(trainer, keys, cfg, root, deadline, checkpoint):
+def train(trainer, keys, cfg, root, deadline, checkpoint, state):
     data = MoonPairs(root, "train", cfg)
     trainer._dataset_train = data
     trainer._epoch_cnt = cfg["epochs"]
@@ -109,10 +109,7 @@ def train(trainer, keys, cfg, root, deadline, checkpoint):
         "lr": {"init_lr": cfg["max_lr"], "lr_policy": "one_cycle"},
     })
     first_epoch = 0
-    if checkpoint.is_file():
-        state = torch.load(checkpoint, map_location="cpu")
-        if state["config"] != cfg:
-            raise ValueError("Checkpoint and run configuration differ")
+    if state is not None:
         first_epoch = state["epoch"]
         for name in ("_net_r", "_net_f", "_opt_r", "_opt_f", "_lr_r", "_lr_f"):
             getattr(trainer, name).load_state_dict(state[name])
@@ -172,11 +169,11 @@ def predictions(model, dataset, cfg, keys):
 
 
 def evaluate(trainer, keys, cfg, root, checkpoint, update):
-    feature_weights = CKPT / "terminal_ihn.pt"
-    staged = feature_weights.with_suffix(".tmp")
+    terminal_weights = CKPT / "terminal_ihn.pt"
+    staged = terminal_weights.with_suffix(".tmp")
     torch.save(trainer._net_r.state_dict(), staged)
-    staged.replace(feature_weights)
-    digest = sha256(feature_weights)
+    staged.replace(terminal_weights)
+    digest = sha256(terminal_weights)
 
     val = MoonPairs(root, "val", cfg)
     diagnostics = []
@@ -250,12 +247,15 @@ def main():
         if not torch.cuda.is_available():
             raise RuntimeError("AltO training requires CUDA")
         details["gpu_model"] = torch.cuda.get_device_name()
-        start_epoch = torch.load(checkpoint, map_location="cpu")["epoch"] if checkpoint.exists() else 0
+        state = torch.load(checkpoint, map_location="cpu") if checkpoint.is_file() else None
+        start_epoch = state["epoch"] if state is not None else 0
+        if state is not None and (state["config"] != cfg or not 1 <= start_epoch <= cfg["epochs"]):
+            raise ValueError("Checkpoint and run configuration differ")
         if start_epoch < cfg["epochs"]:
-            epoch, steps = train(trainer, DataKey, cfg, root, deadline, checkpoint)
+            epoch, steps = train(trainer, DataKey, cfg, root, deadline, checkpoint, state)
         else:
             trainer._net_r = trainer._set_model_r(3, cfg["image_size"], cfg["image_size"])
-            trainer._net_r.load_state_dict(torch.load(checkpoint, map_location="cpu")["_net_r"])
+            trainer._net_r.load_state_dict(state["_net_r"])
             epoch, steps = start_epoch, math.ceil(6909 / cfg["batch_size"])
         details.update(epoch=epoch, step=epoch * steps)
         if epoch == cfg["epochs"]:

@@ -47,6 +47,8 @@ def project(transform, points: np.ndarray) -> np.ndarray:
     if not np.isfinite(scale) or scale == 0:
         return np.full_like(points, np.nan, dtype=np.float64)
     matrix = matrix / scale
+    if np.linalg.matrix_rank(matrix) != 3:
+        return np.full_like(points, np.nan, dtype=np.float64)
     q = points @ matrix[:, :2].T + matrix[:, 2]
     w = q[..., 2:3]
     return np.divide(q[..., :2], w, out=np.full_like(q[..., :2], np.nan), where=np.abs(w) > 1e-12)
@@ -54,12 +56,11 @@ def project(transform, points: np.ndarray) -> np.ndarray:
 
 def compose_affine(affine, transform) -> np.ndarray:
     """左乘一个仿射，保留右侧变换的矩阵形状。"""
-    outer = np.asarray(affine, dtype=np.float64).reshape(2, 3)
+    outer = np.vstack((np.asarray(affine, dtype=np.float64).reshape(2, 3), [0, 0, 1]))
     inner = np.asarray(transform, dtype=np.float64)
     if inner.shape == (3, 3):
-        return np.vstack((outer @ inner, inner[2]))
-    inner = inner.reshape(2, 3)
-    return np.column_stack((outer[:, :2] @ inner[:, :2], outer[:, :2] @ inner[:, 2] + outer[:, 2]))
+        return outer @ inner
+    return (outer @ np.vstack((inner.reshape(2, 3), [0, 0, 1])))[:2]
 
 
 def auc(err: np.ndarray, T: float) -> float:

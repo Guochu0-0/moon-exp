@@ -526,7 +526,7 @@ export function mountVisual(isShown) {
   function ptsText(s, d) {
     const mt = s.matches, { ks, thr } = confCut(mt, V.conf);
     const t = `${ks.length} / ${mt.n} 个点${thr != null ? `（conf ≥ ${+thr.toFixed(4)}）` : ''}`;
-    return mt.resid ? `${t}，内点 ${ks.filter(i => mt.resid[i] <= d.inlier_px).length}` : t;
+    return mt.resid ? `${t}，内点 ${ks.filter(i => Number.isFinite(mt.resid[i]) && mt.resid[i] <= d.inlier_px).length}` : t;
   }
   function overlay(d, s, k, full) {
     if (interName(V.view) != null) return interPoints(V.iv?.data[side(s)], k);
@@ -537,8 +537,8 @@ export function mountVisual(isShown) {
     if (V.view === 'dots') return ks.map(i => `<circle cx="${mt.opt[i][0]}" cy="${mt.opt[i][1]}" r="${f2(2.4 * k)}" fill="${residColor(mt.resid?.[i])}"/>`).join('');
     if (V.view === 'lines') {
       const off = full[2] - d.sar_size[0];
-      const inl = i => !!mt.resid && mt.resid[i] <= d.inlier_px;
-      const col = i => !mt.resid ? NEUTRAL : inl(i) ? INLIER : OUTLIER;
+      const inl = i => Number.isFinite(mt.resid?.[i]) && mt.resid[i] <= d.inlier_px;
+      const col = i => !Number.isFinite(mt.resid?.[i]) ? NEUTRAL : inl(i) ? INLIER : OUTLIER;
       return ks.slice().sort((a, b) => inl(a) - inl(b)).map(i =>   // 内点后画，压在外点上面
         `<line class="mline" x1="${mt.opt[i][0]}" y1="${mt.opt[i][1]}" x2="${f2(mt.sar[i][0] + off)}" y2="${mt.sar[i][1]}" stroke="${col(i)}"/>`).join('');
     }

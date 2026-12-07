@@ -375,6 +375,7 @@ class Workbench:
     def _pair_side(self, key, target, runs, split, p, ds, T_view, points: bool) -> dict:
         """误差按这一侧自己的真值算（ds）；仿射与点对换到画面的坐标系（T_view，方法那一侧的 T）里显示。"""
         if target == reference.UNREGISTERED:
+            transform = IDENTITY
             out = {"exp": None, "caveat": None, "A": IDENTITY, "fail": None, "extra": {}, "matches": None,
                    "inter": [] if points else None}
         else:
@@ -384,16 +385,16 @@ class Workbench:
             preds, matches_hash = self._predictions(r, m, split, ds)
             pr = preds.get(p)
             A, fail, extra = (pr.A, pr.fail, pr.extra) if pr else (None, "no_pred", {})
+            transform = pr.transform if pr else None
             out = {"exp": r.id, "caveat": r.method_info(m)["caveat"], "A": A, "fail": fail, "extra": extra,
                    "inlier_rate": validation.inlier_rate(pr) if unlabelled_val(r, split) else None,
-                   "matches": self._matches(r, m, split, p, pr.transform if pr else None, matches_hash)
+                   "matches": self._matches(r, m, split, p, transform, matches_hash)
                    if points else None,
                    "inter": [{"name": k, **{f: meta[f] for f in INTER_META},
                               **self._inter_state(InterRef(r, m, k, split, p, meta))}
                              for k, meta in r.inters(m).items()] if points else None}
             if pr and pr.H is not None:
                 out["H"] = pr.H
-        transform = out.get("H") if out["fail"] is None and "H" in out else out["A"]
         error = pair_error(ds, split, p, transform)
         M = _to_view(_T(ds, split, p), T_view)
         if M is not None:

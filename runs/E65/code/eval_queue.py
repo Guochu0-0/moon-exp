@@ -27,16 +27,19 @@ def gpu_query(gpu, field):
 def gpu_idle(gpu):
     try:
         apps = gpu_query(gpu, "--query-compute-apps=pid")
-        memory, utilization = gpu_query(gpu, "--query-gpu=memory.used,utilization.gpu").split(",")
-        return not apps and int(memory) < 100 and int(utilization) == 0
+        readings = gpu_query(gpu, "--query-gpu=memory.used,utilization.gpu").splitlines()
+        cards = [tuple(map(int, reading.split(","))) for reading in readings]
+        return (not apps and len(cards) == len(gpu.split(","))
+                and all(memory < 100 and utilization == 0 for memory, utilization in cards))
     except (subprocess.SubprocessError, ValueError) as exc:
         run.log(f"GPU {gpu} query failed: {exc}")
         return False
 
 
-class EvalJob(run.Job):
+class IdleGpuJob(run.Job):
     def sh(self, cmd, logname, gpu=True):
-        if gpu:
+        if gpu and not gpu_idle(self.gpu):
+            run.log(f"{self.m}: GPU {self.gpu} became busy; waiting before {logname}")
             while not gpu_idle(self.gpu):
                 time.sleep(30)
         super().sh(cmd, logname, gpu=gpu)
@@ -75,11 +78,13 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--gpu", choices=("0", "1"))
     mode.add_argument("--method", choices=run.methods(R))
+    mode.add_argument("--train-method", choices=run.methods(R))
     args = parser.parse_args()
-    if args.method:
-        run.Job = EvalJob
+    if method := args.train_method or args.method:
+        run.Job = IdleGpuJob
         run.ENTRY = "runs/E65/code/eval_queue.py"
-        run.main([str(R), "--method", args.method, "--eval-only"])
+        phase = "--train-only" if args.train_method else "--eval-only"
+        run.main([str(R), "--method", method, phase])
         return
 
     CLAIMS.mkdir(exist_ok=True)

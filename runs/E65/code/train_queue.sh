@@ -35,7 +35,7 @@ while true; do
                 continue
             fi
             printf '%s %s has four idle GPUs, starting %s\n' "$(date -Is)" "$host" "$method"
-            GPU="$gpus" /opt/envs/loftr/bin/python scripts/finetune/run.py "$run" --method "$method" --train-only
+            GPU="$gpus" /opt/envs/loftr/bin/python "$run/code/eval_queue.py" --train-method "$method"
             break
         done
     fi

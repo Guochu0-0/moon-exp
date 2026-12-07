@@ -1,0 +1,4907 @@
+{
+ "pairs": [
+  {
+   "pair": "ROI_001/patch_0",
+   "corner_displacement_px": 383.73950556958283,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_2",
+   "corner_displacement_px": 373.45158489762656,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_3",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_4",
+   "corner_displacement_px": 429.00769958164443,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_5",
+   "corner_displacement_px": 386.98041786078744,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_6",
+   "corner_displacement_px": 385.2333026216899,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_7",
+   "corner_displacement_px": 382.3578520103285,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_8",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_9",
+   "corner_displacement_px": 412.1011852904915,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_10",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_11",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_12",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_13",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_14",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_15",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_16",
+   "corner_displacement_px": 380.07858122268567,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_17",
+   "corner_displacement_px": 419.4057086219261,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_18",
+   "corner_displacement_px": 390.2808637458278,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_19",
+   "corner_displacement_px": 368.5596278363503,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_20",
+   "corner_displacement_px": 372.9961071712315,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_21",
+   "corner_displacement_px": 364.45760705584973,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_22",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_23",
+   "corner_displacement_px": 364.18965365625263,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_24",
+   "corner_displacement_px": 370.41936274182467,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_25",
+   "corner_displacement_px": 404.78369699288857,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_26",
+   "corner_displacement_px": 373.4508232876938,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_27",
+   "corner_displacement_px": 380.46719520936773,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_28",
+   "corner_displacement_px": 362.03099715411037,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_29",
+   "corner_displacement_px": 380.89240486285746,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_30",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_31",
+   "corner_displacement_px": 433.4817014529874,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_32",
+   "corner_displacement_px": 379.61496843747636,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_33",
+   "corner_displacement_px": 363.69863303402934,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_34",
+   "corner_displacement_px": 383.745638532018,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_35",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_36",
+   "corner_displacement_px": 408.8519197308686,
+   "fail": null
+  },
+  {
+   "pair": "ROI_001/patch_37",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_38",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_001/patch_39",
+   "corner_displacement_px": 428.246768568625,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_0",
+   "corner_displacement_px": 350.9583981212114,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_2",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_3",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_4",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_5",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_6",
+   "corner_displacement_px": 431.17941418847346,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_7",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_8",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_9",
+   "corner_displacement_px": 417.5284154895007,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_10",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_11",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_12",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_13",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_14",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_15",
+   "corner_displacement_px": 386.80331277350064,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_16",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_17",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_18",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_19",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_20",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_21",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_22",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_23",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_24",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_25",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_26",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_27",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_28",
+   "corner_displacement_px": 360.0206401661535,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_29",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_30",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_31",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_32",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_33",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_34",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_35",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_36",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_37",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_38",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_39",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_40",
+   "corner_displacement_px": 395.3442275139292,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_41",
+   "corner_displacement_px": 380.526743867085,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_42",
+   "corner_displacement_px": 376.97392584457043,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_43",
+   "corner_displacement_px": 363.13067416288425,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_44",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_45",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_46",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_47",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_48",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_49",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_50",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_51",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_52",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_53",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_54",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_55",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_56",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_57",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_58",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_59",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_60",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_61",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_62",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_63",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_64",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_65",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_66",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_67",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_68",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_69",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_70",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_71",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_72",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_73",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_74",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_75",
+   "corner_displacement_px": 390.6199469177508,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_76",
+   "corner_displacement_px": 375.06253789383595,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_77",
+   "corner_displacement_px": 376.4445673601955,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_78",
+   "corner_displacement_px": 382.61782533599416,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_79",
+   "corner_displacement_px": 383.20813027681663,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_80",
+   "corner_displacement_px": 426.97559970453153,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_81",
+   "corner_displacement_px": 367.873677255951,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_82",
+   "corner_displacement_px": 372.48926846173805,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_83",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_84",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_85",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_86",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_87",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_88",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_89",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_90",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_91",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_92",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_93",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_94",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_95",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_96",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_97",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_98",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_99",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_100",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_101",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_102",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_103",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_104",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_105",
+   "corner_displacement_px": 371.5970608290091,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_106",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_107",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_108",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_109",
+   "corner_displacement_px": 369.7632611644392,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_110",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_111",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_112",
+   "corner_displacement_px": 373.19725472008747,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_113",
+   "corner_displacement_px": 416.75449651303313,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_114",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_115",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_116",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_117",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_118",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_119",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_120",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_121",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_122",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_123",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_124",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_125",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_126",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_127",
+   "corner_displacement_px": 371.7603960665232,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_128",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_129",
+   "corner_displacement_px": 389.89328108230006,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_130",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_131",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_132",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_133",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_134",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_135",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_136",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_137",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_138",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_139",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_140",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_141",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_142",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_143",
+   "corner_displacement_px": 382.15011658916615,
+   "fail": null
+  },
+  {
+   "pair": "ROI_009/patch_144",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_145",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_146",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_147",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_148",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_149",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_150",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_151",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_152",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_153",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_154",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_155",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_156",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_157",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_158",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_159",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_160",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_009/patch_161",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_0",
+   "corner_displacement_px": 380.2929388386533,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_1",
+   "corner_displacement_px": 436.9093307297769,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_2",
+   "corner_displacement_px": 385.9433863460175,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_3",
+   "corner_displacement_px": 371.9961769680463,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_4",
+   "corner_displacement_px": 376.0476265861746,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_5",
+   "corner_displacement_px": 387.97534220475404,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_6",
+   "corner_displacement_px": 363.9572384869464,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_7",
+   "corner_displacement_px": 371.25237446989206,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_8",
+   "corner_displacement_px": 379.81671692714696,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_9",
+   "corner_displacement_px": 365.7401459656802,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_10",
+   "corner_displacement_px": 376.6625151832183,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_11",
+   "corner_displacement_px": 377.3128256485129,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_12",
+   "corner_displacement_px": 371.4288367281333,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_13",
+   "corner_displacement_px": 373.1977030000427,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_14",
+   "corner_displacement_px": 381.58029248654253,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_15",
+   "corner_displacement_px": 367.20957564938607,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_16",
+   "corner_displacement_px": 376.09182057120466,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_17",
+   "corner_displacement_px": 388.5509613324366,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_18",
+   "corner_displacement_px": 378.8006547007894,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_19",
+   "corner_displacement_px": 381.4435485991666,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_20",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_21",
+   "corner_displacement_px": 365.9385591057107,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_22",
+   "corner_displacement_px": 368.743189051169,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_23",
+   "corner_displacement_px": 384.4449337247281,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_24",
+   "corner_displacement_px": 377.3407663075352,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_25",
+   "corner_displacement_px": 374.8049344934626,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_26",
+   "corner_displacement_px": 359.7965329037335,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_27",
+   "corner_displacement_px": 354.2431136335234,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_28",
+   "corner_displacement_px": 378.9207761164124,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_29",
+   "corner_displacement_px": 372.2581250105411,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_30",
+   "corner_displacement_px": 382.1483696543474,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_31",
+   "corner_displacement_px": 384.84854993755647,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_32",
+   "corner_displacement_px": 353.8977688549748,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_33",
+   "corner_displacement_px": 354.4564571234869,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_34",
+   "corner_displacement_px": 361.34429426320474,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_35",
+   "corner_displacement_px": 368.0696958630059,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_36",
+   "corner_displacement_px": 386.23158249369294,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_37",
+   "corner_displacement_px": 382.8697829318683,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_38",
+   "corner_displacement_px": 386.17361516966776,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_39",
+   "corner_displacement_px": 364.3189266779176,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_40",
+   "corner_displacement_px": 359.1786473315239,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_41",
+   "corner_displacement_px": 373.7533785893064,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_42",
+   "corner_displacement_px": 368.14718746106456,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_43",
+   "corner_displacement_px": 369.800308506821,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_44",
+   "corner_displacement_px": 381.91161740587046,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_45",
+   "corner_displacement_px": 373.94677713805794,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_46",
+   "corner_displacement_px": 359.47375211091344,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_47",
+   "corner_displacement_px": 371.87182153696335,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_48",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_49",
+   "corner_displacement_px": 373.2739524660967,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_50",
+   "corner_displacement_px": 368.69578653755946,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_51",
+   "corner_displacement_px": 372.6657590359151,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_52",
+   "corner_displacement_px": 381.0430042609251,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_53",
+   "corner_displacement_px": 378.9062370786628,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_54",
+   "corner_displacement_px": 377.1374470801959,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_55",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_56",
+   "corner_displacement_px": 378.79857410849144,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_57",
+   "corner_displacement_px": 404.88857046111656,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_58",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_59",
+   "corner_displacement_px": 381.30422407114963,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_60",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_61",
+   "corner_displacement_px": 360.72619560102527,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_62",
+   "corner_displacement_px": 374.0482480902293,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_63",
+   "corner_displacement_px": 376.1252095493773,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_64",
+   "corner_displacement_px": 433.19149156746926,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_65",
+   "corner_displacement_px": 374.21044479853526,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_66",
+   "corner_displacement_px": 365.4748928719045,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_67",
+   "corner_displacement_px": 383.3381774267361,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_68",
+   "corner_displacement_px": 371.9502902694318,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_69",
+   "corner_displacement_px": 367.183694239037,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_70",
+   "corner_displacement_px": 386.08117444008104,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_71",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_72",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_73",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_74",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_75",
+   "corner_displacement_px": 398.4043999043838,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_76",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_77",
+   "corner_displacement_px": 390.2084045826653,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_78",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_79",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_80",
+   "corner_displacement_px": 359.5233364842675,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_81",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_82",
+   "corner_displacement_px": 372.6049016690207,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_83",
+   "corner_displacement_px": 466.9632909845535,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_84",
+   "corner_displacement_px": 387.18292073036605,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_85",
+   "corner_displacement_px": 367.9871730470876,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_86",
+   "corner_displacement_px": 381.9437630960469,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_87",
+   "corner_displacement_px": 361.5190346286725,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_88",
+   "corner_displacement_px": 376.04839352573873,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_89",
+   "corner_displacement_px": 369.3401086016991,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_90",
+   "corner_displacement_px": 361.3384934133416,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_91",
+   "corner_displacement_px": 381.43660887153794,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_92",
+   "corner_displacement_px": 362.64927837242317,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_93",
+   "corner_displacement_px": 374.6434521936154,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_94",
+   "corner_displacement_px": 346.56327343534576,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_95",
+   "corner_displacement_px": 365.84320425372044,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_96",
+   "corner_displacement_px": 432.059349833932,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_97",
+   "corner_displacement_px": 395.70380567779966,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_98",
+   "corner_displacement_px": 380.91253026464057,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_99",
+   "corner_displacement_px": 379.9874702733745,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_100",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_101",
+   "corner_displacement_px": 377.5333380440439,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_102",
+   "corner_displacement_px": 415.04478627106636,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_103",
+   "corner_displacement_px": 374.2621870713675,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_104",
+   "corner_displacement_px": 382.6466869489047,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_105",
+   "corner_displacement_px": 378.0641691765812,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_106",
+   "corner_displacement_px": 374.18856823858187,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_107",
+   "corner_displacement_px": 369.71967372928384,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_108",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_109",
+   "corner_displacement_px": 371.2335648027729,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_110",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_018/patch_111",
+   "corner_displacement_px": 368.9828962075024,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_112",
+   "corner_displacement_px": 376.9835454900156,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_113",
+   "corner_displacement_px": 391.77732968796545,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_114",
+   "corner_displacement_px": 368.0356976884251,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_115",
+   "corner_displacement_px": 380.37280716789036,
+   "fail": null
+  },
+  {
+   "pair": "ROI_018/patch_116",
+   "corner_displacement_px": 370.02465353657817,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_0",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_2",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_3",
+   "corner_displacement_px": 373.98847814493996,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_4",
+   "corner_displacement_px": 426.89563960859715,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_5",
+   "corner_displacement_px": 422.2931878889618,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_6",
+   "corner_displacement_px": 360.367031636462,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_7",
+   "corner_displacement_px": 372.32574518260526,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_8",
+   "corner_displacement_px": 380.09474000547806,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_9",
+   "corner_displacement_px": 380.2678180695664,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_10",
+   "corner_displacement_px": 372.5577952669976,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_11",
+   "corner_displacement_px": 380.0086544177461,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_12",
+   "corner_displacement_px": 372.0272172408533,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_13",
+   "corner_displacement_px": 377.0088542966097,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_14",
+   "corner_displacement_px": 382.01494874589815,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_15",
+   "corner_displacement_px": 358.72083960380917,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_16",
+   "corner_displacement_px": 375.90442613240384,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_17",
+   "corner_displacement_px": 384.249425706082,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_18",
+   "corner_displacement_px": 373.63132176603597,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_19",
+   "corner_displacement_px": 370.80231746706863,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_20",
+   "corner_displacement_px": 371.331986827238,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_21",
+   "corner_displacement_px": 379.7644247346306,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_22",
+   "corner_displacement_px": 374.63302476725096,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_23",
+   "corner_displacement_px": 365.1785752559759,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_24",
+   "corner_displacement_px": 367.8263909827881,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_25",
+   "corner_displacement_px": 363.3850032435443,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_26",
+   "corner_displacement_px": 364.7053361992094,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_27",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_28",
+   "corner_displacement_px": 427.5636735305598,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_29",
+   "corner_displacement_px": 364.52629097508617,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_30",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_31",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_32",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_33",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_34",
+   "corner_displacement_px": 382.6814979817937,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_35",
+   "corner_displacement_px": 366.6194560046486,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_36",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_37",
+   "corner_displacement_px": 372.5255817349421,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_38",
+   "corner_displacement_px": 374.4131888311929,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_39",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_40",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_41",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_42",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_43",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_44",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_45",
+   "corner_displacement_px": 375.479133509919,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_46",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_47",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_48",
+   "corner_displacement_px": 369.3551535638738,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_49",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_50",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_51",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_52",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_53",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_54",
+   "corner_displacement_px": 389.7857106898636,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_55",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_56",
+   "corner_displacement_px": 371.9112329731886,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_57",
+   "corner_displacement_px": 378.9168681687826,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_58",
+   "corner_displacement_px": 372.2519139738572,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_59",
+   "corner_displacement_px": 357.51322589798883,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_60",
+   "corner_displacement_px": 370.3922179325538,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_61",
+   "corner_displacement_px": 363.4628684547349,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_62",
+   "corner_displacement_px": 378.18178016449855,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_63",
+   "corner_displacement_px": 367.6416883522446,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_64",
+   "corner_displacement_px": 383.4468523065062,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_65",
+   "corner_displacement_px": 376.65813882289814,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_66",
+   "corner_displacement_px": 373.24635857874233,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_67",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_68",
+   "corner_displacement_px": 382.4026726920778,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_69",
+   "corner_displacement_px": 359.03764941834345,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_70",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_71",
+   "corner_displacement_px": 378.1447609524939,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_72",
+   "corner_displacement_px": 371.23499026549655,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_73",
+   "corner_displacement_px": 341.2980936419065,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_74",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_75",
+   "corner_displacement_px": 394.6453637841456,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_76",
+   "corner_displacement_px": 389.75104379948874,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_77",
+   "corner_displacement_px": 441.8201005529917,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_78",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_79",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_80",
+   "corner_displacement_px": 367.7010554958689,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_81",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_82",
+   "corner_displacement_px": 354.27248880672056,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_83",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_84",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_85",
+   "corner_displacement_px": 426.5841848817865,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_86",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_87",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_88",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_89",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_90",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_91",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_92",
+   "corner_displacement_px": 373.6848102893789,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_93",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_94",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_95",
+   "corner_displacement_px": 341.0662902839489,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_96",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_97",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_98",
+   "corner_displacement_px": 362.53307264380106,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_99",
+   "corner_displacement_px": 384.3335447222418,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_100",
+   "corner_displacement_px": 375.1891990308152,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_101",
+   "corner_displacement_px": 360.7686580286146,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_102",
+   "corner_displacement_px": 364.30083672194183,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_103",
+   "corner_displacement_px": 373.9113700133249,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_104",
+   "corner_displacement_px": 379.4189640362316,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_105",
+   "corner_displacement_px": 363.80021495375775,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_106",
+   "corner_displacement_px": 369.0652204359938,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_107",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_108",
+   "corner_displacement_px": 374.3484346765317,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_109",
+   "corner_displacement_px": 376.35442532068384,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_110",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_111",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_112",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_113",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_114",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_115",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_116",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_117",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_118",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_119",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_120",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_121",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_122",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_123",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_124",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_125",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_126",
+   "corner_displacement_px": 419.58257782034764,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_127",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_128",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_129",
+   "corner_displacement_px": 408.62379497598914,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_130",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_131",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_132",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_133",
+   "corner_displacement_px": 413.290810148519,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_134",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_135",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_136",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_137",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_138",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_139",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_140",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_141",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_142",
+   "corner_displacement_px": 414.73514506311557,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_143",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_144",
+   "corner_displacement_px": 359.66724145629644,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_145",
+   "corner_displacement_px": 377.20136042301414,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_146",
+   "corner_displacement_px": 401.08127707919465,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_147",
+   "corner_displacement_px": 374.0045929148271,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_148",
+   "corner_displacement_px": 342.1945182019063,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_149",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_150",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_151",
+   "corner_displacement_px": 382.28696283939644,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_152",
+   "corner_displacement_px": 383.8671663414025,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_153",
+   "corner_displacement_px": 369.1733647622043,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_154",
+   "corner_displacement_px": 364.8129873500418,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_155",
+   "corner_displacement_px": 428.3915853258958,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_156",
+   "corner_displacement_px": 363.9520008397913,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_157",
+   "corner_displacement_px": 358.801464715821,
+   "fail": null
+  },
+  {
+   "pair": "ROI_050/patch_158",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_050/patch_159",
+   "corner_displacement_px": 363.7918617663471,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_0",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_2",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_3",
+   "corner_displacement_px": 370.75803469948886,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_4",
+   "corner_displacement_px": 342.0647152099792,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_5",
+   "corner_displacement_px": 401.9970923438566,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_6",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_7",
+   "corner_displacement_px": 375.11501696106666,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_8",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_9",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_10",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_11",
+   "corner_displacement_px": 370.1818714775947,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_12",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_13",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_14",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_15",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_16",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_17",
+   "corner_displacement_px": 415.5521228478402,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_18",
+   "corner_displacement_px": 416.0112616414929,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_19",
+   "corner_displacement_px": 375.63127397626005,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_20",
+   "corner_displacement_px": 425.75301178593827,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_21",
+   "corner_displacement_px": 378.97706266473887,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_22",
+   "corner_displacement_px": 379.283769473303,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_23",
+   "corner_displacement_px": 378.4802648211503,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_24",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_25",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_26",
+   "corner_displacement_px": 371.08431498168295,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_27",
+   "corner_displacement_px": 363.92176985345486,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_28",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_29",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_30",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_31",
+   "corner_displacement_px": 368.4477163460775,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_32",
+   "corner_displacement_px": 435.57567263184467,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_33",
+   "corner_displacement_px": 398.0481816175101,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_34",
+   "corner_displacement_px": 431.01924923171043,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_35",
+   "corner_displacement_px": 377.0800286138636,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_36",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_37",
+   "corner_displacement_px": 376.454635389937,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_38",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_39",
+   "corner_displacement_px": 435.3486020166157,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_40",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_41",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_42",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_43",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_44",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_45",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_46",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_47",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_48",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_49",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_50",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_51",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_52",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_53",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_54",
+   "corner_displacement_px": 355.74133015321553,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_55",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_56",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_57",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_58",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_59",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_60",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_61",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_62",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_63",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_64",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_65",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_66",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_67",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_68",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_69",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_70",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_71",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_72",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_73",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_74",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_75",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_76",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_77",
+   "corner_displacement_px": 366.79126954252985,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_78",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_79",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_80",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_81",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_82",
+   "corner_displacement_px": 386.67127002120463,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_83",
+   "corner_displacement_px": 385.31037931822016,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_84",
+   "corner_displacement_px": 367.8493665231768,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_85",
+   "corner_displacement_px": 407.2973350158391,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_86",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_87",
+   "corner_displacement_px": 355.51049792281935,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_88",
+   "corner_displacement_px": 380.678277611066,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_89",
+   "corner_displacement_px": 366.20425140947026,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_90",
+   "corner_displacement_px": 364.971358349339,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_91",
+   "corner_displacement_px": 398.5397144993296,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_92",
+   "corner_displacement_px": 360.99182579988076,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_93",
+   "corner_displacement_px": 363.5704900405435,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_94",
+   "corner_displacement_px": 370.2413487990134,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_95",
+   "corner_displacement_px": 375.1309419205745,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_96",
+   "corner_displacement_px": 379.2471929494369,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_97",
+   "corner_displacement_px": 373.12226033560114,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_98",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_99",
+   "corner_displacement_px": 360.0006818005421,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_100",
+   "corner_displacement_px": 390.7628992523944,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_101",
+   "corner_displacement_px": 411.6638979593883,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_102",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_103",
+   "corner_displacement_px": 411.6875671610408,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_104",
+   "corner_displacement_px": 372.3600602595539,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_105",
+   "corner_displacement_px": 508.2123679240143,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_106",
+   "corner_displacement_px": 373.8147267521807,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_107",
+   "corner_displacement_px": 361.2024635044012,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_108",
+   "corner_displacement_px": 370.96733166442436,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_109",
+   "corner_displacement_px": 358.49761782083675,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_110",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_111",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_112",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_113",
+   "corner_displacement_px": 416.7118195045991,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_114",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_115",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_116",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_117",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_118",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_119",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_120",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_121",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_122",
+   "corner_displacement_px": 374.8650856288786,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_123",
+   "corner_displacement_px": 381.53062852047196,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_124",
+   "corner_displacement_px": 383.7814106622072,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_125",
+   "corner_displacement_px": 361.0325830265375,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_126",
+   "corner_displacement_px": 366.0111576784955,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_127",
+   "corner_displacement_px": 379.86786543963717,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_128",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_129",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_130",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_131",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_132",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_133",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_134",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_135",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_136",
+   "corner_displacement_px": 407.62787504737275,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_137",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_138",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_139",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_140",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_141",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_142",
+   "corner_displacement_px": 407.3000344139674,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_143",
+   "corner_displacement_px": 375.2194478585956,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_144",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_145",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_146",
+   "corner_displacement_px": 366.8008475783704,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_147",
+   "corner_displacement_px": 395.48301225103467,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_148",
+   "corner_displacement_px": 378.4940722095827,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_149",
+   "corner_displacement_px": 363.07067585671797,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_150",
+   "corner_displacement_px": 367.31405987643984,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_151",
+   "corner_displacement_px": 349.50812260411874,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_152",
+   "corner_displacement_px": 383.4425670615732,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_153",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_154",
+   "corner_displacement_px": 373.26243425912844,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_155",
+   "corner_displacement_px": 367.60358101517204,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_156",
+   "corner_displacement_px": 389.0512744376801,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_157",
+   "corner_displacement_px": 379.7529844375725,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_158",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_159",
+   "corner_displacement_px": 359.5050160166929,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_160",
+   "corner_displacement_px": 381.0128114127904,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_161",
+   "corner_displacement_px": 366.9608253688715,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_162",
+   "corner_displacement_px": 365.7519995659615,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_163",
+   "corner_displacement_px": 343.7999631094849,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_164",
+   "corner_displacement_px": 373.6699753699735,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_165",
+   "corner_displacement_px": 353.6811482869588,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_166",
+   "corner_displacement_px": 381.4205770840956,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_167",
+   "corner_displacement_px": 355.2678603753334,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_168",
+   "corner_displacement_px": 370.5173397954155,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_169",
+   "corner_displacement_px": 384.93164012786707,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_170",
+   "corner_displacement_px": 369.8697422236583,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_171",
+   "corner_displacement_px": 369.8647465997,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_172",
+   "corner_displacement_px": 368.6906051886363,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_173",
+   "corner_displacement_px": 368.07037401181503,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_174",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_175",
+   "corner_displacement_px": 377.1449535424781,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_176",
+   "corner_displacement_px": 352.9126854018881,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_177",
+   "corner_displacement_px": 376.3683682215214,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_178",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_179",
+   "corner_displacement_px": 361.07101156644694,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_180",
+   "corner_displacement_px": 349.3579892987834,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_181",
+   "corner_displacement_px": 379.54104527542756,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_182",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_183",
+   "corner_displacement_px": 362.77199388724785,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_184",
+   "corner_displacement_px": 377.9507518018828,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_185",
+   "corner_displacement_px": 376.9856963943768,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_186",
+   "corner_displacement_px": 378.5633999990184,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_187",
+   "corner_displacement_px": 381.46415613370294,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_188",
+   "corner_displacement_px": 364.9899667557111,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_189",
+   "corner_displacement_px": 365.4852418298518,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_190",
+   "corner_displacement_px": 356.9732027722885,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_191",
+   "corner_displacement_px": 371.81198786228435,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_192",
+   "corner_displacement_px": 361.3169279066334,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_193",
+   "corner_displacement_px": 383.07701034676205,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_194",
+   "corner_displacement_px": 378.32842585436043,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_195",
+   "corner_displacement_px": 374.8589761803409,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_196",
+   "corner_displacement_px": 377.22102582336873,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_197",
+   "corner_displacement_px": 384.6664202658305,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_198",
+   "corner_displacement_px": 384.3652988978172,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_199",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_200",
+   "corner_displacement_px": 420.2752556246022,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_201",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_202",
+   "corner_displacement_px": 385.75253103118496,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_203",
+   "corner_displacement_px": 349.6508359261475,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_204",
+   "corner_displacement_px": 381.7947930259277,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_205",
+   "corner_displacement_px": 357.36095943263456,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_206",
+   "corner_displacement_px": 370.93844753680384,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_207",
+   "corner_displacement_px": 379.47124446692624,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_208",
+   "corner_displacement_px": 357.2996956979716,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_209",
+   "corner_displacement_px": 364.41848264383947,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_210",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_055/patch_211",
+   "corner_displacement_px": 382.77500789369145,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_212",
+   "corner_displacement_px": 376.22299663365413,
+   "fail": null
+  },
+  {
+   "pair": "ROI_055/patch_213",
+   "corner_displacement_px": 375.4285849480156,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_0",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_2",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_3",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_4",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_5",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_6",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_7",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_8",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_9",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_10",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_11",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_12",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_13",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_14",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_15",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_16",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_17",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_18",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_19",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_20",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_21",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_22",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_23",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_24",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_25",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_26",
+   "corner_displacement_px": 412.8440413389475,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_27",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_28",
+   "corner_displacement_px": 379.1526348740583,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_29",
+   "corner_displacement_px": 395.2571318630105,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_30",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_31",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_32",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_33",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_34",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_35",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_36",
+   "corner_displacement_px": 458.1113050580563,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_37",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_38",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_39",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_40",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_41",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_42",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_43",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_44",
+   "corner_displacement_px": 385.47590125373245,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_45",
+   "corner_displacement_px": 377.0771635786792,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_46",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_47",
+   "corner_displacement_px": 377.2022793751158,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_48",
+   "corner_displacement_px": 349.09166848597135,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_49",
+   "corner_displacement_px": 379.98926649583115,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_50",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_51",
+   "corner_displacement_px": 368.61831359262067,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_52",
+   "corner_displacement_px": 343.3357511386707,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_53",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_54",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_55",
+   "corner_displacement_px": 360.72979123865304,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_56",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_57",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_58",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_59",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_60",
+   "corner_displacement_px": 412.6324628294862,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_61",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_62",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_63",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_64",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_65",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_66",
+   "corner_displacement_px": 373.3556557003774,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_67",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_68",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_69",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_70",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_71",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_72",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_73",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_74",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_75",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_76",
+   "corner_displacement_px": 347.8029199626455,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_77",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_78",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_79",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_80",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_81",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_82",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_83",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_84",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_85",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_86",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_87",
+   "corner_displacement_px": 390.2874026331898,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_88",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_89",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_90",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_91",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_92",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_93",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_94",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_95",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_96",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_97",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_98",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_99",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_100",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_101",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_102",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_103",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_104",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_105",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_106",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_107",
+   "corner_displacement_px": 412.14113310921334,
+   "fail": null
+  },
+  {
+   "pair": "ROI_067/patch_108",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_109",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_110",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_111",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_112",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_113",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_114",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_115",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_116",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_117",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_118",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_067/patch_119",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_0",
+   "corner_displacement_px": 383.5670330101856,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_1",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_2",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_3",
+   "corner_displacement_px": 367.6088893226465,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_4",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_5",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_6",
+   "corner_displacement_px": 378.6407687227487,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_7",
+   "corner_displacement_px": 369.75396935797033,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_8",
+   "corner_displacement_px": 380.11056306119804,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_9",
+   "corner_displacement_px": 384.02212135555914,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_10",
+   "corner_displacement_px": 373.91639639261984,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_11",
+   "corner_displacement_px": 368.6419599293216,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_12",
+   "corner_displacement_px": 368.6780472793639,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_13",
+   "corner_displacement_px": 376.15726179233565,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_14",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_15",
+   "corner_displacement_px": 370.64897460246647,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_16",
+   "corner_displacement_px": 365.98543225844963,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_17",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_18",
+   "corner_displacement_px": 361.19741477342484,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_19",
+   "corner_displacement_px": 382.9058092730561,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_20",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_21",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_22",
+   "corner_displacement_px": 353.6240842319592,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_23",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_24",
+   "corner_displacement_px": 375.8867853762107,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_25",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_26",
+   "corner_displacement_px": 408.99146748054153,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_27",
+   "corner_displacement_px": 364.0407427212482,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_28",
+   "corner_displacement_px": 375.36460328148456,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_29",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_30",
+   "corner_displacement_px": 375.8942018034585,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_31",
+   "corner_displacement_px": 375.23435360458666,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_32",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_33",
+   "corner_displacement_px": 376.8399726204483,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_34",
+   "corner_displacement_px": 369.71470670761005,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_35",
+   "corner_displacement_px": 371.34282164497847,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_36",
+   "corner_displacement_px": 371.8433625042905,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_37",
+   "corner_displacement_px": 371.74175904035513,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_38",
+   "corner_displacement_px": 424.60345635333755,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_39",
+   "corner_displacement_px": 380.8533325965946,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_40",
+   "corner_displacement_px": 373.76056160854705,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_41",
+   "corner_displacement_px": 395.48246720561235,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_42",
+   "corner_displacement_px": 375.822103911249,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_43",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_44",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_45",
+   "corner_displacement_px": 364.5713268190493,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_46",
+   "corner_displacement_px": 381.50314642514974,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_47",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_48",
+   "corner_displacement_px": 383.12572258942606,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_49",
+   "corner_displacement_px": 366.48398109107944,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_50",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_51",
+   "corner_displacement_px": 366.39120927277645,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_52",
+   "corner_displacement_px": 364.6344023039791,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_53",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_54",
+   "corner_displacement_px": 378.22685836829817,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_55",
+   "corner_displacement_px": 370.7935900122873,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_56",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_57",
+   "corner_displacement_px": 376.8476789470487,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_58",
+   "corner_displacement_px": 375.39310756703446,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_59",
+   "corner_displacement_px": 430.0529655632175,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_60",
+   "corner_displacement_px": 376.1415048690659,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_61",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_62",
+   "corner_displacement_px": 398.9681203706441,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_63",
+   "corner_displacement_px": 360.9364442907357,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_64",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_65",
+   "corner_displacement_px": 384.9573128872378,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_66",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_67",
+   "corner_displacement_px": 379.18442286254947,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_68",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_69",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_70",
+   "corner_displacement_px": 379.69713272217984,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_71",
+   "corner_displacement_px": 400.13332308915795,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_72",
+   "corner_displacement_px": 415.0953594796879,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_73",
+   "corner_displacement_px": 381.6336482248264,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_74",
+   "corner_displacement_px": 363.7610164746788,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_75",
+   "corner_displacement_px": 378.26089973401764,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_76",
+   "corner_displacement_px": 369.3866443685745,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_77",
+   "corner_displacement_px": 431.9346378477685,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_78",
+   "corner_displacement_px": 455.6143636029276,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_79",
+   "corner_displacement_px": 356.5888807467749,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_80",
+   "corner_displacement_px": 367.9408556698272,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_81",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_82",
+   "corner_displacement_px": 359.6586296449555,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_83",
+   "corner_displacement_px": 362.5373653744949,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_84",
+   "corner_displacement_px": 461.5060131594444,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_85",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_86",
+   "corner_displacement_px": 410.44537146331083,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_87",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_88",
+   "corner_displacement_px": 370.0166543594842,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_89",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_90",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_91",
+   "corner_displacement_px": 371.8102461164,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_92",
+   "corner_displacement_px": 368.41110246003376,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_93",
+   "corner_displacement_px": 370.5914996751302,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_94",
+   "corner_displacement_px": 368.0849604483606,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_95",
+   "corner_displacement_px": 370.23527828930867,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_96",
+   "corner_displacement_px": 378.22948865465645,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_97",
+   "corner_displacement_px": 378.8324150368517,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_98",
+   "corner_displacement_px": 361.00597752666556,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_99",
+   "corner_displacement_px": 380.1676762842885,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_100",
+   "corner_displacement_px": 375.03893226577446,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_101",
+   "corner_displacement_px": 368.96499461808406,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_102",
+   "corner_displacement_px": 374.9835332342193,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_103",
+   "corner_displacement_px": 350.9240150711179,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_104",
+   "corner_displacement_px": 394.83040277770243,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_105",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_106",
+   "corner_displacement_px": 373.0485461503382,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_107",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_108",
+   "corner_displacement_px": 408.46735348210734,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_109",
+   "corner_displacement_px": 378.1738069373296,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_110",
+   "corner_displacement_px": 389.3045162700401,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_111",
+   "corner_displacement_px": 359.28718805498477,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_112",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_113",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_114",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_115",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_116",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_117",
+   "corner_displacement_px": 380.61018560794315,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_118",
+   "corner_displacement_px": 372.62140865694744,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_119",
+   "corner_displacement_px": 383.25052897475547,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_120",
+   "corner_displacement_px": 371.62430789777727,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_121",
+   "corner_displacement_px": 360.4135657445514,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_122",
+   "corner_displacement_px": 376.44995427712576,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_123",
+   "corner_displacement_px": 497.39186490512117,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_124",
+   "corner_displacement_px": 372.1804122779919,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_125",
+   "corner_displacement_px": 374.5192498586879,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_126",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_127",
+   "corner_displacement_px": 380.22467410074387,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_128",
+   "corner_displacement_px": 370.41414858180525,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_129",
+   "corner_displacement_px": 369.1881405567191,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_130",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_131",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_132",
+   "corner_displacement_px": 363.36790489379035,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_133",
+   "corner_displacement_px": 377.97322508519295,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_134",
+   "corner_displacement_px": 409.0127483437149,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_135",
+   "corner_displacement_px": 420.0405306908334,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_136",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_137",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_138",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_139",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_140",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_141",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_142",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_143",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_144",
+   "corner_displacement_px": 382.55386639068695,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_145",
+   "corner_displacement_px": 396.9192479613229,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_146",
+   "corner_displacement_px": 384.8921756524892,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_147",
+   "corner_displacement_px": 424.83642619106223,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_148",
+   "corner_displacement_px": 391.33221401062343,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_149",
+   "corner_displacement_px": 398.9539606368414,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_150",
+   "corner_displacement_px": 374.09000765049416,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_151",
+   "corner_displacement_px": 394.0888973618479,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_152",
+   "corner_displacement_px": 398.28976619514714,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_153",
+   "corner_displacement_px": 384.00788031485206,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_154",
+   "corner_displacement_px": 371.5173832961622,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_155",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_156",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_157",
+   "corner_displacement_px": 391.66165893677714,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_158",
+   "corner_displacement_px": 368.44119712208,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_159",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_160",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  },
+  {
+   "pair": "ROI_078/patch_161",
+   "corner_displacement_px": 380.3400459846625,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_162",
+   "corner_displacement_px": 364.4381334348865,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_163",
+   "corner_displacement_px": 371.8415859975772,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_164",
+   "corner_displacement_px": 356.94097112963016,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_165",
+   "corner_displacement_px": 377.75798445184176,
+   "fail": null
+  },
+  {
+   "pair": "ROI_078/patch_166",
+   "corner_displacement_px": null,
+   "fail": "invalid_corner_projection"
+  }
+ ],
+ "manifest_sha256": "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c",
+ "step": 86400,
+ "weights_sha256": "6021dbe84da0bee8adff12ea6fef6931ad3a4fd8ec940b70718bb313cb0f4f9f"
+}

@@ -23,7 +23,7 @@ def pair_errors(ds: Dataset, split: str, preds: dict[str, Pred]) -> np.ndarray:
     out = []
     for p in ds.labelled(split):
         pr = preds.get(p)
-        out.append(pair_error(ds, split, p, pr.A if pr else None))
+        out.append(pair_error(ds, split, p, pr.transform if pr else None))
     return np.array(out)
 
 

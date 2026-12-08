@@ -28,15 +28,22 @@ from workbench.records import tomllib
 from workbench.tbwriter import ScalarWriter
 
 
-def check_gpu(expected_processes):
+def gpu_processes():
     gpu = os.environ["CUDA_VISIBLE_DEVICES"]
     processes = subprocess.check_output(
         ["nvidia-smi", "-i", gpu, "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
         text=True, timeout=10,
     )
     pids = set(processes.split())
-    if len(pids) != expected_processes or any(not pid.isdigit() for pid in pids):
-        raise RuntimeError(f"GPU {gpu}: expected {expected_processes} compute processes, found {processes!r}")
+    if any(not pid.isdigit() for pid in pids):
+        raise RuntimeError(f"GPU {gpu}: unexpected nvidia-smi output {processes!r}")
+    return pids
+
+
+def check_gpu(expected_processes):
+    pids = gpu_processes()
+    if len(pids) != expected_processes:
+        raise RuntimeError(f"GPU process count is {len(pids)}, expected {expected_processes}")
 
 
 def save_torch(path, state):
@@ -45,12 +52,10 @@ def save_torch(path, state):
     staged.replace(path)
 
 
-def fit(model, optimizer, scheduler, losses, cfg, root, checkpoint, deadline, state, details):
-    from data import MoonPairs, batches
+def fit(model, optimizer, scheduler, losses, cfg, train_data, val_data, checkpoint, deadline, state, details):
+    from data import batches
     from evaluate import validate
 
-    train_data = MoonPairs(root, "train", cfg)
-    val_data = MoonPairs(root, "val", cfg)
     steps_per_epoch = math.ceil(len(train_data) / cfg["batch_size"])
     completed = 0 if state is None else state["updates"]
     if state is not None:
@@ -134,7 +139,6 @@ def main():
         return
 
     root = root_for(CURRENT, default=REPO.parent.parent / "dataset" / "Moon-v2")
-    deadline = time.monotonic() + args.segment_hours * 3600
     CKPT.mkdir(parents=True, exist_ok=True)
     checkpoint = CKPT / "training.pt"
     launch.begin(
@@ -148,6 +152,7 @@ def main():
     try:
         verify_upstream(cfg)
         from SSHNet import SSHNet
+        from data import MoonPairs
         from evaluate import evaluate_test
         from utils.loss import loss_func
         from utils.utils import seed_everything
@@ -156,25 +161,11 @@ def main():
         runtime.update(torch=torch.__version__, torchvision=torchvision.__version__,
                        kornia=kornia.__version__, opencv=cv2.__version__)
         details["versions"] = runtime
-        check_gpu(0)
-        if not torch.cuda.is_available():
-            raise RuntimeError("SSHNet training requires CUDA")
-        details["gpu_model"] = torch.cuda.get_device_name()
         torch.set_num_threads(cfg["workers"])
-        torch.backends.cuda.preferred_linalg_library("cusolver")
         cv2.setNumThreads(1)
         seed_everything(cfg["seed"])
 
-        model = SSHNet(trans=cfg["trans"], homo=cfg["homo"]).cuda()
-        check_gpu(1)
-        optimizer = getattr(torch.optim, cfg["optimizer"])(
-            model.parameters(), lr=cfg["max_lr"], weight_decay=cfg["weight_decay"]
-        )
-        scheduler = torch.optim.lr_scheduler.OneCycleLR(
-            optimizer, max_lr=cfg["max_lr"], total_steps=cfg["num_steps"] + cfg["schedule_extra_steps"],
-            pct_start=cfg["pct_start"], anneal_strategy=cfg["anneal_strategy"],
-            cycle_momentum=cfg["cycle_momentum"],
-        )
+        model = SSHNet(trans=cfg["trans"], homo=cfg["homo"])
         state = torch.load(checkpoint, map_location="cpu") if checkpoint.is_file() else None
         terminal = cfg["num_steps"] + 1
         completed = 0 if state is None else state["updates"]
@@ -184,10 +175,36 @@ def main():
             model.load_state_dict(state["model"])
         details.update(step=completed - 1, updates=completed)
         if completed < terminal:
-            perceptual = loss_func(cfg["trans_loss"]).cuda().requires_grad_(False)
+            perceptual = loss_func(cfg["trans_loss"]).requires_grad_(False)
             correlation = loss_func(cfg["feature_loss"])
-            completed = fit(model, optimizer, scheduler, (perceptual, correlation), cfg,
-                            root, checkpoint, deadline, state, details)
+            train_data = MoonPairs(root, "train", cfg)
+            val_data = MoonPairs(root, "val", cfg)
+
+        # Decode the input on the CPU before taking a card. If another job
+        # claimed the selected GPU in the meantime, keep waiting on the CPU.
+        if gpu_processes():
+            print("CPU preparation finished; waiting for the selected GPU to be idle", flush=True)
+            while gpu_processes():
+                time.sleep(30)
+        check_gpu(0)
+        if not torch.cuda.is_available():
+            raise RuntimeError("SSHNet training requires CUDA")
+        deadline = time.monotonic() + args.segment_hours * 3600
+        details["gpu_model"] = torch.cuda.get_device_name()
+        torch.backends.cuda.preferred_linalg_library("cusolver")
+        model.cuda()
+        check_gpu(1)
+        optimizer = getattr(torch.optim, cfg["optimizer"])(
+            model.parameters(), lr=cfg["max_lr"], weight_decay=cfg["weight_decay"]
+        )
+        scheduler = torch.optim.lr_scheduler.OneCycleLR(
+            optimizer, max_lr=cfg["max_lr"], total_steps=cfg["num_steps"] + cfg["schedule_extra_steps"],
+            pct_start=cfg["pct_start"], anneal_strategy=cfg["anneal_strategy"],
+            cycle_momentum=cfg["cycle_momentum"],
+        )
+        if completed < terminal:
+            completed = fit(model, optimizer, scheduler, (perceptual.cuda(), correlation), cfg,
+                            train_data, val_data, checkpoint, deadline, state, details)
         if completed == terminal:
             check_gpu(1)
             terminal_weights = CKPT / "terminal_sshnet.pt"

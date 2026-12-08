@@ -46,6 +46,21 @@ def check_gpu(expected_processes):
         raise RuntimeError(f"GPU process count is {len(pids)}, expected {expected_processes}")
 
 
+def wait_for_idle_gpu():
+    # Other queues may release their CUDA process briefly between jobs.
+    # Require a sustained gap before touching the selected card.
+    print("CPU preparation finished; waiting for the selected GPU to be idle", flush=True)
+    idle_since = None
+    while True:
+        if gpu_processes():
+            idle_since = None
+        elif idle_since is None:
+            idle_since = time.monotonic()
+        elif time.monotonic() - idle_since >= 120:
+            return
+        time.sleep(5)
+
+
 def save_torch(path, state):
     staged = path.with_suffix(".tmp")
     torch.save(state, staged)
@@ -67,6 +82,7 @@ def fit(model, optimizer, scheduler, losses, cfg, train_data, val_data, checkpoi
     print(f"Training from {completed} updates, {steps_per_epoch} batches per epoch", flush=True)
     last_index = cfg["num_steps"]
     check_gpu(1)
+    next_gpu_check = time.monotonic() + 15
     with ScalarWriter(RUN / "tb" / "main" / "scalars") as scalars:
         epoch = first_epoch
         while completed <= last_index:
@@ -87,9 +103,11 @@ def fit(model, optimizer, scheduler, losses, cfg, train_data, val_data, checkpoi
                         scalars.add(f"loss/{name}", value, step)
                     scalars.add("lr", optimizer.param_groups[0]["lr"], step)
                 if step % 100 == 0:
-                    check_gpu(1)
                     seconds_per_update = (time.monotonic() - started) / i
                     print(f"index={step}/{last_index} sec/update={seconds_per_update:.3f} {values}", flush=True)
+                if time.monotonic() >= next_gpu_check:
+                    check_gpu(1)
+                    next_gpu_check = time.monotonic() + 15
                 is_val = step > 0 and step % cfg["val_freq"] == 0
                 if is_val:
                     validate(model, val_data, cfg, step, RUN, scalars)
@@ -182,10 +200,7 @@ def main():
 
         # Decode the input on the CPU before taking a card. If another job
         # claimed the selected GPU in the meantime, keep waiting on the CPU.
-        if gpu_processes():
-            print("CPU preparation finished; waiting for the selected GPU to be idle", flush=True)
-            while gpu_processes():
-                time.sleep(30)
+        wait_for_idle_gpu()
         check_gpu(0)
         if not torch.cuda.is_available():
             raise RuntimeError("SSHNet training requires CUDA")

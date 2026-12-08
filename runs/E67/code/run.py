@@ -1,0 +1,181 @@
+"""Train and score the pinned SSHNet-IHN on the Moon-v2 manifests for #324."""
+import argparse
+from importlib.metadata import version
+import math
+from pathlib import Path
+import sys
+import time
+
+
+RUN = Path(__file__).resolve().parents[1]
+REPO = RUN.parents[1]
+CONFIG = RUN / "configs" / "main.toml"
+CKPT = RUN / "ckpt" / "main"
+sys.path.insert(0, str(REPO))
+
+import cv2
+import kornia
+import torch
+import torchvision
+
+from data import MoonPairs, batches
+from evaluate import evaluate_test, validate
+from geometry import verify_coordinates
+from model import load_upstream, update
+from moonlib.data_version import CURRENT, root_for
+from workbench import launch
+from workbench.records import tomllib
+from workbench.tbwriter import ScalarWriter
+
+
+def save_torch(path, state):
+    staged = path.with_suffix(".tmp")
+    torch.save(state, staged)
+    staged.replace(path)
+
+
+def fit(model, optimizer, scheduler, losses, cfg, root, checkpoint, deadline, state, details):
+    train_data = MoonPairs(root, "train", cfg)
+    val_data = MoonPairs(root, "val", cfg)
+    steps_per_epoch = math.ceil(len(train_data) / cfg["batch_size"])
+    completed = 0 if state is None else state["updates"]
+    if state is not None:
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        torch.set_rng_state(state["cpu_rng"])
+        torch.cuda.set_rng_state(state["cuda_rng"])
+    first_epoch, skip = divmod(completed, steps_per_epoch)
+    print(f"Training from {completed} updates, {steps_per_epoch} batches per epoch", flush=True)
+    last_index = cfg["num_steps"]
+    with ScalarWriter(RUN / "tb" / "main" / "scalars") as scalars:
+        epoch = first_epoch
+        while completed <= last_index:
+            loader = batches(train_data, cfg, epoch, skip=skip)
+            skip = 0
+            started = time.monotonic()
+            for i, batch in enumerate(loader, start=1):
+                step = completed
+                try:
+                    values = update(model, optimizer, scheduler, *losses, batch, cfg)
+                except (torch.linalg.LinAlgError, FloatingPointError):
+                    print(f"SSHNet update failed at index {step} on {list(batch[0])}", flush=True)
+                    raise
+                completed += 1
+                details.update(step=step, updates=completed)
+                if step % 20 == 0:
+                    for name, value in values.items():
+                        scalars.add(f"loss/{name}", value, step)
+                    scalars.add("lr", optimizer.param_groups[0]["lr"], step)
+                if step % 100 == 0:
+                    seconds_per_update = (time.monotonic() - started) / i
+                    print(f"index={step}/{last_index} sec/update={seconds_per_update:.3f} {values}", flush=True)
+                is_val = step > 0 and step % cfg["val_freq"] == 0
+                if is_val:
+                    validate(model, val_data, cfg, step, RUN, scalars)
+                segment_done = time.monotonic() >= deadline
+                if completed % steps_per_epoch == 0 or is_val or segment_done or step == last_index:
+                    save_torch(checkpoint, {
+                        "config": cfg,
+                        "updates": completed,
+                        "model": model.state_dict(),
+                        "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(),
+                        "cpu_rng": torch.get_rng_state(),
+                        "cuda_rng": torch.cuda.get_rng_state(),
+                    })
+                    print(f"Checkpoint contains {completed} updates", flush=True)
+                if segment_done or step == last_index:
+                    return completed
+            epoch += 1
+    return completed
+
+
+def verify_upstream(cfg):
+    load_upstream(REPO / "third_party" / "SSHNet", cfg["upstream_commit"])
+    from utils import flow_utils
+    from utils.homo_utils import sequence_loss
+
+    verify_coordinates(flow_utils)
+    target = torch.zeros(1, 4, 2)
+    optical = [torch.ones_like(target) for _ in range(cfg["iters"])]
+    torch.testing.assert_close(
+        sequence_loss(optical, target),
+        torch.tensor(sum(cfg["gamma"] ** i for i in range(cfg["iters"]))),
+    )
+    print("Verified IHN corner order, warp direction, pixel centers and affine scoring", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--verify", action="store_true", help="Run the CPU coordinate checks only")
+    parser.add_argument("--segment-hours", type=float, default=3.7)
+    args = parser.parse_args()
+    if not math.isfinite(args.segment_hours) or args.segment_hours <= 0:
+        parser.error("--segment-hours must be positive")
+    cfg = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
+    verify_upstream(cfg)
+    if args.verify:
+        return
+
+    from SSHNet import SSHNet
+    from utils.loss import loss_func
+    from utils.utils import seed_everything
+
+    root = root_for(CURRENT, default=REPO.parent.parent / "dataset" / "Moon-v2")
+    deadline = time.monotonic() + args.segment_hours * 3600
+    CKPT.mkdir(parents=True, exist_ok=True)
+    checkpoint = CKPT / "training.pt"
+    runtime = {name: version(name) for name in ("albumentations", "lpips", "timm", "numpy", "einops")}
+    runtime.update(torch=torch.__version__, torchvision=torchvision.__version__,
+                   kornia=kornia.__version__, opencv=cv2.__version__)
+    launch.begin(
+        RUN, "main", [sys.executable, *sys.argv], entry=str(Path(__file__).relative_to(REPO)),
+        config_file=str(CONFIG.relative_to(REPO)), args={**cfg, **vars(args), "data_root": str(root)},
+        config={k: cfg[k] for k in ("trans", "homo", "iters", "image_size", "optical", "sar")},
+        versions=runtime, geometry_model="homography",
+    )
+    status = "fail"
+    details = {}
+    try:
+        if not torch.cuda.is_available():
+            raise RuntimeError("SSHNet training requires CUDA")
+        details["gpu_model"] = torch.cuda.get_device_name()
+        torch.set_num_threads(cfg["workers"])
+        torch.backends.cuda.preferred_linalg_library("cusolver")
+        cv2.setNumThreads(1)
+        seed_everything(cfg["seed"])
+
+        model = SSHNet(trans=cfg["trans"], homo=cfg["homo"]).cuda()
+        optimizer = getattr(torch.optim, cfg["optimizer"])(
+            model.parameters(), lr=cfg["max_lr"], weight_decay=cfg["weight_decay"]
+        )
+        scheduler = torch.optim.lr_scheduler.OneCycleLR(
+            optimizer, max_lr=cfg["max_lr"], total_steps=cfg["num_steps"] + cfg["schedule_extra_steps"],
+            pct_start=cfg["pct_start"], anneal_strategy=cfg["anneal_strategy"],
+            cycle_momentum=cfg["cycle_momentum"],
+        )
+        state = torch.load(checkpoint, map_location="cpu") if checkpoint.is_file() else None
+        terminal = cfg["num_steps"] + 1
+        completed = 0 if state is None else state["updates"]
+        if state is not None:
+            if state["config"] != cfg or not 1 <= completed <= terminal:
+                raise ValueError("Checkpoint and run configuration differ")
+            model.load_state_dict(state["model"])
+        details.update(step=completed - 1, updates=completed)
+        if completed < terminal:
+            perceptual = loss_func(cfg["trans_loss"]).cuda().requires_grad_(False)
+            correlation = loss_func(cfg["feature_loss"])
+            completed = fit(model, optimizer, scheduler, (perceptual, correlation), cfg,
+                            root, checkpoint, deadline, state, details)
+        if completed == terminal:
+            terminal_weights = CKPT / "terminal_sshnet.pt"
+            save_torch(terminal_weights, model.state_dict())
+            evaluate_test(model, cfg, root, RUN, CONFIG, terminal_weights, checkpoint)
+        details["terminal"] = completed == terminal
+        status = "ok"
+    finally:
+        launch.end(RUN, "main", status, **details)
+
+
+if __name__ == "__main__":
+    main()

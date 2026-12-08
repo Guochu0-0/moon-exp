@@ -43,16 +43,13 @@ def same_images(batch):
     return image_batch(warped), image_batch(clean), offsets.to("cuda", non_blocking=True)
 
 
-def same_predictions(model, optical, sar, iters):
-    optical_warped, optical_clean, gt_optical = same_images(optical)
-    sar_warped, sar_clean, gt_sar = same_images(sar)
-    with torch.no_grad():
-        optical_warped = model.modal_trans(optical_warped)
-        optical_clean = model.modal_trans(optical_clean)
-    return (
-        (model.homo_estimator(optical_warped, optical_clean, iters=iters), gt_optical),
-        (model.homo_estimator(sar_warped, sar_clean, iters=iters), gt_sar),
-    )
+def same_prediction(model, batch, iters, *, optical):
+    warped, clean, offsets = same_images(batch)
+    if optical:
+        with torch.no_grad():
+            warped = model.modal_trans(warped)
+            clean = model.modal_trans(clean)
+    return model.homo_estimator(warped, clean, iters=iters), offsets
 
 
 def update(model, optimizer, scheduler, lpips, correlation, batch, cfg):
@@ -60,8 +57,8 @@ def update(model, optimizer, scheduler, lpips, correlation, batch, cfg):
 
     _, native, optical_same, sar_same = batch
     optimizer.zero_grad()
-    same = same_predictions(model, optical_same, sar_same, cfg["iters"])
-    opt_loss, sar_loss = (sequence_loss(pred, gt) for pred, gt in same)
+    opt_loss = sequence_loss(*same_prediction(model, optical_same, cfg["iters"], optical=True))
+    sar_loss = sequence_loss(*same_prediction(model, sar_same, cfg["iters"], optical=False))
     optical, sar = native_images(native)
     translated = model.modal_trans(optical)
     size = cfg["image_size"]

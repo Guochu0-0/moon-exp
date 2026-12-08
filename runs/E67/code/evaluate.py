@@ -8,7 +8,7 @@ import torch
 
 from data import batches, MoonPairs
 from geometry import corner_displacement, corners_to_homography, matrix_failure, original_homography
-from model import native_images, same_predictions
+from model import native_images, same_prediction
 from moonlib.data_version import CURRENT, sha256
 from workbench import protocol
 from workbench.dataset import Dataset
@@ -48,16 +48,30 @@ def atomic_save_json(path, payload):
     tmp.replace(path)
 
 
+def same_errors(model, batch, cfg, *, optical):
+    try:
+        predicted, truth = same_prediction(model, batch, cfg["iters"], optical=optical)
+        return (predicted[-1] - truth).norm(dim=-1).mean(dim=-1).tolist()
+    except torch.linalg.LinAlgError:
+        errors = []
+        for index in range(len(batch[0])):
+            try:
+                sample = [value[index:index + 1] for value in batch]
+                predicted, truth = same_prediction(model, sample, cfg["iters"], optical=optical)
+                errors.append(float((predicted[-1] - truth).norm(dim=-1).mean()))
+            except torch.linalg.LinAlgError:
+                errors.append(math.inf)
+        return errors
+
+
 @torch.inference_mode()
 def validate(model, dataset, cfg, step, run, scalar_writer):
     model.eval()
     rows = []
     try:
         for pairs, native, optical, sar in batches(dataset, cfg, epoch=-1):
-            same = same_predictions(model, optical, sar, cfg["iters"])
-            opt_errors, sar_errors = (
-                (pred[-1] - gt).norm(dim=-1).mean(dim=-1).tolist() for pred, gt in same
-            )
+            opt_errors = same_errors(model, optical, cfg, optical=True)
+            sar_errors = same_errors(model, sar, cfg, optical=False)
             for pair, (matrix, fail), opt_error, sar_error in zip(
                 pairs, predictions(model, native, cfg), opt_errors, sar_errors
             ):
@@ -77,6 +91,7 @@ def validate(model, dataset, cfg, step, run, scalar_writer):
         values = [row[key] for row in rows if row[key] is not None]
         if values:
             scalars[f"val/{key}"] = float(np.mean(values))
+        scalars[f"val/{key}_count"] = len(values)
     for key, value in scalars.items():
         scalar_writer.add(key, value, step)
     atomic_save_json(run / "extra" / f"val_{step:06}.json", {
@@ -103,12 +118,16 @@ def evaluate_test(model, cfg, root, run, configuration, terminal_weights, checkp
         "manifest_sha256": cfg["test_manifest"],
         "geometry_model": "homography",
     }
+    rows = []
+    for pairs, native in batches(data, cfg, epoch=-1):
+        for pair, (matrix, fail) in zip(pairs, predictions(model, native, cfg)):
+            error = protocol.pair_error(None if fail else matrix, *labels.checkpoints("test", pair))
+            if not math.isfinite(error):
+                fail = fail or "invalid_checkpoint_projection"
+            rows.append((pair, matrix, fail, error if math.isfinite(error) else None))
+    if [row[0] for row in rows] != data.pairs:
+        raise ValueError("Test predictions do not cover the exact labelled manifest")
     with PredWriter(run, "main", "test", provenance=provenance) as writer:
-        for pairs, native in batches(data, cfg, epoch=-1):
-            for pair, (matrix, fail) in zip(pairs, predictions(model, native, cfg)):
-                error = protocol.pair_error(None if fail else matrix, *labels.checkpoints("test", pair))
-                if not math.isfinite(error):
-                    fail = fail or "invalid_checkpoint_projection"
-                writer.write(pair, None, H=matrix, fail=fail,
-                             checkpoint_error_px=error if math.isfinite(error) else None)
+        for pair, matrix, fail, error in rows:
+            writer.write(pair, None, H=matrix, fail=fail, checkpoint_error_px=error)
     print(f"Recorded {len(data)} Test predictions in {Path(run).name}", flush=True)

@@ -11,5 +11,5 @@ trap 'rmdir "$lock"' EXIT
 cd "$worktree"
 export CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES="$gpu"
 export TORCH_HOME="$ygc/weights/torch_home"
-export PYTHONPATH="$ygc/weights/sshnet-python310${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="/opt/envs/sshnet-e67${PYTHONPATH:+:$PYTHONPATH}"
 /opt/envs/loftr/bin/python -u runs/E67/code/run.py "$@"

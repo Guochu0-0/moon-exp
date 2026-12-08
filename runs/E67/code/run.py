@@ -18,8 +18,6 @@ import kornia
 import torch
 import torchvision
 
-from data import MoonPairs, batches
-from evaluate import evaluate_test, validate
 from geometry import verify_coordinates
 from model import load_upstream, update
 from moonlib.data_version import CURRENT, root_for
@@ -35,6 +33,9 @@ def save_torch(path, state):
 
 
 def fit(model, optimizer, scheduler, losses, cfg, root, checkpoint, deadline, state, details):
+    from data import MoonPairs, batches
+    from evaluate import validate
+
     train_data = MoonPairs(root, "train", cfg)
     val_data = MoonPairs(root, "val", cfg)
     steps_per_epoch = math.ceil(len(train_data) / cfg["batch_size"])
@@ -113,30 +114,33 @@ def main():
     if not math.isfinite(args.segment_hours) or args.segment_hours <= 0:
         parser.error("--segment-hours must be positive")
     cfg = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
-    verify_upstream(cfg)
     if args.verify:
+        verify_upstream(cfg)
         return
-
-    from SSHNet import SSHNet
-    from utils.loss import loss_func
-    from utils.utils import seed_everything
 
     root = root_for(CURRENT, default=REPO.parent.parent / "dataset" / "Moon-v2")
     deadline = time.monotonic() + args.segment_hours * 3600
     CKPT.mkdir(parents=True, exist_ok=True)
     checkpoint = CKPT / "training.pt"
-    runtime = {name: version(name) for name in ("albumentations", "lpips", "timm", "numpy", "einops")}
-    runtime.update(torch=torch.__version__, torchvision=torchvision.__version__,
-                   kornia=kornia.__version__, opencv=cv2.__version__)
     launch.begin(
         RUN, "main", [sys.executable, *sys.argv], entry=str(Path(__file__).relative_to(REPO)),
         config_file=str(CONFIG.relative_to(REPO)), args={**cfg, **vars(args), "data_root": str(root)},
         config={k: cfg[k] for k in ("trans", "homo", "iters", "image_size", "optical", "sar")},
-        versions=runtime, geometry_model="homography",
+        geometry_model="homography",
     )
     status = "fail"
     details = {}
     try:
+        verify_upstream(cfg)
+        from SSHNet import SSHNet
+        from evaluate import evaluate_test
+        from utils.loss import loss_func
+        from utils.utils import seed_everything
+
+        runtime = {name: version(name) for name in ("albumentations", "lpips", "timm", "numpy", "einops")}
+        runtime.update(torch=torch.__version__, torchvision=torchvision.__version__,
+                       kornia=kornia.__version__, opencv=cv2.__version__)
+        details["versions"] = runtime
         if not torch.cuda.is_available():
             raise RuntimeError("SSHNet training requires CUDA")
         details["gpu_model"] = torch.cuda.get_device_name()

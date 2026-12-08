@@ -51,6 +51,8 @@ def read_pair(data, split, config, optical_map, sar_map, pair):
 
 class MoonPairs(Dataset):
     def __init__(self, root, split, config):
+        if A.__version__ != "1.3.1":
+            raise RuntimeError(f"SSHNet augmentation requires Albumentations 1.3.1, got {A.__version__}")
         data = Data(root)
         self.pairs = data.pairs(split, labelled_only=split == "test")
         self.config = config

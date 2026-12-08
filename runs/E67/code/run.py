@@ -2,7 +2,9 @@
 import argparse
 from importlib.metadata import version
 import math
+import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 
@@ -24,6 +26,17 @@ from moonlib.data_version import CURRENT, root_for
 from workbench import launch
 from workbench.records import tomllib
 from workbench.tbwriter import ScalarWriter
+
+
+def check_gpu(expected_processes):
+    gpu = os.environ["CUDA_VISIBLE_DEVICES"]
+    processes = subprocess.check_output(
+        ["nvidia-smi", "-i", gpu, "--query-compute-apps=pid", "--format=csv,noheader,nounits"],
+        text=True, timeout=10,
+    )
+    pids = set(processes.split())
+    if len(pids) != expected_processes or any(not pid.isdigit() for pid in pids):
+        raise RuntimeError(f"GPU {gpu}: expected {expected_processes} compute processes, found {processes!r}")
 
 
 def save_torch(path, state):
@@ -48,6 +61,7 @@ def fit(model, optimizer, scheduler, losses, cfg, root, checkpoint, deadline, st
     first_epoch, skip = divmod(completed, steps_per_epoch)
     print(f"Training from {completed} updates, {steps_per_epoch} batches per epoch", flush=True)
     last_index = cfg["num_steps"]
+    check_gpu(1)
     with ScalarWriter(RUN / "tb" / "main" / "scalars") as scalars:
         epoch = first_epoch
         while completed <= last_index:
@@ -68,6 +82,7 @@ def fit(model, optimizer, scheduler, losses, cfg, root, checkpoint, deadline, st
                         scalars.add(f"loss/{name}", value, step)
                     scalars.add("lr", optimizer.param_groups[0]["lr"], step)
                 if step % 100 == 0:
+                    check_gpu(1)
                     seconds_per_update = (time.monotonic() - started) / i
                     print(f"index={step}/{last_index} sec/update={seconds_per_update:.3f} {values}", flush=True)
                 is_val = step > 0 and step % cfg["val_freq"] == 0
@@ -141,6 +156,7 @@ def main():
         runtime.update(torch=torch.__version__, torchvision=torchvision.__version__,
                        kornia=kornia.__version__, opencv=cv2.__version__)
         details["versions"] = runtime
+        check_gpu(0)
         if not torch.cuda.is_available():
             raise RuntimeError("SSHNet training requires CUDA")
         details["gpu_model"] = torch.cuda.get_device_name()
@@ -150,6 +166,7 @@ def main():
         seed_everything(cfg["seed"])
 
         model = SSHNet(trans=cfg["trans"], homo=cfg["homo"]).cuda()
+        check_gpu(1)
         optimizer = getattr(torch.optim, cfg["optimizer"])(
             model.parameters(), lr=cfg["max_lr"], weight_decay=cfg["weight_decay"]
         )
@@ -172,6 +189,7 @@ def main():
             completed = fit(model, optimizer, scheduler, (perceptual, correlation), cfg,
                             root, checkpoint, deadline, state, details)
         if completed == terminal:
+            check_gpu(1)
             terminal_weights = CKPT / "terminal_sshnet.pt"
             save_torch(terminal_weights, model.state_dict())
             evaluate_test(model, cfg, root, RUN, CONFIG, terminal_weights, checkpoint)

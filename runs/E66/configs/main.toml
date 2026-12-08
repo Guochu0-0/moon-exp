@@ -1,0 +1,14 @@
+upstream_commit = "8d7211eddb2bf10c4fcbf049c12b23afec4d0431"
+seed = 0
+image_size = 128
+optical = "div255"
+sar = "p2p98"
+batch_size = 16
+epochs = 200
+optimizer = "ADAMW"
+max_lr = 0.0003
+weight_decay = 0.00001
+workers = 4
+train_manifest = "dc0fe60dd79765d8b8d679d72fdf3c3a069629f45db0318af3dbc5624d0b3985"
+val_manifest = "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c"
+test_manifest = "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e"

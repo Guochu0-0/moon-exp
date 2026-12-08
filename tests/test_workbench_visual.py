@@ -1,7 +1,11 @@
 """节点页「可视化结果」用的 API：单个 pair 的仿射、检查点与点对，以及比较结果里的 pair 编号。
 临时 runs/ + 合成数据集（真值是平移 (3, -4)），经真实 HTTP。"""
+from io import BytesIO
+from urllib.request import urlopen
+
 import numpy as np
 import pytest
+from PIL import Image
 
 from test_workbench import A_TRUE, dataset, write_exp  # noqa: F401 — dataset 是 fixture
 from test_workbench_api import api, light, runs  # noqa: F401 — api、runs 是 fixture
@@ -48,6 +52,30 @@ def test_pair_without_local_matches_suggests_sync_command(api, runs, dataset):
     code, d = pair(api, "E1/main")
     assert code == 200
     assert d["method"]["matches"] == {"state": "not_synced", "sync": "python -m workbench sync E1"}
+
+
+def test_projective_prediction_is_scored_and_rendered(api, runs, dataset):
+    write_exp(runs, "E1")
+    H = [[1, 0, 3], [0, 1, -4], [0.005, 0, 1]]
+    with PredWriter(runs / "E1", "main", "val", repo=runs) as writer:
+        writer.write(PAIR, None, H=H)
+        writer.write("ROI_010/patch_0", None, H=H, fail="invalid_checkpoint_projection")
+    code, view = pair(api, "E1/main")
+    assert code == 200
+    result = view["method"]
+    assert result["H"] == H and result["A"] is None and result["fail"] is None
+    opt = np.asarray(view["checkpoints"]["opt"])
+    sar = np.asarray(view["checkpoints"]["sar"])
+    expected = np.linalg.norm((opt + [3, -4]) / (1 + 0.005 * opt[:, :1]) - sar, axis=1).mean()
+    assert result["error"] == pytest.approx(expected)
+    comparison = api.get("/api/compare?method=E1/main&split=val")[1]
+    assert comparison["method"]["errors"][comparison["pairs"].index(PAIR)] == pytest.approx(expected, abs=1e-4)
+    with urlopen(api.base + f"/projective.png?split=val&pair={PAIR}&method=E1/main") as response:
+        with Image.open(BytesIO(response.read())) as image:
+            assert image.mode == "RGBA" and image.size == (16, 16)
+            assert image.getpixel((5, 0))[3] == 0
+            assert image.getpixel((5, 8))[3] == 255
+    assert pair(api, "E1/main", p="ROI_010/patch_0")[1]["method"]["error"] is None
 
 
 def test_empty_matches_and_matches_without_conf(api, runs, dataset):

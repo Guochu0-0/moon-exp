@@ -1,0 +1,1790 @@
+{
+ "data_version": "v2",
+ "split": "test",
+ "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+ "n_pairs": 1955,
+ "n_labelled": 1605,
+ "source_split_counts": {
+  "val": 652,
+  "test": 953
+ },
+ "methods": {
+  "identity": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 25.62712040688097,
+    "auc@3": 0.00044330737029882593,
+    "auc@5": 0.009470839400502607,
+    "auc@10": 0.08267476713818957,
+    "auc@20": 0.20855548386697334,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.003115264797507788,
+    "sr@5": 0.0529595015576324,
+    "sr@10": 0.2398753894080997,
+    "sr@20": 0.41682242990654206,
+    "auc@3_ci": [
+     6.653828553906158e-05,
+     0.0009941775594043923
+    ],
+    "auc@5_ci": [
+     0.0071785604784245305,
+     0.012112378320637765
+    ],
+    "auc@10_ci": [
+     0.0744117483063039,
+     0.0915899306507924
+    ],
+    "auc@20_ci": [
+     0.19482728689359022,
+     0.22358802017558493
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0006230529595015577,
+     0.006230529595015576
+    ],
+    "sr@5_ci": [
+     0.04236760124610592,
+     0.06419003115264796
+    ],
+    "sr@10_ci": [
+     0.21869158878504674,
+     0.2616978193146417
+    ],
+    "sr@20_ci": [
+     0.3937538940809969,
+     0.4423676012461059
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/identity/val.jsonl",
+     "weights": [],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "e61be2496c827278cf48bb7c6bd4c7c59bb45908c411fe0f65b57a14763c365c"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/identity/test.jsonl",
+     "weights": [],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "07729eba9650b8fa57a879c0f93f445f4a00d898ae2e9079fa504a50482740cb"
+    }
+   },
+   "prediction": "preds/identity/test.jsonl"
+  },
+  "spsg": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.9327102803738317,
+    "median": null,
+    "auc@3": 0.0,
+    "auc@5": 0.0,
+    "auc@10": 0.0,
+    "auc@20": 0.0,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0,
+    "sr@10": 0.0,
+    "sr@20": 0.0,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@20_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@20_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 603,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/spsg/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/wt/moon-296/third_party/SuperGlue/models/weights/superpoint_v1.pth",
+       "sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+       "historical_sha256": null,
+       "historical_git_blob": "107a444ca318d487390137d619d49f2f0a3b1ad8"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/wt/moon-296/third_party/SuperGlue/models/weights/superglue_outdoor.pth",
+       "sha256": "2f5f5e9bb3febf07b69df633c4c3ff7a17f8af26a023aae2b9303d22339195bd",
+       "historical_sha256": null,
+       "historical_git_blob": "5ca3392bd5349790d7bc1c246961fc041b88c1e8"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "aa71173845ba49d83d880473f3fe2da1d4c3532d528c7a2882e79a63eeec5e31"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 894,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/spsg/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/wt/moon-296/third_party/SuperGlue/models/weights/superpoint_v1.pth",
+       "sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+       "historical_sha256": null,
+       "historical_git_blob": "107a444ca318d487390137d619d49f2f0a3b1ad8"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/wt/moon-296/third_party/SuperGlue/models/weights/superglue_outdoor.pth",
+       "sha256": "2f5f5e9bb3febf07b69df633c4c3ff7a17f8af26a023aae2b9303d22339195bd",
+       "historical_sha256": null,
+       "historical_git_blob": "5ca3392bd5349790d7bc1c246961fc041b88c1e8"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "c0d22c5cf46d200066230c8798ad961e2222036d0b40c4aab4ed2c5b35ea2a1b"
+    }
+   },
+   "prediction": "preds/spsg/test.jsonl"
+  },
+  "splg": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.1320872274143302,
+    "median": 343.5794744299335,
+    "auc@3": 0.0,
+    "auc@5": 0.00013230690302401448,
+    "auc@10": 0.0017827641077346917,
+    "auc@20": 0.003805482437307945,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.001869158878504673,
+    "sr@10": 0.004361370716510903,
+    "sr@20": 0.006230529595015576,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0003361469278471022
+    ],
+    "auc@10_ci": [
+     0.0006417987567995303,
+     0.003317365175768667
+    ],
+    "auc@20_ci": [
+     0.001659935295507504,
+     0.006480653925795619
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.004361370716510903
+    ],
+    "sr@10_ci": [
+     0.001869158878504673,
+     0.007476635514018692
+    ],
+    "sr@20_ci": [
+     0.0024922118380062306,
+     0.009984423676012447
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 74,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/splg/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/superpoint_v1.pth",
+       "sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+       "historical_sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/superpoint_lightglue_v0-1_arxiv.pth",
+       "sha256": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+       "historical_sha256": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "3bbd326f9cd765eea55950e205a2ad617bbc89a63e1749b39c231f0ac174bbd1"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 138,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/splg/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/superpoint_v1.pth",
+       "sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e",
+       "historical_sha256": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/superpoint_lightglue_v0-1_arxiv.pth",
+       "sha256": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+       "historical_sha256": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "0d3dd732ef7aacb78fd7b31c192f581fa376ce493c7f9b46f8516050024bd549"
+    }
+   },
+   "prediction": "preds/splg/test.jsonl"
+  },
+  "rift2": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 252.41398426974217,
+    "auc@3": 0.0,
+    "auc@5": 0.0,
+    "auc@10": 0.0,
+    "auc@20": 0.0,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0,
+    "sr@10": 0.0,
+    "sr@20": 0.0,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@20_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@20_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "refit",
+     "reason": "原 Val 拟合提交缺失，使用原始匹配点对重拟合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/rift2/val/51a40602ecec40228813556c3a77bf40/preds/rift2/val.jsonl",
+     "weights": [],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "7711956a0eeac4cb89cc655bc5cc38f6ff1bd5d2d6ec77dbcd7a11cfaf8c8551"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/rift2/test.jsonl",
+     "weights": [],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "c225956d08afa10238123921a3b2a9ff0673b460ec210bc23b9c814e9be641e8"
+    }
+   },
+   "prediction": "preds/rift2/test.jsonl"
+  },
+  "redfeat": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.09096573208722741,
+    "median": 386.0302142220108,
+    "auc@3": 0.0,
+    "auc@5": 0.0002289862960770724,
+    "auc@10": 0.0005693434922571719,
+    "auc@20": 0.0018145284549991628,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0006230529595015577,
+    "sr@10": 0.001869158878504673,
+    "sr@20": 0.003738317757009346,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0006869588882312171
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.0014876562487582173
+    ],
+    "auc@20_ci": [
+     0.0004782879147492169,
+     0.0033897880846296964
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.001869158878504673
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.004361370716510903
+    ],
+    "sr@20_ci": [
+     0.0012461059190031153,
+     0.006853582554517134
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 60,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/redfeat/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/redfeat/VIS_SAR.pth",
+       "sha256": "6294dcbd7b116c02bba4b7704ed8495ead1666a81494b14630945014ffaeea24",
+       "historical_sha256": "6294dcbd7b116c02bba4b7704ed8495ead1666a81494b14630945014ffaeea24"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "1af8c27d2cef8af98a012c6281feb635cd8cb9496b3e8a661c7282f57e92e29f"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 86,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/redfeat/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/redfeat/VIS_SAR.pth",
+       "sha256": "6294dcbd7b116c02bba4b7704ed8495ead1666a81494b14630945014ffaeea24",
+       "historical_sha256": "6294dcbd7b116c02bba4b7704ed8495ead1666a81494b14630945014ffaeea24"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "db1a79a326d70c101f7d6502a70ca18ec10fe1b176a61df673edb5574d1d339b"
+    }
+   },
+   "prediction": "preds/redfeat/test.jsonl"
+  },
+  "minima_splg": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.8722741433021807,
+    "median": null,
+    "auc@3": 0.00013580761402808225,
+    "auc@5": 0.0005799269360180954,
+    "auc@10": 0.0011930108623938445,
+    "auc@20": 0.002487336440896414,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0012461059190031153,
+    "sr@5": 0.0012461059190031153,
+    "sr@10": 0.001869158878504673,
+    "sr@20": 0.005607476635514018,
+    "auc@3_ci": [
+     0.0,
+     0.00036642488937275135
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0014982478777898207
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.002946010594554166
+    ],
+    "auc@20_ci": [
+     0.0009292043362890852,
+     0.004852769651443471
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.003115264797507788
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.003115264797507788
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.004361370716510903
+    ],
+    "sr@20_ci": [
+     0.0024922118380062306,
+     0.009345794392523364
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 611,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_splg/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_lightglue.pth",
+       "sha256": "bd981be2f5e8cdab120bb0380d132bf7d2ec20cd61499f92f283660bf2f5b126",
+       "historical_sha256": "bd981be2f5e8cdab120bb0380d132bf7d2ec20cd61499f92f283660bf2f5b126"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "abba3338737a9c1fd57b24de2f9b2006333c5a37ad8401f103645aa9cfec6b40"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 789,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_splg/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_lightglue.pth",
+       "sha256": "bd981be2f5e8cdab120bb0380d132bf7d2ec20cd61499f92f283660bf2f5b126",
+       "historical_sha256": "bd981be2f5e8cdab120bb0380d132bf7d2ec20cd61499f92f283660bf2f5b126"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "a1b16b403f252890ed1b36c5d1ff5b24dead63ea9feccd8c7e27ec2b12ff4469"
+    }
+   },
+   "prediction": "preds/minima_splg/test.jsonl"
+  },
+  "loftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 78.37461735387939,
+    "auc@3": 0.006349867113611769,
+    "auc@5": 0.024486747919879082,
+    "auc@10": 0.07103951111155236,
+    "auc@20": 0.13285289414322746,
+    "sr@1": 0.0,
+    "sr@2": 0.004984423676012461,
+    "sr@3": 0.029906542056074768,
+    "sr@5": 0.0735202492211838,
+    "sr@10": 0.1526479750778816,
+    "sr@20": 0.22305295950155762,
+    "auc@3_ci": [
+     0.004371374193448579,
+     0.008554077368321616
+    ],
+    "auc@5_ci": [
+     0.020038647964244226,
+     0.02921798116751283
+    ],
+    "auc@10_ci": [
+     0.06219295000087804,
+     0.07969175661008837
+    ],
+    "auc@20_ci": [
+     0.11955693190526583,
+     0.14554476805320035
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.001869158878504673,
+     0.008722741433021807
+    ],
+    "sr@3_ci": [
+     0.022414330218068535,
+     0.038006230529595016
+    ],
+    "sr@5_ci": [
+     0.06105919003115265,
+     0.08537383177570092
+    ],
+    "sr@10_ci": [
+     0.13580996884735203,
+     0.16947040498442367
+    ],
+    "sr@20_ci": [
+     0.2031152647975078,
+     0.24299065420560748
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/loftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/loftr/outdoor_ds.ckpt",
+       "sha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+       "historical_sha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "28a4c381231d23296b6aab3f6cad6646b394e2372dfb5a14d5ac9c4e97b65d41"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/loftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/loftr/outdoor_ds.ckpt",
+       "sha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec",
+       "historical_sha256": "21f5bec5968178e8bc8b7633441836fe5de4f47d861dd2cd7dc38e271b0479ec"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "a30d1a01a77fa0ab42b5179744f5dfa2313c83e27fd6796fba1d3df531b1e051"
+    }
+   },
+   "prediction": "preds/loftr/test.jsonl"
+  },
+  "xoftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.2922118380062305,
+    "median": 313.5314322046582,
+    "auc@3": 0.0,
+    "auc@5": 1.005283881270226e-05,
+    "auc@10": 0.0006124682068844536,
+    "auc@20": 0.00177845247638723,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0006230529595015577,
+    "sr@10": 0.001869158878504673,
+    "sr@20": 0.004984423676012461,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     3.015851643810678e-05
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.0015000345086286795
+    ],
+    "auc@20_ci": [
+     0.00045956669944673025,
+     0.003354436311534016
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.001869158878504673
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.004361370716510903
+    ],
+    "sr@20_ci": [
+     0.001869158878504673,
+     0.008722741433021807
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "inference",
+     "reason": "原匹配器上游存在未提交改动，重新确认有效推理",
+     "coverage": 652,
+     "failures": 160,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/xoftr/val/2d93994bd3174562a041a07a9cbf2a35/preds/xoftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/xoftr/weights_xoftr_640.ckpt",
+       "sha256": "6e7f24e553f76746ef49061bf44c7d11252e56057470d1421bcd4e6506af3a67",
+       "historical_sha256": "6e7f24e553f76746ef49061bf44c7d11252e56057470d1421bcd4e6506af3a67"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "59539ec352a6aac2d1227b40f3a47222c5fca70d81a68b6a460ab2ecb3147ef5"
+    },
+    "test": {
+     "mode": "inference",
+     "reason": "原匹配器上游存在未提交改动，重新确认有效推理",
+     "coverage": 953,
+     "failures": 309,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/xoftr/test/1de54d162bc64db98d4002ba513dd046/preds/xoftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/xoftr/weights_xoftr_640.ckpt",
+       "sha256": "6e7f24e553f76746ef49061bf44c7d11252e56057470d1421bcd4e6506af3a67",
+       "historical_sha256": "6e7f24e553f76746ef49061bf44c7d11252e56057470d1421bcd4e6506af3a67"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "5a4ce1be6d033f2bc6ebd502a0883593ddad2c6da440be33dc085f27122d8553"
+    }
+   },
+   "prediction": "preds/xoftr/test.jsonl"
+  },
+  "minima_xoftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 1.0,
+    "median": null,
+    "auc@3": 0.0,
+    "auc@5": 0.0,
+    "auc@10": 0.0,
+    "auc@20": 0.0,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0,
+    "sr@10": 0.0,
+    "sr@20": 0.0,
+    "auc@3_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@5_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@10_ci": [
+     0.0,
+     0.0
+    ],
+    "auc@20_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@5_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@10_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@20_ci": [
+     0.0,
+     0.0
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "inference",
+     "reason": "原匹配器上游存在未提交改动，重新确认有效推理",
+     "coverage": 652,
+     "failures": 652,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/minima_xoftr/val/5a654aaaaaf3482ab9ef64d27f3e7b95/preds/minima_xoftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_xoftr.ckpt",
+       "sha256": "551eaa814713b3c60ca380eda022be9b7609e51737302e12370f8943a1e864d7",
+       "historical_sha256": "551eaa814713b3c60ca380eda022be9b7609e51737302e12370f8943a1e864d7"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "2078a7c51e5e79e5c809b13c178b5f2cb34f4ca16b7a6d727b9f6831a5151cf7"
+    },
+    "test": {
+     "mode": "inference",
+     "reason": "原匹配器上游存在未提交改动，重新确认有效推理",
+     "coverage": 953,
+     "failures": 953,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/minima_xoftr/test/6c7097974c624ee39b85293e2d10fd95/preds/minima_xoftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_xoftr.ckpt",
+       "sha256": "551eaa814713b3c60ca380eda022be9b7609e51737302e12370f8943a1e864d7",
+       "historical_sha256": "551eaa814713b3c60ca380eda022be9b7609e51737302e12370f8943a1e864d7"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "0f70f76fc7efc67a7aca139f59d91493a0e282a229ddcf58d8fd81e8132cf24f"
+    }
+   },
+   "prediction": "preds/minima_xoftr/test.jsonl"
+  },
+  "minima_eloftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.6292834890965732,
+    "median": null,
+    "auc@3": 0.0014260944028408333,
+    "auc@5": 0.010628224177838838,
+    "auc@10": 0.04831443732247962,
+    "auc@20": 0.10661757037455204,
+    "sr@1": 0.0,
+    "sr@2": 0.0012461059190031153,
+    "sr@3": 0.007476635514018692,
+    "sr@5": 0.044859813084112146,
+    "sr@10": 0.12024922118380062,
+    "sr@20": 0.1956386292834891,
+    "auc@3_ci": [
+     0.0005013804626465337,
+     0.0024951062399288116
+    ],
+    "auc@5_ci": [
+     0.00801768757542033,
+     0.013644691224859569
+    ],
+    "auc@10_ci": [
+     0.04147360852120686,
+     0.055731106592192645
+    ],
+    "auc@20_ci": [
+     0.09526616166789018,
+     0.11831845541938295
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.003115264797507788
+    ],
+    "sr@3_ci": [
+     0.003738317757009346,
+     0.011838006230529595
+    ],
+    "sr@5_ci": [
+     0.03489096573208723,
+     0.05482866043613707
+    ],
+    "sr@10_ci": [
+     0.10404984423676013,
+     0.13707165109034267
+    ],
+    "sr@20_ci": [
+     0.17757009345794392,
+     0.21495327102803738
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 379,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_eloftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_eloftr.ckpt",
+       "sha256": "535dabbe4f8c89640526bcf0253b9ccf0941d268f0c9afc1084aa3dd8a26dc64",
+       "historical_sha256": "535dabbe4f8c89640526bcf0253b9ccf0941d268f0c9afc1084aa3dd8a26dc64"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "becc1dcc0c3c132e68e5c9d66247c6500a73c466a85e9bc7bc882655991c7556"
+    },
+    "test": {
+     "mode": "refit",
+     "reason": "历史仿射含非有限值，使用原始匹配点对复核",
+     "coverage": 953,
+     "failures": 631,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/minima_eloftr/test/bc6dd933b78340698371c30466733fbc/preds/minima_eloftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_eloftr.ckpt",
+       "sha256": "535dabbe4f8c89640526bcf0253b9ccf0941d268f0c9afc1084aa3dd8a26dc64",
+       "historical_sha256": "535dabbe4f8c89640526bcf0253b9ccf0941d268f0c9afc1084aa3dd8a26dc64"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "74284404ef149c5ee5532d0787e678040bc24fa1fee774338fac5047d27a28c2"
+    }
+   },
+   "prediction": "preds/minima_eloftr/test.jsonl"
+  },
+  "minima_loftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 37.02083554666318,
+    "auc@3": 0.007384343242811843,
+    "auc@5": 0.036777090654837204,
+    "auc@10": 0.11811730586986675,
+    "auc@20": 0.21328977545204122,
+    "sr@1": 0.0,
+    "sr@2": 0.004984423676012461,
+    "sr@3": 0.04423676012461059,
+    "sr@5": 0.12149532710280374,
+    "sr@10": 0.2498442367601246,
+    "sr@20": 0.35389408099688474,
+    "auc@3_ci": [
+     0.005409079911719689,
+     0.00940178575053516
+    ],
+    "auc@5_ci": [
+     0.03119659838266935,
+     0.04238170263413436
+    ],
+    "auc@10_ci": [
+     0.10788617886655,
+     0.13006723829196803
+    ],
+    "auc@20_ci": [
+     0.19911426133118657,
+     0.23042968781869808
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.001869158878504673,
+     0.008722741433021807
+    ],
+    "sr@3_ci": [
+     0.03426791277258567,
+     0.05482866043613707
+    ],
+    "sr@5_ci": [
+     0.10529595015576323,
+     0.13769470404984424
+    ],
+    "sr@10_ci": [
+     0.23052959501557632,
+     0.2722897196261682
+    ],
+    "sr@20_ci": [
+     0.33084112149532713,
+     0.37883177570093457
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_loftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_loftr.ckpt",
+       "sha256": "810d19773ff898ba04a68c99a3eff9c112210bf884214bd76aec885e83b0e257",
+       "historical_sha256": "810d19773ff898ba04a68c99a3eff9c112210bf884214bd76aec885e83b0e257"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "c2e4e4c10c57b85efc3ca24bc49d52a39d7816ea6d5bbadc1a669a92db3fc21d"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_loftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_loftr.ckpt",
+       "sha256": "810d19773ff898ba04a68c99a3eff9c112210bf884214bd76aec885e83b0e257",
+       "historical_sha256": "810d19773ff898ba04a68c99a3eff9c112210bf884214bd76aec885e83b0e257"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "9446a57d934a922b0e508302153fb9cbc2f4b64ec5b73d0269667596e7bdecdd"
+    }
+   },
+   "prediction": "preds/minima_loftr/test.jsonl"
+  },
+  "ma_eloftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.006230529595015576,
+    "median": 95.78166745643676,
+    "auc@3": 0.006323971640072213,
+    "auc@5": 0.02663337652951749,
+    "auc@10": 0.0826777897204088,
+    "auc@20": 0.15716900225192937,
+    "sr@1": 0.0,
+    "sr@2": 0.006853582554517134,
+    "sr@3": 0.030529595015576325,
+    "sr@5": 0.0853582554517134,
+    "sr@10": 0.18629283489096574,
+    "sr@20": 0.2635514018691589,
+    "auc@3_ci": [
+     0.004218389318257388,
+     0.008356076405907449
+    ],
+    "auc@5_ci": [
+     0.02134700750848145,
+     0.03167448064209786
+    ],
+    "auc@10_ci": [
+     0.07293442469418993,
+     0.09242007667751714
+    ],
+    "auc@20_ci": [
+     0.14299825718432602,
+     0.17152953360371095
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.003115264797507788,
+     0.011214953271028037
+    ],
+    "sr@3_ci": [
+     0.021806853582554516,
+     0.038629283489096576
+    ],
+    "sr@5_ci": [
+     0.07165109034267912,
+     0.09906542056074766
+    ],
+    "sr@10_ci": [
+     0.16697819314641746,
+     0.20562305295950153
+    ],
+    "sr@20_ci": [
+     0.24297507788161993,
+     0.2853582554517134
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 2,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/ma_eloftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/matchanything/matchanything_eloftr.ckpt",
+       "sha256": "b394fd368488e5e3136906daac825fadd3dd5376755dcdf5cb6ede0de20f6e7e",
+       "historical_sha256": "b394fd368488e5e3136906daac825fadd3dd5376755dcdf5cb6ede0de20f6e7e"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "4683c77382d5de07a377ae51fd3a8600e5da4851cc370c8dbf4f6ee5041c737b"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 8,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/ma_eloftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/matchanything/matchanything_eloftr.ckpt",
+       "sha256": "b394fd368488e5e3136906daac825fadd3dd5376755dcdf5cb6ede0de20f6e7e",
+       "historical_sha256": "b394fd368488e5e3136906daac825fadd3dd5376755dcdf5cb6ede0de20f6e7e"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "b17d634036583e9f90382b71d66ac6f20f1b634485dbdea8a893fc69c400f2be"
+    }
+   },
+   "prediction": "preds/ma_eloftr/test.jsonl"
+  },
+  "anymatch_edm": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.8093457943925234,
+    "median": null,
+    "auc@3": 0.00020584412862387943,
+    "auc@5": 0.001849858765942328,
+    "auc@10": 0.00837798510907997,
+    "auc@20": 0.02416711992985935,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.003115264797507788,
+    "sr@5": 0.006230529595015576,
+    "sr@10": 0.024299065420560748,
+    "sr@20": 0.051713395638629284,
+    "auc@3_ci": [
+     3.061225342196208e-05,
+     0.00043959477843402977
+    ],
+    "auc@5_ci": [
+     0.0007539141760452118,
+     0.003229623244693974
+    ],
+    "auc@10_ci": [
+     0.005321399391142311,
+     0.011645409431497233
+    ],
+    "auc@20_ci": [
+     0.017886153343156734,
+     0.03007119625275212
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@3_ci": [
+     0.0006230529595015577,
+     0.006230529595015576
+    ],
+    "sr@5_ci": [
+     0.0024922118380062306,
+     0.01059190031152648
+    ],
+    "sr@10_ci": [
+     0.016822429906542057,
+     0.03177570093457944
+    ],
+    "sr@20_ci": [
+     0.040498442367601244,
+     0.06292834890965732
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "refit",
+     "reason": "历史仿射含非有限值，使用原始匹配点对复核",
+     "coverage": 652,
+     "failures": 483,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/anymatch_edm/val/cc70c93235e44e3f8064283ff80c269f/preds/anymatch_edm/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/EDM_AnyMatch.ckpt",
+       "sha256": "b1b1a73280d64d980d58c0c7d55d279634c80931be07b7eaa27d26c0d01856bc",
+       "historical_sha256": "b1b1a73280d64d980d58c0c7d55d279634c80931be07b7eaa27d26c0d01856bc"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "25028c92c60cceb0b349ce04e3a52177665d4930658a82d923ef15935e9fe44e"
+    },
+    "test": {
+     "mode": "refit",
+     "reason": "历史仿射含非有限值，使用原始匹配点对复核",
+     "coverage": 953,
+     "failures": 816,
+     "source_prediction": "/remote-home/xufang/YGC/wt/moon-296/runs/E58/raw/anymatch_edm/test/65207a106bb440a8ab9f804d3ac56c89/preds/anymatch_edm/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/EDM_AnyMatch.ckpt",
+       "sha256": "b1b1a73280d64d980d58c0c7d55d279634c80931be07b7eaa27d26c0d01856bc",
+       "historical_sha256": "b1b1a73280d64d980d58c0c7d55d279634c80931be07b7eaa27d26c0d01856bc"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "2ca543ada54612fca6189758f52c0d6cd053d67e4f44eb8fc645e97417410ba2"
+    }
+   },
+   "prediction": "preds/anymatch_edm/test.jsonl"
+  },
+  "anymatch_loftr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 4.702910014956567,
+    "auc@3": 0.05841721792658258,
+    "auc@5": 0.2005804813331676,
+    "auc@10": 0.4450519615962707,
+    "auc@20": 0.6376177385722448,
+    "sr@1": 0.0,
+    "sr@2": 0.06043613707165109,
+    "sr@3": 0.26666666666666666,
+    "sr@5": 0.5264797507788161,
+    "sr@10": 0.7813084112149533,
+    "sr@20": 0.8535825545171339,
+    "auc@3_ci": [
+     0.05284385140128897,
+     0.06482442038295753
+    ],
+    "auc@5_ci": [
+     0.1908572462460855,
+     0.21242054841447391
+    ],
+    "auc@10_ci": [
+     0.43137610769962276,
+     0.4607666554501519
+    ],
+    "auc@20_ci": [
+     0.6236483958760994,
+     0.6528440785474043
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.049221183800623056,
+     0.07227414330218068
+    ],
+    "sr@3_ci": [
+     0.2467289719626168,
+     0.2897507788161993
+    ],
+    "sr@5_ci": [
+     0.5034267912772585,
+     0.5520249221183801
+    ],
+    "sr@10_ci": [
+     0.7607476635514019,
+     0.8024922118380062
+    ],
+    "sr@20_ci": [
+     0.8367601246105919,
+     0.8697819314641745
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/anymatch_loftr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/LoFTR_AnyMatch.ckpt",
+       "sha256": "5c0851fa7db76fc776fe6a67f0e5f85a10c2c0e7e8b9b6a7afa9d01ce958a624",
+       "historical_sha256": "5c0851fa7db76fc776fe6a67f0e5f85a10c2c0e7e8b9b6a7afa9d01ce958a624"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "4518954f2686e808ecd528bd8a317c220a474b6a9070a7b1e4210ca788f4b369"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/anymatch_loftr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/LoFTR_AnyMatch.ckpt",
+       "sha256": "5c0851fa7db76fc776fe6a67f0e5f85a10c2c0e7e8b9b6a7afa9d01ce958a624",
+       "historical_sha256": "5c0851fa7db76fc776fe6a67f0e5f85a10c2c0e7e8b9b6a7afa9d01ce958a624"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "9179a73e04275db62c34845a67d2cd49214c3905c05e7cfef2b6785fa851e989"
+    }
+   },
+   "prediction": "preds/anymatch_loftr/test.jsonl"
+  },
+  "roma": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 157.5050953296403,
+    "auc@3": 0.01887959322916254,
+    "auc@5": 0.05406786616147279,
+    "auc@10": 0.1143206284373496,
+    "auc@20": 0.17252893154253646,
+    "sr@1": 0.0,
+    "sr@2": 0.019314641744548288,
+    "sr@3": 0.07227414330218068,
+    "sr@5": 0.13395638629283488,
+    "sr@10": 0.2012461059190031,
+    "sr@20": 0.2504672897196262,
+    "auc@3_ci": [
+     0.015346572029300683,
+     0.022947864337406955
+    ],
+    "auc@5_ci": [
+     0.04716389819273159,
+     0.061906156930580714
+    ],
+    "auc@10_ci": [
+     0.10366749717964016,
+     0.12666508869133739
+    ],
+    "auc@20_ci": [
+     0.15887830331973804,
+     0.1887768965359556
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.012461059190031152,
+     0.02679127725856698
+    ],
+    "sr@3_ci": [
+     0.06043613707165109,
+     0.08598130841121496
+    ],
+    "sr@5_ci": [
+     0.11962616822429907,
+     0.15077881619937694
+    ],
+    "sr@10_ci": [
+     0.1838006230529595,
+     0.22119937694704048
+    ],
+    "sr@20_ci": [
+     0.23115264797507787,
+     0.27289719626168224
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/roma/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/dinov2_vitl14_pretrain.pth",
+       "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+       "historical_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/roma/roma_outdoor.pth",
+       "sha256": "c7a45c80d41ad788a63c641d1b686d7cb3f297f40097c6f4e75039889e5cc8ba",
+       "historical_sha256": "c7a45c80d41ad788a63c641d1b686d7cb3f297f40097c6f4e75039889e5cc8ba"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "52f36555e04aea9fc621239dbf5c3b8f01abb2f93d0c2e135ef7c994f8451abf"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/roma/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/supplement268_torch_home/hub/checkpoints/dinov2_vitl14_pretrain.pth",
+       "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+       "historical_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+      },
+      {
+       "path": "/remote-home/xufang/YGC/weights/official/roma/roma_outdoor.pth",
+       "sha256": "c7a45c80d41ad788a63c641d1b686d7cb3f297f40097c6f4e75039889e5cc8ba",
+       "historical_sha256": "c7a45c80d41ad788a63c641d1b686d7cb3f297f40097c6f4e75039889e5cc8ba"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "86ab27c465b566532f5243f4c4a7a5ae715005c5328ae7ac5c8e2255cbf67641"
+    }
+   },
+   "prediction": "preds/roma/test.jsonl"
+  },
+  "gdros_os_lsr": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 7.586047682614108,
+    "auc@3": 0.004297979803399953,
+    "auc@5": 0.050757020105131716,
+    "auc@10": 0.261317701926179,
+    "auc@20": 0.5170646548314574,
+    "sr@1": 0.0,
+    "sr@2": 0.003115264797507788,
+    "sr@3": 0.029283489096573207,
+    "sr@5": 0.22990654205607478,
+    "sr@10": 0.6598130841121496,
+    "sr@20": 0.8330218068535825,
+    "auc@3_ci": [
+     0.00284714712469457,
+     0.005868598938832926
+    ],
+    "auc@5_ci": [
+     0.04519883085593595,
+     0.05665340568977364
+    ],
+    "auc@10_ci": [
+     0.24915981410820295,
+     0.27351696149329974
+    ],
+    "auc@20_ci": [
+     0.5036546233551996,
+     0.5312134204625583
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.0006230529595015577,
+     0.006230529595015576
+    ],
+    "sr@3_ci": [
+     0.021791277258566978,
+     0.03739875389408098
+    ],
+    "sr@5_ci": [
+     0.20809968847352026,
+     0.25171339563862927
+    ],
+    "sr@10_ci": [
+     0.6379906542056075,
+     0.6828660436137072
+    ],
+    "sr@20_ci": [
+     0.815576323987539,
+     0.8517133956386292
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/gdros_os_lsr/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/gdros/GDROS-os512.pth",
+       "sha256": "80fd768e2d5f2f3887ff8af62b165e43e073e6cec187544c542b6d4b591ba683",
+       "historical_sha256": "80fd768e2d5f2f3887ff8af62b165e43e073e6cec187544c542b6d4b591ba683"
+      }
+     ],
+     "fit": "GDROS OS least squares",
+     "prediction_sha256": "78a565ee01626d4875580bb50adb183fe0e2bc6ea1d28128a87c1c1f7d523f2b"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/gdros_os_lsr/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/gdros/GDROS-os512.pth",
+       "sha256": "80fd768e2d5f2f3887ff8af62b165e43e073e6cec187544c542b6d4b591ba683",
+       "historical_sha256": "80fd768e2d5f2f3887ff8af62b165e43e073e6cec187544c542b6d4b591ba683"
+      }
+     ],
+     "fit": "GDROS OS least squares",
+     "prediction_sha256": "26b413a792e1a20d6bcddfdd0838a526a73057e9c709530c2970c97259f53d9e"
+    }
+   },
+   "prediction": "preds/gdros_os_lsr/test.jsonl"
+  },
+  "minima_roma": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 4.705324786258847,
+    "auc@3": 0.07519940631098693,
+    "auc@5": 0.21279286847281265,
+    "auc@10": 0.44116352906695466,
+    "auc@20": 0.6273629814508789,
+    "sr@1": 0.0,
+    "sr@2": 0.09345794392523364,
+    "sr@3": 0.28161993769470406,
+    "sr@5": 0.5283489096573208,
+    "sr@10": 0.7526479750778816,
+    "sr@20": 0.8442367601246106,
+    "auc@3_ci": [
+     0.06811417564523972,
+     0.08267438706883425
+    ],
+    "auc@5_ci": [
+     0.20150746057808938,
+     0.2257523703338375
+    ],
+    "auc@10_ci": [
+     0.4262652705764745,
+     0.4570054302082398
+    ],
+    "auc@20_ci": [
+     0.6128224816223548,
+     0.6427000354000101
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.07911214953271029,
+     0.10903426791277258
+    ],
+    "sr@3_ci": [
+     0.26166666666666666,
+     0.3047040498442367
+    ],
+    "sr@5_ci": [
+     0.5052959501557632,
+     0.5538940809968848
+    ],
+    "sr@10_ci": [
+     0.7326947040498443,
+     0.77196261682243
+    ],
+    "sr@20_ci": [
+     0.827398753894081,
+     0.8610591900311526
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_roma/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_roma.pth",
+       "sha256": "17f3923bd780e8f1450792706e0643f70c8864ad11bf5fd4f2b54714bac23538",
+       "historical_sha256": "17f3923bd780e8f1450792706e0643f70c8864ad11bf5fd4f2b54714bac23538"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "0879ce289995a2546abd4f79ee73b7cebbd3605756b244f8eed12270767e458f"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/minima_roma/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/minima/minima_roma.pth",
+       "sha256": "17f3923bd780e8f1450792706e0643f70c8864ad11bf5fd4f2b54714bac23538",
+       "historical_sha256": "17f3923bd780e8f1450792706e0643f70c8864ad11bf5fd4f2b54714bac23538"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "85e60e471f9a286e9bc08bfe2823cf341dd681220d9f139dea5f6e955d96a92f"
+    }
+   },
+   "prediction": "preds/minima_roma/test.jsonl"
+  },
+  "ma_roma": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 4.26659403304362,
+    "auc@3": 0.07595067461469802,
+    "auc@5": 0.22692784430096474,
+    "auc@10": 0.4790152747359048,
+    "auc@20": 0.6735713024883169,
+    "sr@1": 0.0,
+    "sr@2": 0.0940809968847352,
+    "sr@3": 0.29657320872274145,
+    "sr@5": 0.584423676012461,
+    "sr@10": 0.8161993769470405,
+    "sr@20": 0.8965732087227415,
+    "auc@3_ci": [
+     0.0692536661635354,
+     0.0836743272467673
+    ],
+    "auc@5_ci": [
+     0.21592477117962086,
+     0.23982420080108963
+    ],
+    "auc@10_ci": [
+     0.4653583909597807,
+     0.49393895702338997
+    ],
+    "auc@20_ci": [
+     0.6597315278450278,
+     0.6880172488657412
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.08099688473520249,
+     0.10903426791277258
+    ],
+    "sr@3_ci": [
+     0.2753894080996885,
+     0.3196417445482866
+    ],
+    "sr@5_ci": [
+     0.5613707165109034,
+     0.6093457943925233
+    ],
+    "sr@10_ci": [
+     0.7981308411214953,
+     0.8348909657320872
+    ],
+    "sr@20_ci": [
+     0.8803738317757009,
+     0.9115264797507788
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/ma_roma/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/matchanything/matchanything_roma.ckpt",
+       "sha256": "fc85ea43162d606545a7c7491c878fe7fa7db79e7350f83432e0eb5a6898f74d",
+       "historical_sha256": "fc85ea43162d606545a7c7491c878fe7fa7db79e7350f83432e0eb5a6898f74d"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "3ef35616b5c002874466a382f4e73c32002d8d51c1a95899ae3a35e42fdf0299"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0/preds/ma_roma/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/matchanything/matchanything_roma.ckpt",
+       "sha256": "fc85ea43162d606545a7c7491c878fe7fa7db79e7350f83432e0eb5a6898f74d",
+       "historical_sha256": "fc85ea43162d606545a7c7491c878fe7fa7db79e7350f83432e0eb5a6898f74d"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "8062bc78d6f35aa5465f34bebaf1baed386396a0e788945c5ae61b8a51d2eaab"
+    }
+   },
+   "prediction": "preds/ma_roma/test.jsonl"
+  },
+  "anymatch_roma__minmax": {
+   "status": "scored",
+   "summary": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 3.9395190216789846,
+    "auc@3": 0.08382655251878945,
+    "auc@5": 0.25058304767076045,
+    "auc@10": 0.5181109594434572,
+    "auc@20": 0.7132737475521627,
+    "sr@1": 0.0,
+    "sr@2": 0.10218068535825545,
+    "sr@3": 0.3370716510903427,
+    "sr@5": 0.6361370716510903,
+    "sr@10": 0.8685358255451714,
+    "sr@20": 0.9289719626168225,
+    "auc@3_ci": [
+     0.07700433463496296,
+     0.0910828086683719
+    ],
+    "auc@5_ci": [
+     0.23996424092701785,
+     0.2626015352021663
+    ],
+    "auc@10_ci": [
+     0.5053853425599353,
+     0.5321128243442854
+    ],
+    "auc@20_ci": [
+     0.7016762444144791,
+     0.7245516987902676
+    ],
+    "sr@1_ci": [
+     0.0,
+     0.0
+    ],
+    "sr@2_ci": [
+     0.08785046728971962,
+     0.11839563862928347
+    ],
+    "sr@3_ci": [
+     0.3146417445482866,
+     0.36138629283489093
+    ],
+    "sr@5_ci": [
+     0.6137071651090342,
+     0.660436137071651
+    ],
+    "sr@10_ci": [
+     0.8510903426791278,
+     0.8841277258566979
+    ],
+    "sr@20_ci": [
+     0.9165109034267913,
+     0.9414330218068536
+    ]
+   },
+   "source_splits": {
+    "val": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 652,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0m/preds/anymatch_roma__minmax/val.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+       "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56",
+       "historical_sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "ce85c10da493215387a619542a81f75bb90fe6e6215f0f77efaac6efca669c4c"
+    },
+    "test": {
+     "mode": "reuse",
+     "reason": "历史预测与运行、配置和权重记录吻合",
+     "coverage": 953,
+     "failures": 0,
+     "source_prediction": "/remote-home/xufang/YGC/moon-exp/runs/B0m/preds/anymatch_roma__minmax/test.jsonl",
+     "weights": [
+      {
+       "path": "/remote-home/xufang/YGC/weights/anymatch/RoMa_AnyMatch.pth",
+       "sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56",
+       "historical_sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56"
+      }
+     ],
+     "fit": "RANSAC 3 px",
+     "prediction_sha256": "ed4723bf52c66fbc9c7c55558a397786a55824922e70f3fe20cba45a2abab38c"
+    }
+   },
+   "prediction": "preds/anymatch_roma__minmax/test.jsonl"
+  }
+ }
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "start": "2026-12-02 11:44:32 +0800",
+  "end": "2026-12-02 11:58:55 +0800",
+  "status": "ok",
+  "commit": "0db2227915df4103ace753110ce971c78b097213",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "413a54cd1214",
+  "cwd": "/workspace/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "7",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "-m",
+   "baselines.match",
+   "configs/baselines/anymatch_roma__minmax.json",
+   "--split",
+   "val",
+   "--weights",
+   "./runs/E64/ckpt/a6000_g7/a6000_g7_no_aug_4750.pt",
+   "--name",
+   "step4750",
+   "--out",
+   "./runs/E64/raw/a6000_g7/no_aug",
+   "--run",
+   "./runs/E64"
+  ]
+ }
+]

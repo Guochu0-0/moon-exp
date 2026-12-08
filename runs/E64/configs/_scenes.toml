@@ -1,0 +1,31 @@
+[model]
+name = "roma"
+config = "configs/baselines/anymatch_roma__minmax.json"
+train_vgg = true
+bn_mode = "native"
+vgg_lr = 0.05
+
+[optim]
+steps = 7000
+batch = 4
+lr = 5e-5
+warmup = 0
+sched = "multistep"
+lr_milestones = [6300]
+clip = 0.01
+amp_growth_interval = 1000000
+
+[run]
+seed = 0
+workers = 0
+save_every = 250
+save_optim = true
+resume_epochs = true
+segment_steps = 500
+count_updates = true
+record_hashes = true
+sweep = "all"
+select = "val_inlier_mean"
+
+[pseudo]
+labels = "runs/E64/extra/labels.jsonl"

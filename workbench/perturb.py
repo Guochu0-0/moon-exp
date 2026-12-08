@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import protocol
 from .dataset import Dataset
 
 
@@ -73,8 +74,7 @@ class PerturbedView:
         Ti = np.c_[Li, -Li @ T[:, 2]]
         sar = q @ Ti[:, :2].T + Ti[:, 2]
         if A is not None:
-            H = lambda M: np.r_[np.asarray(M, np.float64).reshape(2, 3), [[0, 0, 1]]]
-            A = (H(Ti) @ H(A))[:2]
+            A = protocol.compose_affine(Ti, A)
         return A, (opt, sar)
 
     @lru_cache(maxsize=None)

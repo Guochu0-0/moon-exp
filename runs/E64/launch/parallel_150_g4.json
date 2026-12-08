@@ -1,0 +1,24 @@
+[
+ {
+  "start": "2026-12-02 11:01:08 +0800",
+  "end": "2026-12-02 12:37:33 +0800",
+  "status": "ok",
+  "commit": "0db2227915df4103ace753110ce971c78b097213",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "bcb626e99cea",
+  "cwd": "/remote-home/xufang/YGC/wt/roma-rl-316",
+  "cuda_visible_devices": "4",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E64/code/parallel_val.py",
+   "4",
+   "parallel_150_g4",
+   "--method",
+   "no_aug",
+   "--wait-for-idle"
+  ],
+  "entry": "runs/E64/code/parallel_val.py"
+ }
+]

@@ -1,0 +1,1050 @@
+{
+  "no_aug": {
+    "step1000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1035.4,
+      "weights_sha256": "edd5d766e2ee81f153119c290c7b959a918833b4c5ec0c2fc5b8a6ca51c0419d"
+    },
+    "step1250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1036.8,
+      "weights_sha256": "26164febc16ba311ba184dddc894c62af7815d01f4ab0c3fc9b82899c4b5c5d2"
+    },
+    "step1500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1042.4,
+      "weights_sha256": "7ea2622491ef334911ac8c38a07fe7bbc34ed6e6a1eaee0146040af48a2b4ca0"
+    },
+    "step1750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1028.3,
+      "weights_sha256": "51f358982499c8edb59c45a8b2b68319a4a7d6ca634bf7d8e3b0719406bafc35"
+    },
+    "step2000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1028.6,
+      "weights_sha256": "b279e2e2da6eb5ce8fb67472ff61a622f0519b04e6f73ead651701b8c24c4384"
+    },
+    "step2250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1752.7,
+      "weights_sha256": "a77eb882e20d9ae55d4f34fcc5ba5f3081e09ba79ce21df8b82c62613878215a"
+    },
+    "step250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1030.4,
+      "weights_sha256": "79c923610145c2580136c86b4e81fb40d4449b2917bb940d64599181113897a3"
+    },
+    "step2500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1766.8,
+      "weights_sha256": "b6c364c323f552c4968f1698881e07b630fb37608584603dfa00657d97d070e1"
+    },
+    "step2750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1206.7,
+      "weights_sha256": "3949c3cd403a7c68a14522aab20055cf03cfbc803c205451e25f0798f388c18f"
+    },
+    "step3000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1234.9,
+      "weights_sha256": "c8737e30cda02fdb099a4eda76ccb51b4121724b212900e550bf00d82afab0b8"
+    },
+    "step3250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1180.7,
+      "weights_sha256": "143f9908e42b28305788db6397e36e99b40d9d9110a49f052096f7349529d9e7"
+    },
+    "step3500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1578.1,
+      "weights_sha256": "cc76a780bc91529cc0a74502a665e94575c0b311f637ccaa17dabcb60f6077ec"
+    },
+    "step3750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "4",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1094.6,
+      "weights_sha256": "f7f1960caf0476aa4791bc1bef442cadec8b8383bc741fd0e88e5c7d352a201e"
+    },
+    "step4000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1524.2,
+      "weights_sha256": "9715eb5ec2bb9b878a2350e10d0ab195ff3f8aba1f6e0f3d6516b848769cfa75"
+    },
+    "step4250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1505.5,
+      "weights_sha256": "37af8f5057ffb6ab0b493e74ec76b52f861ab5a7b16a279704abb29241046618"
+    },
+    "step4500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA TITAN RTX",
+        "host": "afb5eacb8165",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 2102.5,
+      "weights_sha256": "6b6ae963f1db0477cac3b4688baf00b3907d40431a0288331de14d71dc45ed68"
+    },
+    "step4750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "7",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA RTX 5880 Ada Generation",
+        "host": "413a54cd1214",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-6.2.0-26-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 844.5,
+      "weights_sha256": "3ffd55a24ae22ba2c117e2fc2233050dab9d8dfe8aee011bd906235ad245d8a6"
+    },
+    "step500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1039.7,
+      "weights_sha256": "a8d623531976f2b5988897d0b6f2b26fd8f147d4880010f02a0b080fa40f9089"
+    },
+    "step5000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "4",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1130.9,
+      "weights_sha256": "6a73cc25e6cf880a0a38f58af73c4aec6b8ef88b6b9b91ad2ca62ed429564e40"
+    },
+    "step5250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1623.8,
+      "weights_sha256": "ce51e7cba9b4ce326714d5a3bd5b5d081bc7f8afd18efcb22d8ff53a668e2e69"
+    },
+    "step5500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1541.5,
+      "weights_sha256": "09c262a8978b3f1413835469fddfab5dc191cce4704b3310a30610a15db7bd63"
+    },
+    "step5750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "4",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1110.7,
+      "weights_sha256": "899e6bec6fb9bae8032be1cbde6e875207a907f90177d397c18c489a28b25332"
+    },
+    "step6000/test": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA TITAN RTX",
+        "host": "afb5eacb8165",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 1605,
+      "total_sec": 2692.2,
+      "weights_sha256": "d13a4032747d7046c00d06fbd490345b3fa1276d2384affc6c46386658236a85"
+    },
+    "step6000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1167.0,
+      "weights_sha256": "d13a4032747d7046c00d06fbd490345b3fa1276d2384affc6c46386658236a85"
+    },
+    "step6250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA TITAN RTX",
+        "host": "afb5eacb8165",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 2089.5,
+      "weights_sha256": "b5ba9d9b489c9416e53f9767a28325da9e8bdcab0535122d12fb6f649fd20614"
+    },
+    "step6500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1535.8,
+      "weights_sha256": "06898e0c6c286812da7b197440a95bf52279f751f682e9f3117381dacb610d39"
+    },
+    "step6750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "4",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1099.0,
+      "weights_sha256": "18db4414761a2672989dd7d92af19e82e8a9a41ab01a48a2b2f3ffd43cad213f"
+    },
+    "step7000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "3",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1140.7,
+      "weights_sha256": "fdb188cce2765e4f6b386845036d62689e36644e1258e35a938ba6a63f0397f5"
+    },
+    "step750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "1",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1068.4,
+      "weights_sha256": "8cb2cb1593da8572af939f622282ddfeff08b1676018c47ec3c22f0920eeb44c"
+    }
+  },
+  "with_aug": {
+    "step1000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1034.6,
+      "weights_sha256": "4032c407d8abd524386dec1e21c314826c3128fa1605912e33345e9a232ad5fd"
+    },
+    "step1250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1035.4,
+      "weights_sha256": "3c0f3afec33cacb7744f4104bf1736af6664ff7644a846e4df17d5269b2a627d"
+    },
+    "step1500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1043.1,
+      "weights_sha256": "db2e2d19f684730ce9d83823ca4d7215908ba4ef08625253540cadd9e433a2e2"
+    },
+    "step1750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1028.3,
+      "weights_sha256": "27d0a7b6c4012caa40a4c0929e1971dc3e83609ee7959abff7a516dfe2bfaeb1"
+    },
+    "step2000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1026.6,
+      "weights_sha256": "bcd562980fc2e913809b2a3f41956a81bc71b6c377265ea435d505c3a297714f"
+    },
+    "step2250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1751.8,
+      "weights_sha256": "306eb7e437b118c9995593bfca744690f891cdb96322d3da127e931fc6a36e4b"
+    },
+    "step250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1029.5,
+      "weights_sha256": "dd926bf89a07ea501970354efa0eb78969f819981ee970caa80ffb75f9f23c09"
+    },
+    "step2500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1765.0,
+      "weights_sha256": "145acb5f3a98ae9dfbccfe83042608d192fbfde354285d9216e344749defa150"
+    },
+    "step2750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1160.1,
+      "weights_sha256": "34e722744b8b1eb4ff2e37d7378913907951a6be947ad6f827daee5972c3bc79"
+    },
+    "step3000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1183.4,
+      "weights_sha256": "86ec21e8a6307a3083060ec117afe02282470255a227555c424f8b2a0e1eb22f"
+    },
+    "step3250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1110.8,
+      "weights_sha256": "f3f669cfce6b03a5cc147c6006284daf7fb498ea73acfa597a50cf7111085088"
+    },
+    "step3500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1099.8,
+      "weights_sha256": "6a4d21e66c0a79111da87ecd96a15955c2863446b04f0d1690b31563ee43a088"
+    },
+    "step3750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1578.2,
+      "weights_sha256": "197cd56b61b2938ec1c980f4ea002af1b328168b4ecb324cb11439800808af57"
+    },
+    "step4000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1094.5,
+      "weights_sha256": "1b8e2f213ca78b1fb5a342211bf9cc6f9bc03809bbf2ce429d452e317306113f"
+    },
+    "step4250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1504.3,
+      "weights_sha256": "1cc921027fe6f71326080813d8658fc98d3088be5b33fff1e48aea4fc116c95a"
+    },
+    "step4500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA TITAN RTX",
+        "host": "afb5eacb8165",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 2079.0,
+      "weights_sha256": "647becb873af4c2aeaf89bf9462fcef947e86eee1fac8e324a2c69a0b8f2e667"
+    },
+    "step4750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1129.9,
+      "weights_sha256": "a64bbcbcfa0c39cfb504fdb35bb5b5abe1602074e30016841810bd0c8a0df6f6"
+    },
+    "step500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1039.0,
+      "weights_sha256": "9d07f8bebf2c702b2e01dc3f5a191b43ece0c298356f3228490db8a835478a48"
+    },
+    "step5000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1624.8,
+      "weights_sha256": "141baaff368e1625c8e08638919729d6bb541eef280da45704d36cc3fc9ea439"
+    },
+    "step5250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1541.5,
+      "weights_sha256": "91a47b4e49b2ca3229c72c1bb5e9930d1e2dc522730dd6809865a6eb54404b81"
+    },
+    "step5500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1110.9,
+      "weights_sha256": "c997af94b63723a0e1ccc61556e0d05f179867af081759c360af8b51f55e13b1"
+    },
+    "step5750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1157.7,
+      "weights_sha256": "aed8bd58491dddf0f55521c69ae2909fdc07fa5e96247cf1c6190b24962e53b7"
+    },
+    "step6000/test": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "7",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA RTX 5880 Ada Generation",
+        "host": "413a54cd1214",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-6.2.0-26-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 1605,
+      "total_sec": 1807.2,
+      "weights_sha256": "39d928bf5cdaa03766392438baac836f613ea0ef77931874db0dbd260e9fa2de"
+    },
+    "step6000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA TITAN RTX",
+        "host": "afb5eacb8165",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-150-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 2093.5,
+      "weights_sha256": "39d928bf5cdaa03766392438baac836f613ea0ef77931874db0dbd260e9fa2de"
+    },
+    "step6250/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1084.8,
+      "weights_sha256": "295de9257417995e822c00df4cc9b73c0fb9d61c4662ff7bbf48945e84f1ab42"
+    },
+    "step6500/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1536.1,
+      "weights_sha256": "15c12958ed287bec9608354d304ca7a39b290448aeff8ad4c3aa785dd8200be4"
+    },
+    "step6750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "2",
+        "cv2": "4.11.0",
+        "gpu": "NVIDIA GeForce RTX 3090",
+        "host": "bcb626e99cea",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.31",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1099.2,
+      "weights_sha256": "7a25bafe9e511a5d2f3fc10f2e6976952ba0795dd90bd5db02e1f199e6e4b322"
+    },
+    "step7000/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "e36d63048d55",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1140.9,
+      "weights_sha256": "55a6c4e131b49f0e4c580fc16f9016321cf09902c17ef16e91d88053c8086dd0"
+    },
+    "step750/val": {
+      "env": {
+        "cuda": "11.8",
+        "cuda_visible_devices": "0",
+        "cv2": "4.11.0",
+        "gpu": "Tesla V100-SXM2-32GB",
+        "host": "7b3282290ade",
+        "kornia": "0.6.12",
+        "numpy": "1.26.4",
+        "platform": "Linux-5.4.0-216-generic-x86_64-with-glibc2.35",
+        "python": "3.10.21",
+        "torch": "2.1.2+cu118"
+      },
+      "n_errors_this_session": 0,
+      "n_pairs": 980,
+      "total_sec": 1067.7,
+      "weights_sha256": "c88f04d4cbd88dccb8206163b4018089a92918bc6f2547eb66e57b4d84c74424"
+    }
+  }
+}

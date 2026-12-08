@@ -75,6 +75,16 @@ def test_pair_error_and_failure():
     assert protocol.pair_error(None, opt, sar) == math.inf
 
 
+def test_projective_error_requires_a_valid_projection():
+    points = np.array([[2.0, 3.0], [10.0, 4.0]])
+    affine = [[1.1, 0.2, 3], [0.01, 0.9, 4]]
+    homography = np.array(affine + [[0, 0, 1]])
+    assert protocol.pair_error(-1e-14 * homography, points, points) == pytest.approx(
+        protocol.pair_error(affine, points, points))
+    assert protocol.pair_error([[1, 0, 0], [0, 0, 0], [0, 0, 1]], points, points) == math.inf
+    assert protocol.pair_error([[1, 0, 0], [0, 1, 0], [1, 0, -2]], points, points) == math.inf
+
+
 def test_summary_counts_failures_in_denominator():
     err = np.array([1.0, 4.0, 30.0, math.inf])
     s = protocol.summarize(err)

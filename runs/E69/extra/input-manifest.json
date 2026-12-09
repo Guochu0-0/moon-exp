@@ -1,0 +1,87 @@
+{
+  "host": "7b3282290ade",
+  "dataset": "PSC6K official release with Sketchy rendered_256x256",
+  "release_docs_commit": "afc48da1ace25d39ab0bfa7899fdb35f0ed1f478",
+  "train": {
+    "photo_sketch_rows": 130128,
+    "source_target_rows": 260256,
+    "pairs": 65064,
+    "photos": 11250,
+    "sketches": 65064,
+    "categories": 125,
+    "csv": {
+      "photo_sketch": {
+        "path": "/remote-home/xufang/YGC/dataset/PSC6K/annotations/train_pairs_ps.csv",
+        "bytes": 20223734,
+        "sha256": "49d199b30f7d0f8282fbb1619393ca69672dab641746af2f58560c6c11f3e082"
+      },
+      "source_target": {
+        "path": "/remote-home/xufang/YGC/dataset/PSC6K/annotations/train_pairs_st.csv",
+        "bytes": 40447457,
+        "sha256": "54095ee67c1eff8dbd0705b4826ef04e897c0e823b1a2e5ef1b361965d5ba408"
+      }
+    }
+  },
+  "test": {
+    "photo_sketch_rows": 6250,
+    "source_target_rows": 12500,
+    "pairs": 6250,
+    "photos": 1250,
+    "sketches": 6250,
+    "categories": 125,
+    "csv": {
+      "photo_sketch": {
+        "path": "/remote-home/xufang/YGC/dataset/PSC6K/annotations/test_pairs_ps.csv",
+        "bytes": 4396094,
+        "sha256": "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089"
+      },
+      "source_target": {
+        "path": "/remote-home/xufang/YGC/dataset/PSC6K/annotations/test_pairs_st.csv",
+        "bytes": 8804671,
+        "sha256": "8a46181052a6200b76b81d2689244d100cadb70d826f11b38458eb5c254b9dcb"
+      }
+    },
+    "points_per_pair": 8,
+    "correspondences": 50000,
+    "coordinate_min": 0.9187545776367188,
+    "coordinate_max": 254.27083333333334
+  },
+  "split_overlap": {
+    "photos": 0,
+    "sketches": 0
+  },
+  "decoded_images": {
+    "root": "/remote-home/xufang/YGC/dataset/PSC6K/sketchy",
+    "count": 83814,
+    "pixel_size": [
+      256,
+      256
+    ],
+    "modes": {
+      "RGB": 83814
+    }
+  },
+  "weights": {
+    "path": "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+    "bytes": 88283115,
+    "sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "model": "dinov2_vits14",
+    "tensors": 175,
+    "blocks": 12,
+    "patch_size": 14,
+    "embedding_dim": 384
+  },
+  "archives": [
+    {
+      "path": "/remote-home/xufang/YGC/dataset/PSC6K/PSC6K.zip",
+      "bytes": 9749252,
+      "sha256": "0bbdf59c75ff610a4cc514cc028fb25b316b80d8dbc57772c6194aab69a2f00d"
+    },
+    {
+      "path": "/remote-home/xufang/YGC/dataset/PSC6K/rendered_256x256.7z",
+      "bytes": 3624446549,
+      "sha256": "5944cba271cf6a29df1091f21d11feb885e70b8ee4b9acdfb71ee78fdd54c9ac"
+    }
+  ],
+  "checked_at_utc": "2026-12-09T16:27:54.274329+00:00"
+}

@@ -37,8 +37,17 @@ with TemporaryDirectory(dir=root, prefix=".annotations-") as temp, ZipFile(sourc
 PY
         ;;
     images)
-        if [[ -d "$data/sketchy" ]]; then
-            printf 'Existing: %s/sketchy\n' "$data"
+        target="$data/sketchy"
+        render="$target/rendered_256x256"
+        if [[ -d "$target" ]]; then
+            # The initial extraction had the archive's bare 256x256 root.
+            if [[ -d "$target/256x256" && ! -e "$render/256x256" ]]; then
+                mkdir -p "$render"
+                mv -T --no-clobber "$target/256x256" "$render/256x256"
+            fi
+            [[ -d "$render/256x256" ]]
+            chmod --reference="$data" "$target"
+            printf 'Existing: %s\n' "$target"
             exit 0
         fi
         tool=$(mktemp -d)
@@ -48,11 +57,14 @@ PY
             --output "$tool/7zz.tar.xz" 'https://www.7-zip.org/a/7z2501-linux-x64.tar.xz'
         tar -xJf "$tool/7zz.tar.xz" -C "$tool" 7zz
         stage=$(mktemp -d "$data/.sketchy-XXXXXX")
-        printf 'Extracting official 7z archive to %s\n' "$stage"
-        "$tool/7zz" x -mmt=2 -bb0 -bsp0 -o"$stage" -- "$data/rendered_256x256.7z"
-        mv -T --no-clobber "$stage" "$data/sketchy"
+        # The official CSV paths include rendered_256x256 above the archive's root.
+        printf 'Extracting official 7z archive to %s/rendered_256x256\n' "$stage"
+        "$tool/7zz" x -mmt=2 -bb0 -bsp0 -o"$stage/rendered_256x256" -- "$data/rendered_256x256.7z"
+        [[ -d "$stage/rendered_256x256/256x256" ]]
+        chmod --reference="$data" "$stage"
+        mv -T --no-clobber "$stage" "$target"
         [[ ! -e "$stage" ]]
-        printf 'Published: %s/sketchy\n' "$data"
+        printf 'Published: %s\n' "$target"
         ;;
     *) printf 'Unknown archive group: %s\n' "$1" >&2; exit 2 ;;
 esac

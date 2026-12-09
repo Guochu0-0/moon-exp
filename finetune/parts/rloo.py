@@ -700,7 +700,7 @@ def _mu_cert(dec, s, a, b, fin, cin, H, W):
 
 @torch.no_grad()
 def rft_target(reward, keep, stats=None, level="coarse"):
-    """沿采样维取第一个最高分，整组同分或画面掩码为零时跳过该位置。"""
+    """沿采样维取第一个最高分，整组同分或画面掩码为零时跳过，并按需记录各组计数。"""
     best, index = reward.max(dim=0)
     tied = best == reward.amin(dim=0)
     active = ~tied & torch.isfinite(best)
@@ -732,8 +732,8 @@ def level_loss(mu, A, s, sig, p, mode, gen=None, keep=None, rft_stats=None):
     if p.get("rft", False):
         index, active = rft_target(r, keep, rft_stats, s)
         target = x.gather(0, index[None, None].expand(1, x.shape[1], -1, -1))
-        nll = (target - mu).square().sum(1)[0] / (2 * sig ** 2)
-        return torch.where(active, nll, 0.0).mean(), (r, d)
+        residual = torch.where(active, target - mu, 0.0)
+        return residual.square().sum(1).mean() / (2 * sig ** 2), (r, d)
     with torch.no_grad():
         adv = advantage(r, p["baseline"])
         if keep is not None:

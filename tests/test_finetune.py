@@ -2236,6 +2236,8 @@ def test_rft_fine_masks_nonfinite_residual_before_backward(monkeypatch):
 
 
 def test_config_rft_is_opt_in_and_requires_local_reference_sampling(tmp_path):
+    from finetune import config as C
+
     base = '[model]\nname = "roma"\n[rloo]\nreward = "ref"\nlevels = [16]\nfine_mode = "local"\n'
     assert C.load(_write(tmp_path, "default", base))["rloo"]["rft"] is False
     assert C.load(_write(tmp_path, "rft", base + "rft = true\n"))["rloo"]["rft"] is True

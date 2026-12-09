@@ -78,3 +78,7 @@
 	path = third_party/AltO
 	url = https://github.com/songsang7/AltO.git
 	shallow = true
+[submodule "third_party/SSHNet"]
+	path = third_party/SSHNet
+	url = https://github.com/Junchen-Yu/SSHNet.git
+	shallow = true

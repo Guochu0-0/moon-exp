@@ -1,0 +1,15 @@
+{
+  "commit": "c7b171f7857e40f10f8121fdf90e8bbc6dfda841",
+  "dirty": false,
+  "host": "e36d63048d55",
+  "written": "2026-12-09 14:20:58 +0800",
+  "data_version": "v2",
+  "step": 120000,
+  "updates": 120001,
+  "weights_sha256": "9629b74d2d4185257885d8db113f9ec522eb2f14ef4691ea05b1ec1a4c722e11",
+  "training_checkpoint_sha256": "42583a875b0ba28b8fdafadf4bbc3cf7885bed6227baf1689c2ae9d7b03794d0",
+  "config_sha256": "0807281ebb22d9ce6c4b2acc34e8b95a3077b2a32c356e0dbaa38552b4174833",
+  "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+  "geometry_model": "homography",
+  "prediction_sha256": "725c55dd33e83ade92a8882caeab3a4641ff25b0de0c8d6a1e0080e4ea646118"
+}

@@ -1,0 +1,10 @@
+id = "E67"
+title = "Moon-v2 SSHNet-IHN 原生单应"
+data_version = "v2"
+parent = "E58"
+date = "2026-12-08"
+
+[methods.main]
+name = "SSHNet-IHN（原生单应）"
+ref = "E58/identity"
+caveat = "逐对预测为从光学到 SAR 的 3×3 单应矩阵，误差在 512 px 标注网格上计算"

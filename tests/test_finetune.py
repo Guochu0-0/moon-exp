@@ -2159,6 +2159,77 @@ def _fine_grad(dec, s):
     return sum(float(q.grad.abs().sum()) for q in dec.conv_refiner[str(s)].parameters() if q.grad is not None)
 
 
+def test_rft_fine_uses_first_winner_without_reward_threshold(monkeypatch):
+    import torch
+    from finetune.parts import rloo as R
+
+    reward = torch.tensor([[[0.02, 0.2, 0.4]], [[0.02, 0.2, 0.9]], [[0.0, 0.2, 0.1]]])
+    monkeypatch.setattr(R, "level_reward", lambda x, *_: (reward, x[:, 0]))
+    mu = torch.zeros(1, 2, 1, 3, requires_grad=True)
+    sigma = 0.25
+    seed = 24
+    gen = torch.Generator().manual_seed(seed)
+    first = torch.randn((3, 2, 1, 3), generator=torch.Generator().manual_seed(seed))[0, :, 0, 0]
+    stats = {}
+    loss, _ = R.level_loss(mu, None, 16, sigma, {"fine_group": 3, "rft": True}, "local", gen,
+                           keep=torch.tensor([[True, True, False]]), rft_stats=stats)
+    assert loss.item() == pytest.approx(first.square().sum().item() / 6)
+    loss.backward()
+    torch.testing.assert_close(mu.grad[0, :, 0, 0], -first / (3 * sigma))
+    assert torch.count_nonzero(mu.grad[..., 1:]) == 0
+    assert stats["rft_16_groups"] == [3]
+    assert stats["rft_16_tied"] == [1]
+    assert stats["rft_16_skipped"] == [2]
+    assert stats["rft_16_win_bin0"] == [1]
+
+
+def test_rft_term_coarse_cross_entropy_and_fine_gradient(monkeypatch):
+    import torch
+    from finetune.parts import rloo as R
+
+    term, st, weight, dec = _fake_term_fine(monkeypatch, rft=True, frame_mask=True, fine_mask=True)
+    coarse_features = R.coarse(term.model, None, None)[0]
+    sampled = torch.arange(4).expand(16, -1)
+    monkeypatch.setattr(torch, "multinomial", lambda *_args, **_kwargs: sampled)
+    real_ref_cells = R.ref_cells
+
+    def scores(flow, *args):
+        if args[-1] == "gauss":
+            reward = torch.zeros(4, 4, 4)
+            reward[1:3, 0, 0] = 0.05
+            reward[3, 0, 1] = 1.0
+            return reward, torch.ones_like(reward)
+        return real_ref_cells(flow, *args)
+
+    def mask(_affine, _sar, h, w):
+        keep = torch.ones(h, w, dtype=torch.bool)
+        keep[0, 1] = False
+        return keep
+
+    monkeypatch.setattr(R, "ref_cells", scores)
+    monkeypatch.setattr(R, "in_frame", mask)
+    expected = -torch.log_softmax(coarse_features[0, :, 0, 0] / term.p["temp"], 0)[1] / 16
+    expected_grad, = torch.autograd.grad(expected, weight)
+    loss, stats, active = term(st)
+    assert active
+    assert stats["l_coarse"] == pytest.approx(expected.item(), abs=1e-5)
+    assert stats["rft_coarse_skipped"] == 15
+    assert stats["rft_coarse_win_bin0"] == 1
+    assert stats["rft_16_groups"] > 0 and stats["rft_8_groups"] > 0
+    assert _fine_grad(dec, 16) > 0 and _fine_grad(dec, 8) > 0
+    loss.backward()
+    torch.testing.assert_close(weight.grad, expected_grad)
+
+
+def test_config_rft_is_opt_in_and_requires_local_reference_sampling(tmp_path):
+    base = '[model]\nname = "roma"\n[rloo]\nreward = "ref"\nlevels = [16]\nfine_mode = "local"\n'
+    assert C.load(_write(tmp_path, "default", base))["rloo"]["rft"] is False
+    assert C.load(_write(tmp_path, "rft", base + "rft = true\n"))["rloo"]["rft"] is True
+    for option in ('fine_mode = "grad"', 'fine_mode = "chain"'):
+        with pytest.raises(C.ConfigError, match="rft"):
+            C.load(_write(tmp_path, "bad", base.replace('fine_mode = "local"', option) + "rft = true\n"))
+
+
 def test_rloo_term_fine_stops_when_mp_or_gate_fails(monkeypatch):
     """检查没过时细化也不学（#221）：多扰动核对没过（与图像无关的估计差 40 px > mp_thr）或参照合理性检查没过
     （面积倍数 1 不在 [1.5, 2] 内）时，粗级与训练的细化层都没有梯度；放宽时都有。未训练的级始终没有梯度。"""

@@ -172,6 +172,7 @@ PARAMS = {"reward": "r1",   # r1 | ncc | rand | ref
           "ransac": 3.0,    # RANSAC 阈值与 r1 的残差尺度（原网格 px）
           "chunk": 8,       # 细化一次并行跑几份样本（只影响显存）
           "baseline": "loo",  # loo（减同一对其余份的均值）| none（RIPE++ 式，reward 直接当权重）
+          "rft": False,      # 用各位置奖励最高的采样动作做监督（#326）
           "delta": 8.0,     # ref：分级奖励的尺度（原网格 px）
           "tau": 16.0,      # ref：内点阈值（原网格 px）
           "r_out": -0.1,    # ref：d > tau 的格子得分（ripe）/ 下限（clip）
@@ -277,6 +278,11 @@ def check(cfg):
         raise ConfigError("[rloo] fine_mode = 'grad' / 'local' 与 cos_every 要配非空的 levels")
     if p["fine_group"] < (2 if p["baseline"] == "loo" else 1) or p["cos_every"] < 0:
         raise ConfigError("[rloo] fine_group 至少为 2（baseline = 'none' 时至少为 1），cos_every 应 ≥ 0")
+    if p["rft"]:
+        if p["reward"] != "ref" or p["fine_mode"] != "local" or min(p["group"], p["fine_group"]) < 2:
+            raise ConfigError("[rloo] rft 只配 reward = 'ref'、fine_mode = 'local'，粗细两级均至少采样两次")
+        if any(p[k] for k in ("cos_every", "trace", "occ", "eqv", "sim", "cyc", "selfpair")):
+            raise ConfigError("[rloo] rft 不与优势诊断或额外的策略梯度奖励同用")
     if cfg["model"]["train_res"] != "560":
         raise ConfigError("[rloo] 只支持 [model] train_res = '560'")
     if (p["trace"] or p["obs_every"]) and p["reward"] != "ref":
@@ -692,17 +698,43 @@ def _mu_cert(dec, s, a, b, fin, cin, H, W):
     return fin + _disp(dec, s, d_flow, H, W), cin + d_cert
 
 
-def level_loss(mu, A, s, sig, p, mode, gen=None, keep=None):
+@torch.no_grad()
+def rft_target(reward, keep, stats=None, level="coarse"):
+    """沿采样维取第一个最高分，整组同分或画面掩码为零时跳过该位置。"""
+    best, index = reward.max(dim=0)
+    tied = best == reward.amin(dim=0)
+    active = ~tied & torch.isfinite(best)
+    if keep is not None:
+        active = active & keep.bool()
+    if stats is not None:
+        # 直方图记未变换的奖励。用范围外的值排除跳过的位置。
+        wins = best.masked_fill(~active, float("nan"))
+        bins = torch.histc(wins, bins=10, min=0, max=1)
+        counts = torch.stack((tied.sum(), (~active).sum(), (wins == 0).sum(), (wins < 0).sum(), (wins > 1).sum()))
+        names = ("tied", "skipped", "win_zero", "win_below0", "win_above1", *(f"win_bin{i}" for i in range(10)))
+        for name, value in zip(names, torch.cat((counts, bins)).tolist()):
+            stats.setdefault(f"rft_{level}_{name}", []).append(value)
+        stats.setdefault(f"rft_{level}_groups", []).append(best.numel())
+    return index, active
+
+
+def level_loss(mu, A, s, sig, p, mode, gen=None, keep=None, rft_stats=None):
     """一级：带梯度的 μ (1,2,h,w) → (loss, (奖励, 距离))。mode = grad：−mean_像素 r(μ)，对 μ 求导；local：从 μ 抽
     fine_group 次 x = μ + σε（随机数取自 gen，不给时用全局发生器），按 r(x) 打分、advantage，
-    loss = −mean(优势 · log π)，log π = −‖x − μ‖² / 2σ²。keep：可选的 (h,w) 逐像素权重（#221：画面外像素、
-    检查没过的对置 0），乘在 r（grad）或优势（local）上；分母不变（"置零"而不是"重新归一化"，同粗级 frame_mask）。"""
+    loss = −mean(优势 · log π)，log π = −‖x − μ‖² / 2σ²；rft 开启时只对胜出坐标计算正的平方误差项。
+    keep 是可选的 (h,w) 逐像素掩码（#221），分母始终为全网格大小。"""
     if mode == "grad":
         r, d = level_reward(mu, A, s, p)
         return -(r if keep is None else r * keep).mean(), (r.detach(), d.detach())
     with torch.no_grad():
         x = mu.detach() + sig * torch.randn((p["fine_group"],) + tuple(mu.shape[1:]), device=mu.device, generator=gen)
         r, d = level_reward(x, A, s, p)
+    if p.get("rft", False):
+        index, active = rft_target(r, keep, rft_stats, s)
+        target = x.gather(0, index[None, None].expand(1, x.shape[1], -1, -1))
+        nll = (target - mu).square().sum(1)[0] / (2 * sig ** 2)
+        return torch.where(active, nll, 0.0).mean(), (r, d)
+    with torch.no_grad():
         adv = advantage(r, p["baseline"])
         if keep is not None:
             adv = adv * keep
@@ -711,7 +743,7 @@ def level_loss(mu, A, s, sig, p, mode, gen=None, keep=None):
 
 
 def fine_direct(dec, f1, f2, traj, A, sig, p, backward, factor, w=1.0, keep=None, masks=None, bce=0.0, gen=None,
-                ces=None):
+                ces=None, rft_stats=None):
     """fine_mode = grad / local 的细化损失：sig 里的每一级从正常推理轨迹 traj（refine 记下的）这一级的输入起，带梯度
     重算 μ，逐级对损失做 backward；特征上的梯度与替身项同 fine_surrogate。fine_policy_levels 限制 w · level_loss
     的适用级，默认覆盖 sig 中的所有级。
@@ -734,7 +766,8 @@ def fine_direct(dec, f1, f2, traj, A, sig, p, backward, factor, w=1.0, keep=None
             ces[s] = ce[0, 0].detach()
         loss = 0.0
         if s in policy_levels:
-            loss, out[s] = level_loss(mu, A, s, sig[s], p, p["fine_mode"], gen, keep=None if keep is None else keep[s])
+            loss, out[s] = level_loss(mu, A, s, sig[s], p, p["fine_mode"], gen, keep=None if keep is None else keep[s],
+                                      rft_stats=rft_stats)
             loss = w * loss
         if bce:
             l_c = F.binary_cross_entropy_with_logits(ce[0, 0].float(), masks[s].float())
@@ -1003,6 +1036,7 @@ class Term:
 
     def __call__(self, st):
         p, model = self.p, self.model
+        rft = p.get("rft", False)
         self.calls += 1
         i0, i1 = st.images()
         f1, f2 = features(model, i0, i1)
@@ -1118,11 +1152,18 @@ class Term:
                     r = torch.tensor([ncc(i0[b], i1[b], valid, A) for A, _ in fits], device=cls.device)[:, None, None]
                 else:
                     r = torch.rand(p["group"], h, w, device=cls.device)
-                adv = advantage(r, p["baseline"]).expand(p["group"], h, w)
-                if p["frame_mask"] and m is not None:
-                    adv = adv * m
-                if blocked or block:
-                    adv = adv * 0
+                if rft:
+                    keep_coarse = m if p["frame_mask"] else None
+                    if blocked or block:
+                        keep_coarse = torch.zeros_like(r[0], dtype=torch.bool)
+                    winner, active = rft_target(r, keep_coarse, stats)
+                    target = k.gather(0, winner[None])
+                else:
+                    adv = advantage(r, p["baseline"]).expand(p["group"], h, w)
+                    if p["frame_mask"] and m is not None:
+                        adv = adv * m
+                    if blocked or block:
+                        adv = adv * 0
                 if lv and A_ref is not None:     # 正常推理轨迹上各级 μ 离参照的距离（#201）
                     for s_, (_, _, mu_) in traj.items():
                         stats.setdefault(f"dmu_{s_}", []).append(float(level_reward(mu_, A_ref, s_, p)[1].mean()))
@@ -1157,7 +1198,11 @@ class Term:
                         if p["fine_mode"] == "chain":
                             for s_ in lv:
                                 tr.update(RT.level_trace(s_, *level_reward(rec[s_][2], A_ref, s_, p), adv_f[s_]))
-            loss = loss - (adv * _logp(logp_all[b], k)).mean() / B
+            if rft:
+                coarse_nll = -_logp(logp_all[b], target)[0]
+                loss = loss + torch.where(active, coarse_nll, 0.0).mean() / B
+            else:
+                loss = loss - (adv * _logp(logp_all[b], k)).mean() / B
             if p["spread"]:     # 格子分散约束（#216）
                 l_sp, H_bar = spread_loss(logp_all[b], m, p["spread_h0"])
                 loss = loss + p["spread"] * l_sp / B
@@ -1195,7 +1240,7 @@ class Term:
                     # 细化 certainty 的 BCE 同粗级 cert_bce：只有参照合理性检查没过时不做，多扰动核对没过时照常
                     bce = 0.0 if blocked or masks is None else p["weight"] * p["fine_cert_bce"] / B
                     sur, rd, lc = fine_direct(dec, fb, gb, traj, A_ref, sig, p, st.optim.backward, st.optim.factor(),
-                                              p["weight"] * p["fine_w"] / B, keep, masks, bce, ces=ces)
+                                              p["weight"] * p["fine_w"] / B, keep, masks, bce, ces=ces, rft_stats=stats)
                     fine = fine + sur
                     for s_, c_ in (ces or {}).items():
                         ER.split_stats(c_, masks0[s_], era[s_], stats, f"_{s_}")

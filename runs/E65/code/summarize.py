@@ -62,6 +62,8 @@ def plot(results, destination):
     for seed, marker in enumerate(("o", "s", "^")):
         ax.plot(range(6), auc[seed], marker=marker, label=f"Seed {seed}")
     ax.plot(range(6), list(map(mean, zip(*auc))), "--", color="0.2", label="Seed mean")
+    ax.scatter([0], [100 * results[0, 3]["scores"][1]], marker="D", color="tab:purple",
+               label="Seed 3 (K=0 only)")
     ax.set(xlabel="K (refinement levels with position reward)", ylabel="Test AUC@5 (%)", xticks=range(6))
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.25)
@@ -77,13 +79,14 @@ def main():
         run, stem = (baseline, "c16_f8") if k == 5 else (RUN, f"k{k}")
         for seed in range(3):
             results[k, seed] = load_result(run, method_name(stem, seed), metrics[run])
+    results[0, 3] = load_result(RUN, "k0__seed3", metrics[RUN])
     if len({row["val_manifest"] for row in results.values()}) != 1:
         raise ValueError("各方法使用的 Val 图对清单不一致")
 
     print("| K | 种子 | 选中步数 | 有效 Val 候选 | Val 平均内点率 % | "
           "AUC@3 % | AUC@5 % | AUC@10 % | SR@3 % | SR@5 % | SR@10 % |")
     print("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
-    for (k, seed), row in results.items():
+    for (k, seed), row in sorted(results.items()):
         scores = " | ".join(f"{100 * score:.3f}" for score in row["scores"])
         print(f"| {k} | {seed} | {row['step']:,} | {row['usable']}/{row['candidates']} | "
               f"{100 * row['val']:.3f} | {scores} |")

@@ -59,7 +59,7 @@ def check_split(annotations, split):
     for photo, sketch, category, *measurement in standard:
         pairs[photo, sketch, category] += 1
         reverse = measurement if split == "train" else measurement[2:] + measurement[:2]
-        both_directions[sketch, photo, category, *reverse] += 1
+        both_directions[(sketch, photo, category, *reverse)] += 1
     if both_directions != directions:
         raise ValueError(f"{st}: source/target rows differ from the photo/sketch rows")
 

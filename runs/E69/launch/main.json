@@ -1,0 +1,90 @@
+[
+ {
+  "start": "2026-12-09 23:49:50 +0800",
+  "end": "2026-12-09 23:57:00 +0800",
+  "status": "ok",
+  "commit": "1d4019137f4cf90b6b8c379bc2ade7d60573b2ac",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-328",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "bash",
+   "runs/E69/code/run_downloads.sh"
+  ]
+ },
+ {
+  "start": "2026-12-09 23:57:47 +0800",
+  "end": "2026-12-10 00:05:28 +0800",
+  "status": "fail",
+  "commit": "61825a0263aefaa49d5c2fc658cf0cd4ca52ea1a",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-328",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "bash",
+   "runs/E69/code/run_unpack.sh"
+  ]
+ },
+ {
+  "start": "2026-12-10 00:06:59 +0800",
+  "end": "2026-12-10 00:14:37 +0800",
+  "status": "ok",
+  "commit": "63205aaabfe84955fc8e99c329363e28b76fb5aa",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-328",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "bash",
+   "runs/E69/code/run_unpack.sh"
+  ]
+ },
+ {
+  "start": "2026-12-09 16:16:30 +0000",
+  "end": "2026-12-09 16:19:00 +0000",
+  "status": "fail",
+  "commit": "63205aaabfe84955fc8e99c329363e28b76fb5aa",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-328",
+  "cuda_visible_devices": "",
+  "cuda_device_order": null,
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E69/code/verify_inputs.py",
+   "/remote-home/xufang/YGC/dataset/PSC6K",
+   "/remote-home/xufang/YGC/dataset/PSC6K/sketchy",
+   "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+   "runs/E69/extra/input-manifest.json"
+  ]
+ },
+ {
+  "start": "2026-12-09 16:20:33 +0000",
+  "end": "2026-12-09 16:27:55 +0000",
+  "status": "ok",
+  "commit": "5529135562f6cb4ab9f552ec63ae984714745e66",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-328",
+  "cuda_visible_devices": "",
+  "cuda_device_order": null,
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E69/code/verify_inputs.py",
+   "/remote-home/xufang/YGC/dataset/PSC6K",
+   "/remote-home/xufang/YGC/dataset/PSC6K/sketchy",
+   "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+   "runs/E69/extra/input-manifest.json"
+  ]
+ }
+]

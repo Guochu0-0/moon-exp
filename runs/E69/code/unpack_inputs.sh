@@ -38,15 +38,7 @@ PY
         ;;
     images)
         target="$data/sketchy"
-        render="$target/rendered_256x256"
         if [[ -d "$target" ]]; then
-            # The initial extraction had the archive's bare 256x256 root.
-            if [[ -d "$target/256x256" && ! -e "$render/256x256" ]]; then
-                mkdir -p "$render"
-                mv -T --no-clobber "$target/256x256" "$render/256x256"
-            fi
-            [[ -d "$render/256x256" ]]
-            chmod --reference="$data" "$target"
             printf 'Existing: %s\n' "$target"
             exit 0
         fi
@@ -59,8 +51,11 @@ PY
         stage=$(mktemp -d "$data/.sketchy-XXXXXX")
         # The official CSV paths include rendered_256x256 above the archive's root.
         printf 'Extracting official 7z archive to %s/rendered_256x256\n' "$stage"
-        "$tool/7zz" x -mmt=2 -bb0 -bsp0 -o"$stage/rendered_256x256" -- "$data/rendered_256x256.7z"
-        [[ -d "$stage/rendered_256x256/256x256" ]]
+        "$tool/7zz" x -mmt=2 -bb0 -bsp0 -o"$stage/rendered_256x256" \
+            '-ir!256x256/photo/tx_000100000000/*' '-ir!256x256/sketch/tx_000100000000/*' \
+            -- "$data/rendered_256x256.7z"
+        image_root="$stage/rendered_256x256/256x256"
+        [[ -d "$image_root/photo/tx_000100000000" && -d "$image_root/sketch/tx_000100000000" ]]
         chmod --reference="$data" "$stage"
         mv -T --no-clobber "$stage" "$target"
         [[ ! -e "$stage" ]]

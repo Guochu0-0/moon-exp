@@ -2221,6 +2221,20 @@ def test_rft_term_coarse_cross_entropy_and_fine_gradient(monkeypatch):
     torch.testing.assert_close(weight.grad, expected_grad)
 
 
+def test_rft_fine_masks_nonfinite_residual_before_backward(monkeypatch):
+    import torch
+    from finetune.parts import rloo as R
+
+    mu = torch.tensor([[[[0.0, float("nan")]], [[0.0, float("nan")]]]], requires_grad=True)
+    reward = torch.tensor([[[0.1, float("nan")]], [[0.2, float("nan")]]])
+    monkeypatch.setattr(R, "level_reward", lambda x, *_: (reward, x[:, 0]))
+    loss, _ = R.level_loss(mu, None, 16, 0.25, {"fine_group": 2, "rft": True}, "local")
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert torch.isfinite(mu.grad).all()
+    assert torch.count_nonzero(mu.grad[..., 1]) == 0
+
+
 def test_config_rft_is_opt_in_and_requires_local_reference_sampling(tmp_path):
     base = '[model]\nname = "roma"\n[rloo]\nreward = "ref"\nlevels = [16]\nfine_mode = "local"\n'
     assert C.load(_write(tmp_path, "default", base))["rloo"]["rft"] is False

@@ -7,7 +7,9 @@ import json
 import math
 import socket
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path, PurePosixPath
 
 import torch
@@ -86,16 +88,25 @@ def check_split(annotations, split):
     return stats, photos, sketches
 
 
+def decode_image(root, path):
+    with Image.open(root / path) as image:
+        image.load()
+        if image.size != (256, 256):
+            raise ValueError(f"{path}: expected 256 × 256, got {image.size}")
+        return image.mode
+
+
 def decode_images(root, images):
     modes = Counter()
-    for index, path in enumerate(sorted(images), start=1):
-        with Image.open(root / path) as image:
-            image.load()
-            if image.size != (256, 256):
-                raise ValueError(f"{path}: expected 256 × 256, got {image.size}")
-            modes[image.mode] += 1
-        if index % 10000 == 0:
-            print(f"Decoded {index:,}/{len(images):,} images", flush=True)
+    paths = sorted(images)
+    batch_size = 2000
+    decode = partial(decode_image, root)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for start in range(0, len(paths), batch_size):
+            end = start + batch_size
+            modes.update(pool.map(decode, paths[start:end]))
+            if end % 10000 == 0:
+                print(f"Decoded {min(end, len(paths)):,}/{len(paths):,} images", flush=True)
     return dict(sorted(modes.items()))
 
 

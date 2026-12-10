@@ -223,7 +223,7 @@ def evaluate(model, cfg, commit, details):
     options = cfg["eval"]
     data = TestPairs(root)
     hits = torch.zeros((2, len(THRESHOLDS)), dtype=torch.long, device="cuda")
-    thresholds = torch.tensor(THRESHOLDS, device="cuda")
+    thresholds = torch.tensor(THRESHOLDS, dtype=torch.float64, device="cuda")
     pairs = 0
     next_gpu_check = time.monotonic()
     for images, photo_xy, sketch_xy in loader(data, options["batch_size"], options["workers"]):

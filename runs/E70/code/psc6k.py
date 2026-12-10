@@ -95,21 +95,19 @@ class TrainingPairs(Dataset):
 
 def keypoints(row, suffix):
     points = [[float(x) for x in row[f"{axis}{suffix}"].split(";")] for axis in ("X", "Y")]
-    result = torch.tensor(points, dtype=torch.float32).T.contiguous()
+    result = torch.tensor(points, dtype=torch.float64).T.contiguous()
     if result.shape != (8, 2) or not ((result >= 0) & (result <= IMAGE_SIZE - 1)).all():
         raise ValueError(f"Invalid PSC6K test keypoints for {row['photo']} and {row['sketch']}")
     return result
 
 
 class TestPairs(Dataset):
-    def __init__(self, root, limit=None):
+    def __init__(self, root):
         self.images = Path(root) / "sketchy"
         with (Path(root) / "annotations/test_pairs_ps.csv").open(newline="", encoding="utf-8-sig") as stream:
             self.rows = list(csv.DictReader(stream))
         if len(self.rows) != 6250:
             raise ValueError("Unexpected official PSC6K test split")
-        if limit is not None:
-            self.rows = self.rows[:limit]
 
     def __len__(self):
         return len(self.rows)

@@ -1,0 +1,29 @@
+[model]
+dinov2_source = "/remote-home/xufang/YGC/deps/dinov2-7764ea0"
+dinov2_commit = "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+dinov2_weights = "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth"
+dinov2_sha256 = "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+window_side = 4
+
+[data]
+root = "/remote-home/xufang/YGC/dataset/PSC6K"
+train_sha256 = "49d199b30f7d0f8282fbb1619393ca69672dab641746af2f58560c6c11f3e082"
+test_sha256 = "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089"
+
+[train]
+base_lr = 1.6e-7
+weight_decay = 1e-4
+steps = [12000, 10000, 28000]
+smooth_ramp_steps = 10000
+edge_sensitivity = 150.0
+batch_size = 24
+microbatch_size = 4
+seed = 0
+workers = 4
+checkpoint_every = 500
+log_every = 50
+
+[eval]
+batch_size = 16
+workers = 4
+paper_pck_percent = [53.61, 82.20]

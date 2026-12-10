@@ -1,0 +1,225 @@
+[
+ {
+  "start": "2026-12-10 11:09:10 +0800",
+  "end": "2026-12-10 14:51:15 +0800",
+  "status": "ok",
+  "commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "e36d63048d55",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-329",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E70/code/run.py",
+   "train"
+  ],
+  "entry": "runs/E70/code/run.py",
+  "config_file": "runs/E70/configs/main.toml",
+  "args": {
+   "model": {
+    "dinov2_source": "/remote-home/xufang/YGC/deps/dinov2-7764ea0",
+    "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "dinov2_weights": "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+    "dinov2_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "window_side": 4
+   },
+   "data": {
+    "root": "/remote-home/xufang/YGC/dataset/PSC6K",
+    "train_sha256": "49d199b30f7d0f8282fbb1619393ca69672dab641746af2f58560c6c11f3e082",
+    "test_sha256": "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089"
+   },
+   "train": {
+    "base_lr": 1.6e-07,
+    "weight_decay": 0.0001,
+    "steps": [
+     12000,
+     10000,
+     28000
+    ],
+    "smooth_ramp_steps": 10000,
+    "edge_sensitivity": 150.0,
+    "batch_size": 24,
+    "microbatch_size": 4,
+    "seed": 0,
+    "workers": 4,
+    "checkpoint_every": 500,
+    "log_every": 50
+   },
+   "eval": {
+    "batch_size": 16,
+    "workers": 4,
+    "paper_pck_percent": [
+     53.61,
+     82.2
+    ]
+   },
+   "entry_mode": "train",
+   "segment_hours": 3.7
+  },
+  "config": {
+   "input_size": 224,
+   "grid_size": 16,
+   "eval_size": 256,
+   "interpolation": "bilinear",
+   "align_corners": true,
+   "precision": "fp32"
+  },
+  "mode": "train",
+  "gpu_model": "Tesla V100-SXM2-32GB",
+  "torch_version": "2.1.2+cu118",
+  "start_step": 0,
+  "step": 35068,
+  "terminal": false
+ },
+ {
+  "start": "2026-12-10 14:56:49 +0800",
+  "end": "2026-12-10 16:35:39 +0800",
+  "status": "ok",
+  "commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "e36d63048d55",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-329",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E70/code/run.py",
+   "train"
+  ],
+  "entry": "runs/E70/code/run.py",
+  "config_file": "runs/E70/configs/main.toml",
+  "args": {
+   "model": {
+    "dinov2_source": "/remote-home/xufang/YGC/deps/dinov2-7764ea0",
+    "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "dinov2_weights": "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+    "dinov2_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "window_side": 4
+   },
+   "data": {
+    "root": "/remote-home/xufang/YGC/dataset/PSC6K",
+    "train_sha256": "49d199b30f7d0f8282fbb1619393ca69672dab641746af2f58560c6c11f3e082",
+    "test_sha256": "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089"
+   },
+   "train": {
+    "base_lr": 1.6e-07,
+    "weight_decay": 0.0001,
+    "steps": [
+     12000,
+     10000,
+     28000
+    ],
+    "smooth_ramp_steps": 10000,
+    "edge_sensitivity": 150.0,
+    "batch_size": 24,
+    "microbatch_size": 4,
+    "seed": 0,
+    "workers": 4,
+    "checkpoint_every": 500,
+    "log_every": 50
+   },
+   "eval": {
+    "batch_size": 16,
+    "workers": 4,
+    "paper_pck_percent": [
+     53.61,
+     82.2
+    ]
+   },
+   "entry_mode": "train",
+   "segment_hours": 3.7
+  },
+  "config": {
+   "input_size": 224,
+   "grid_size": 16,
+   "eval_size": 256,
+   "interpolation": "bilinear",
+   "align_corners": true,
+   "precision": "fp32"
+  },
+  "mode": "train",
+  "checkpoint_commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09",
+  "gpu_model": "Tesla V100-SXM2-32GB",
+  "torch_version": "2.1.2+cu118",
+  "start_step": 35068,
+  "step": 50000,
+  "terminal": true
+ },
+ {
+  "start": "2026-12-10 16:36:09 +0800",
+  "end": "2026-12-10 16:36:41 +0800",
+  "status": "ok",
+  "commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "e36d63048d55",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-329",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E70/code/run.py",
+   "eval"
+  ],
+  "entry": "runs/E70/code/run.py",
+  "config_file": "runs/E70/configs/main.toml",
+  "args": {
+   "model": {
+    "dinov2_source": "/remote-home/xufang/YGC/deps/dinov2-7764ea0",
+    "dinov2_commit": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "dinov2_weights": "/remote-home/xufang/YGC/weights/torch_home/hub/checkpoints/dinov2_vits14_pretrain.pth",
+    "dinov2_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "window_side": 4
+   },
+   "data": {
+    "root": "/remote-home/xufang/YGC/dataset/PSC6K",
+    "train_sha256": "49d199b30f7d0f8282fbb1619393ca69672dab641746af2f58560c6c11f3e082",
+    "test_sha256": "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089"
+   },
+   "train": {
+    "base_lr": 1.6e-07,
+    "weight_decay": 0.0001,
+    "steps": [
+     12000,
+     10000,
+     28000
+    ],
+    "smooth_ramp_steps": 10000,
+    "edge_sensitivity": 150.0,
+    "batch_size": 24,
+    "microbatch_size": 4,
+    "seed": 0,
+    "workers": 4,
+    "checkpoint_every": 500,
+    "log_every": 50
+   },
+   "eval": {
+    "batch_size": 16,
+    "workers": 4,
+    "paper_pck_percent": [
+     53.61,
+     82.2
+    ]
+   },
+   "entry_mode": "eval",
+   "segment_hours": 3.7
+  },
+  "config": {
+   "input_size": 224,
+   "grid_size": 16,
+   "eval_size": 256,
+   "interpolation": "bilinear",
+   "align_corners": true,
+   "precision": "fp32"
+  },
+  "mode": "eval",
+  "checkpoint_commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09",
+  "gpu_model": "Tesla V100-SXM2-32GB",
+  "torch_version": "2.1.2+cu118",
+  "evaluated_pairs": 6250,
+  "weights_sha256": "a5f1ea6544b4cf15f2f3464e962f53ca27567e34bed7c6d488a5311304d51536"
+ }
+]

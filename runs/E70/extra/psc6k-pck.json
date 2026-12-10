@@ -1,0 +1,45 @@
+{
+  "dataset": "PSC6K",
+  "pairs": 6250,
+  "points_per_pair": 8,
+  "threshold_px": [
+    12.8,
+    25.6
+  ],
+  "photo_to_sketch": {
+    "correct": [
+      18186,
+      33791
+    ],
+    "pck_percent": [
+      36.372,
+      67.582
+    ]
+  },
+  "sketch_to_photo": {
+    "correct": [
+      14335,
+      29414
+    ],
+    "pck_percent": [
+      28.67,
+      58.828
+    ]
+  },
+  "mean_pck_percent": [
+    32.521,
+    63.205
+  ],
+  "paper_pck_percent": [
+    53.61,
+    82.2
+  ],
+  "delta_percentage_points": [
+    -21.089,
+    -18.995000000000005
+  ],
+  "step": 50000,
+  "weights_sha256": "a5f1ea6544b4cf15f2f3464e962f53ca27567e34bed7c6d488a5311304d51536",
+  "test_csv_sha256": "40eb0ec27e5c606988c229a1f461dbbb7d2a9b0116bc6dcf98fd842f795d1089",
+  "commit": "edefeb72eeb6a94f2f8b8e2c1c32e96faa6afd09"
+}

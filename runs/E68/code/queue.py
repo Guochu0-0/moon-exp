@@ -7,7 +7,7 @@ import signal
 import subprocess
 import sys
 import time
-from collections import Counter
+from collections import defaultdict
 from pathlib import Path
 
 from workbench import launch
@@ -18,7 +18,8 @@ RUN = REPO / "runs" / "E68"
 STATE = REPO.parents[1] / "roma-rl-326-queue"
 METHODS = ("main", "main__seed1", "main__seed2")
 POLL_SECONDS = 15
-IDLE_SECONDS = 60
+# 避开同机其他队列相邻任务之间的短暂空档。
+IDLE_SECONDS = 180
 PYTHON = "/opt/envs/loftr/bin/python"
 
 
@@ -30,10 +31,11 @@ def smi(query):
 
 
 def gpu_state():
-    apps = smi("--query-compute-apps=gpu_uuid,pid")
-    counts = Counter(uuid for uuid, _ in apps)
+    processes = defaultdict(set)
+    for uuid, pid in smi("--query-compute-apps=gpu_uuid,pid"):
+        processes[uuid].add(int(pid))
     devices = smi("--query-gpu=index,uuid,memory.used,utilization.gpu")
-    return {index: (counts[uuid], int(used), int(util)) for index, uuid, used, util in devices}
+    return {index: (processes[uuid], int(used), int(util)) for index, uuid, used, util in devices}
 
 
 def pending(record):
@@ -76,7 +78,7 @@ def run_method(host, method, phase, cards):
         if not pending(record) or launch_status(record).get("status") == "ok":
             return
         current = gpu_state()
-        if any(not is_idle(current.get(card, (1, 100, 100))) for card in cards):
+        if any(card not in current or not is_idle(current[card]) for card in cards):
             return
         env = {**os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "300",
                "MOON_BATCH_TRANSPORT": "shared_memory"}
@@ -89,15 +91,18 @@ def run_method(host, method, phase, cards):
                                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
             print(f"{host} {record} GPU={env['GPU']} PID={proc.pid}", flush=True)
             reason = None
+            conflicts = {}
+            remaining = {}
             while proc.poll() is None:
                 time.sleep(POLL_SECONDS)
                 if proc.poll() is not None:
                     break
                 try:
                     state = gpu_state()
-                    if any(state.get(card, (2, 0, 0))[0] > 1 for card in cards):
+                    conflicts = {card: sorted(state[card][0]) for card in cards if len(state[card][0]) > 1}
+                    if conflicts:
                         reason = "shared_gpu"
-                except (OSError, ValueError, subprocess.SubprocessError):
+                except (KeyError, OSError, ValueError, subprocess.SubprocessError):
                     reason = "gpu_monitor"
                 if reason:
                     try:
@@ -108,13 +113,24 @@ def run_method(host, method, phase, cards):
                         proc.wait()
                     except ProcessLookupError:
                         proc.wait()
+                    if conflicts:
+                        # torchrun 接到 SIGTERM 后还要关闭各 rank。
+                        time.sleep(POLL_SECONDS)
+                        try:
+                            state = gpu_state()
+                            remaining = {card: sorted(state[card][0].intersection(pids))
+                                         for card, pids in conflicts.items() if card in state}
+                        except (OSError, ValueError, subprocess.SubprocessError):
+                            pass
                     break
             status = launch_status(record)
             if reason and status and not status["end"]:
-                launch.end(RUN, record, "fail", queue_stop=reason)
+                launch.end(RUN, record, "fail", queue_stop=reason,
+                           gpu_conflicts=conflicts, gpu_pids_after_stop=remaining)
             if proc.returncode or status.get("status") != "ok":
                 (STATE / f"{record}.failed").write_text(f"{host} {proc.returncode} {reason}\n", encoding="utf-8")
-            print(f"{host} {record} rc={proc.returncode} stop={reason}", flush=True)
+            print(f"{host} {record} rc={proc.returncode} stop={reason} "
+                  f"gpu_conflicts={conflicts} gpu_pids_after_stop={remaining}", flush=True)
     finally:
         lock.rmdir()
 
@@ -142,8 +158,8 @@ def main():
 
 
 def is_idle(state):
-    count, used, util = state
-    return count == 0 and used < 100 and util == 0
+    pids, used, util = state
+    return not pids and used < 100 and util == 0
 
 
 if __name__ == "__main__":

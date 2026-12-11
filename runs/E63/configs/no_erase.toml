@@ -1,0 +1,9 @@
+base = "_c16_f8"
+
+[aug]
+shift = 128.0
+shift_disk = true
+rot = 20.0
+scale = 0.2
+photo = false
+erase = false

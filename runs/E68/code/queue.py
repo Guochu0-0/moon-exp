@@ -80,8 +80,10 @@ def run_method(host, method, phase, cards):
         current = gpu_state()
         if any(card not in current or not is_idle(current[card]) for card in cards):
             return
+        # GPFS GPU containers share /dev/shm with other jobs. The pipe route
+        # passes the same batch values without using the tensor shm transport.
         env = {**os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "300",
-               "MOON_BATCH_TRANSPORT": "shared_memory"}
+               "MOON_BATCH_TRANSPORT": "pipe"}
         logfile = RUN / "ckpt" / f"{record}_{host}_queue.log"
         logfile.parent.mkdir(exist_ok=True)
         command = [PYTHON, "scripts/finetune/run.py", str(RUN.relative_to(REPO)),

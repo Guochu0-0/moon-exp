@@ -14,6 +14,7 @@ val_seed = 72
 steps = 24000
 effective_batch = 4
 save_every = 250
+retain_steps = [0, 8000]
 validate_every = 1000
 train_count = 6909
 val_count = 980

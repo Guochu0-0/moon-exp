@@ -7,7 +7,9 @@ import os
 import subprocess
 import sys
 import time
+from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -45,6 +47,12 @@ def report(path, record):
     temporary.replace(path)
 
 
+def retain_checkpoint(source, target):
+    if source == target or target.exists():
+        return
+    os.link(source, target)
+
+
 def settings(method, smoke):
     path = RUN / "configs" / f"{method}.toml"
     cfg = read(path)
@@ -74,7 +82,8 @@ def batches(dataset, run, done):
         order = np.random.default_rng([run["seed"], epoch]).permutation(len(dataset))
         batch_sampler = order[:per_epoch * batch_size].reshape(per_epoch, batch_size)[offset:].tolist()
         yield from DataLoader(dataset, batch_sampler=batch_sampler, num_workers=run["workers"],
-                              pin_memory=True, multiprocessing_context="spawn" if run["workers"] else None)
+                              pin_memory=True, multiprocessing_context="spawn" if run["workers"] else None,
+                              prefetch_factor=1 if run["workers"] else None)
         epoch += 1
         offset = 0
 
@@ -162,7 +171,10 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
     optimizer = torch.optim.AdamW(groups, lr=cfg["optim"]["matcher_lr"], weight_decay=cfg["optim"]["weight_decay"])
     scaler = torch.cuda.amp.GradScaler(init_scale=cfg["optim"]["scaler_start"])
     control = cfg["run"]
-    train = PairSet(data_root, "train", model.resize, **model.input)
+    # DataLoader workers only need the resize setting. Keep the CUDA model
+    # out of the object sent to spawned workers.
+    resize = partial(Model.resize, SimpleNamespace(long_side=model.long_side))
+    train = PairSet(data_root, "train", resize, **model.input)
     val = Data(data_root).pairs("val", labelled_only=False)
     if len(train) != control["train_count"] or len(val) != control["val_count"]:
         raise ValueError(f"Unexpected Moon-v2 split sizes: {len(train)} train and {len(val)} val")
@@ -177,7 +189,7 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
     curve = ckpt / "validation.json" if smoke else RUN / "extra" / "data" / f"{method}-validation.json"
     resume = ckpt / "resume.pt"
     state = {"step": 0, "stage": 1, "stage_start": 0, "history": [], "switches": [], "overflow_retries": 0}
-    latest_weights = None
+    weights_changed = False
 
     def weights():
         return {**model.state_dict(), **({"translator": translate.state_dict()} if translate is not None else {})}
@@ -209,14 +221,17 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
             validate_now = terminal or step % control["validate_every"] == 0
             pending_val = validate_now and (not state["history"] or state["history"][-1]["step"] != step)
             keep = terminal or switching or step % control["save_every"] == 0
-            path = ckpt / f"ckpt_{step}.pt"
-            if keep and (latest_weights is not None or not path.exists()):
-                latest_weights = weights()
-                atomic_save(latest_weights, path)
-                save_state(latest_weights)
-            latest_weights = None
+            retained = ckpt / f"ckpt_{step}.pt"
+            path = retained if smoke or terminal or switching or step in control["retain_steps"] else ckpt / "rolling.pt"
+            if keep and (weights_changed or not path.exists()):
+                payload = weights()
+                atomic_save(payload, path)
+                save_state(payload)
+                del payload
+            weights_changed = False
 
             if pending_val:
+                optimizer.zero_grad(set_to_none=True)
                 provenance = None
                 if terminal and not smoke:
                     provenance = {"data_version": "v2", "step": step, "split": "val", "ransac_px": control["ransac_px"],
@@ -227,6 +242,7 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
                 state["history"].append({"step": step, "stage": stage, "pairs": len(val), **validation})
                 reason = None if terminal else transition_reason(method, stage, state["stage_start"], state["history"], cfg["method"])
                 if reason:
+                    retain_checkpoint(path, retained)
                     state["switches"].append({"after_step": step, "from": stage, "to": stage + 1, "reason": reason})
                     state.update(stage=stage + 1, stage_start=step)
                 save_state()
@@ -247,7 +263,7 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
             if next_step % 10 == 0 or smoke:
                 print(f"train {next_step}/{control['steps']} stage={state['stage']} {values}", flush=True)
             next_step += 1
-            latest_weights = True
+            weights_changed = True
 
 
 def cfg_hash(cfg):

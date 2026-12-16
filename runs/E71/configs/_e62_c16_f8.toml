@@ -1,0 +1,6 @@
+# 快照自 E62/configs/c16_f8.toml，供本实验继承。
+base = "_e62_k5_no_bce"
+
+[rloo]
+group = 16
+fine_group = 8

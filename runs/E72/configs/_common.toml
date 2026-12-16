@@ -11,6 +11,7 @@ refine_lr = 0.47
 [run]
 seed = 0
 val_seed = 72
+match_seed = 0
 steps = 24000
 effective_batch = 4
 save_every = 250

@@ -48,9 +48,11 @@ def report(path, record):
 
 
 def retain_checkpoint(source, target):
-    if source == target or target.exists():
-        return
-    os.link(source, target)
+    if source != target:
+        temporary = target.with_suffix(".pt.link")
+        temporary.unlink(missing_ok=True)
+        os.link(source, temporary)
+        temporary.replace(target)
 
 
 def settings(method, smoke):
@@ -65,13 +67,11 @@ def settings(method, smoke):
     return path, cfg
 
 
-def verify_gpu():
+def exclusive_gpu():
     gpu = os.environ["CUDA_VISIBLE_DEVICES"]
-    torch.empty(1, device="cuda")
     pids = subprocess.check_output(["nvidia-smi", "-i", gpu, "--query-compute-apps=pid",
                                    "--format=csv,noheader,nounits"], text=True, timeout=10).split()
-    if len(set(pids)) != 1:
-        raise RuntimeError(f"Expected only this task on GPU {gpu}; saw compute processes {pids}")
+    return len(set(pids)) == 1
 
 
 def batches(dataset, run, done):
@@ -156,7 +156,9 @@ def update(method, model, translate, perceptual, optimizer, scaler, batch, cfg, 
 
 
 def run_experiment(method, smoke, cfg, data_root, weights_root, started):
-    verify_gpu()
+    torch.empty(1, device="cuda")
+    if not exclusive_gpu():
+        raise validate.GPUContended("GPU gained another compute process at startup")
     torch.manual_seed(cfg["run"]["seed"])
     torch.set_num_threads(2)
     model = Model(cfg, weights_root)
@@ -237,7 +239,12 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
                     provenance = {"data_version": "v2", "step": step, "split": "val", "ransac_px": control["ransac_px"],
                                   "manifest_sha256": manifest, "weights_sha256": sha256(path),
                                   "config_sha256": cfg_hash(cfg)}
-                validation = validate.evaluate(method, RUN, model, translate, perceptual, data_root, val, cfg, stage, provenance)
+                try:
+                    validation = validate.evaluate(method, RUN, model, translate, perceptual, data_root, val, cfg,
+                                                   stage, provenance, exclusive_gpu)
+                except validate.GPUContended:
+                    print("GPU gained another compute process during Val; replaying Val after resuming", flush=True)
+                    return state, False
                 writer.add_dict(validation, step, prefix="val/")
                 state["history"].append({"step": step, "stage": stage, "pairs": len(val), **validation})
                 reason = None if terminal else transition_reason(method, stage, state["stage_start"], state["history"], cfg["method"])
@@ -251,8 +258,11 @@ def run_experiment(method, smoke, cfg, data_root, weights_root, started):
                 print(f"Val {step} stage={stage} {validation} {reason or ''}", flush=True)
             if terminal:
                 return state, True
-            if time.monotonic() - started >= control["segment_seconds"]:
+            contended = step % 10 == 0 and not exclusive_gpu()
+            if contended or time.monotonic() - started >= control["segment_seconds"]:
                 save_state()
+                if contended:
+                    print("GPU gained another compute process; saved the current update and released the device", flush=True)
                 return state, False
 
             values = update(method, model, translate, perceptual, optimizer, scaler, next(stream), cfg,
@@ -290,6 +300,9 @@ def main():
                  data=str(root), weights_root=args.weights)
     try:
         state, complete = run_experiment(args.method, args.smoke, cfg, root, args.weights, time.monotonic())
+    except validate.GPUContended as error:
+        launch.end(RUN, record, "paused", error=str(error), complete=False)
+        raise SystemExit(4) from error
     except BaseException as error:
         launch.end(RUN, record, "fail", error=f"{type(error).__name__}: {error}")
         raise

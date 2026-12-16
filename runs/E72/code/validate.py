@@ -1,6 +1,8 @@
 """Evaluate fixed unlabelled Moon-v2 pairs without accessing Test or labels."""
 
-from contextlib import nullcontext
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import cv2
 import numpy as np
@@ -9,10 +11,15 @@ import torch
 import cmrw
 import dcflow
 from baselines.data import Data
+from baselines.match import seed_all
 from finetune.models.roma import training_mode
 from moonlib import inputs
 from moonlib.ransac import fit_affine
 from workbench.records import PredWriter
+
+
+class GPUContended(RuntimeError):
+    pass
 
 
 def coverage(points):
@@ -37,19 +44,35 @@ def image_tensor(image, model):
     return torch.from_numpy(np.ascontiguousarray(model.resize(image), np.float32))[None, None].cuda()
 
 
+@contextmanager
+def predictions(run, method, provenance):
+    if provenance is None:
+        yield None
+        return
+    with TemporaryDirectory(dir=run / "ckpt") as temporary:
+        with PredWriter(temporary, method, "val", provenance=provenance) as writer:
+            yield writer
+        source = Path(temporary) / "preds" / method
+        destination = run / "preds" / method
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in ("val.jsonl", "val_matches.npz", "val.meta.json"):
+            (source / name).replace(destination / name)
+
+
 @torch.no_grad()
-def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage, provenance):
+def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage, provenance, exclusive_gpu):
     real = stage >= 2
     data = Data(root)
     optical_map = inputs.get("optical", model.input["optical"])
     sar_map = inputs.get("sar", model.input["sar"])
-    writer = PredWriter(run, method, "val", provenance=provenance) if provenance else nullcontext()
     sums = {}
     if translate is not None:
         translate.eval()
     try:
-        with writer as output, torch.random.fork_rng(devices=[0]):
+        with predictions(run, method, provenance) as output, torch.random.fork_rng(devices=[0]):
             for index, pair in enumerate(pairs):
+                if index % 25 == 0 and not exclusive_gpu():
+                    raise GPUContended("GPU gained another compute process during validation")
                 rng = np.random.default_rng([cfg["run"]["val_seed"], index])
                 opt = optical_map(data.optical("val", pair)).astype(np.float32)
                 sar = sar_map(data.sar("val", pair)).astype(np.float32)
@@ -59,7 +82,7 @@ def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage,
                 else:
                     errors = dcflow.validation(model.forward, translate, perceptual, a, b, rng, cfg["method"])
                 if real:
-                    torch.manual_seed(cfg["run"]["val_seed"] + index)
+                    seed_all(cfg["run"]["match_seed"])
                     if translate is not None:
                         # Translate at the original image size, then use the native adapter's preprocessing.
                         source = torch.from_numpy(np.ascontiguousarray(opt))[None, None].cuda()

@@ -1,0 +1,28 @@
+[model]
+name = "roma"
+config = "configs/baselines/anymatch_roma__minmax.json"
+train_vgg = true
+train_decoder = true
+lora_r = 0
+dino_unfreeze = 0
+vgg_lr = 0.47
+refine_lr = 0.47
+
+[run]
+seed = 0
+val_seed = 72
+steps = 24000
+effective_batch = 4
+save_every = 250
+validate_every = 1000
+train_count = 6909
+val_count = 980
+workers = 2
+ransac_px = 3.0
+segment_seconds = 12600
+
+[optim]
+weight_decay = 0.01
+scaler_start = 256.0
+max_overflows = 8
+warmup = 125

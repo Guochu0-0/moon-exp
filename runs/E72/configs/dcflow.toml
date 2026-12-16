@@ -1,0 +1,20 @@
+base = "_common"
+
+[optim]
+matcher_lr = 2e-5
+translator_lr = 4e-4
+
+[method]
+width = 16
+vgg_layers = [3, 8, 15, 22]
+rotation_deg = 3.0
+scale = 0.05
+shift_px = 24.0
+trim_fraction = 0.2
+sequence_decay = 0.8
+perceptual_weight = 2.0
+consistency_weight = 0.05
+stage1_min = 7000
+stage1_nominal = 8000
+stage1_max = 10000
+plateau_relative = 0.02

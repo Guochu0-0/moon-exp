@@ -50,7 +50,7 @@ def main():
             record = json.loads((RUN / "launch" / f"{method}.json").read_text())[-1]
             if record["end"] is not None or record["host"] != socket.gethostname():
                 raise RuntimeError("The open launch record does not belong to this server")
-            checkpoint = torch.load(RUN / "ckpt" / method / "resume.pt", map_location="cpu", mmap=True)
+            checkpoint = torch.load(str(RUN / "ckpt" / method / "resume.pt"), map_location="cpu", mmap=True)
             state = checkpoint["state"]
             if state["history"][-1]["step"] != history[-1]["step"] or state["step"] < history[-1]["step"]:
                 raise RuntimeError("The latest validation is missing from the resumable checkpoint")

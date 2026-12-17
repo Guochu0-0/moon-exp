@@ -12,7 +12,7 @@ refine_lr = 0.47
 seed = 0
 val_seed = 72
 match_seed = 0
-steps = 24000
+steps = 14000
 effective_batch = 4
 save_every = 250
 retain_steps = [0, 8000]
@@ -24,6 +24,7 @@ ransac_px = 3.0
 segment_seconds = 12600
 
 [optim]
+decay_steps = 24000
 weight_decay = 0.01
 scaler_start = 256.0
 max_overflows = 8

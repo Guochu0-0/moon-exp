@@ -6,9 +6,9 @@ matcher_lr = 1e-5
 [method]
 node_side = 32
 edge_sensitivity = 150.0
-smooth_ramp_steps = 4000
+smooth_ramp_steps = 2000
 stage1_min = 5000
 stage1_max = 8000
-stage2_min_duration = 4000
-stage2_max = 16000
+stage2_min_duration = 3000
+stage2_max = 11000
 plateau_relative = 0.02

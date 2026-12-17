@@ -7,11 +7,11 @@ shift
 for method in "$@"; do
     [[ $method =~ ^(cmrw|dcflow)$ ]]
 done
-[[ $gpu =~ ^[0-9]+$ ]]
+[[ $gpu =~ ^[0-9]+(,[0-9]+)*$ ]]
 
 cd -- "$(dirname -- "$0")/../../.."
 run=runs/E72
-gpu_uuid=$(timeout 10 nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader)
+gpu_uuid=$(timeout 10 nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader | paste -sd, -)
 mkdir -p "$run/.claims"
 claim="$run/.claims/driver-$gpu_uuid"
 mkdir "$claim" || { echo "E72 already has a driver for $gpu_uuid" >&2; exit 3; }

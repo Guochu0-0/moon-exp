@@ -22,6 +22,7 @@ STATE = ROOT / ".experiment-321"
 METHODS = sorted(path.stem for path in (RUN / "configs").glob("no_*.toml"))
 POLL_SECONDS = 15
 IDLE_SECONDS = 240
+MIN_TRAIN_SHM_BYTES = 128 * 1024**2
 
 
 def gpu_state():
@@ -102,8 +103,12 @@ def dispatch(host, phase, method, cards):
                     or any(not is_idle(current[card]) for card in cards)):
                 return
 
-            # Preserve DataLoader settings. The existing pipe route avoids a small shared-memory mount.
+            # Pipe batches still need multiprocessing semaphores, and NCCL needs buffers.
             shm = shutil.disk_usage("/dev/shm")
+            if phase == "train" and shm.free < MIN_TRAIN_SHM_BYTES:
+                print(f"{host} {record} waiting for /dev/shm ({shm.free // 1024**2} MiB available)", flush=True)
+                return
+            # Preserve the DataLoader settings when moving batches through the pipe.
             transport = "pipe" if host == "160" or shm.free < 1024**3 else "shared_memory"
             env = {
                 **os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "180",

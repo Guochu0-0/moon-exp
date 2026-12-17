@@ -9,6 +9,7 @@ import sys
 import time
 from contextlib import nullcontext
 from copy import deepcopy
+from datetime import timedelta
 from functools import partial
 from pathlib import Path
 from types import SimpleNamespace
@@ -86,6 +87,17 @@ def synchronize(value):
     message = [value]
     dist.broadcast_object_list(message, src=0)
     return message[0]
+
+
+def initialize_ranks(count):
+    if count == 1:
+        return distributed.init(0)
+    if int(os.environ.get("WORLD_SIZE", 0)) != count:
+        raise RuntimeError(f"Expected torchrun with {count} ranks")
+    torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
+    # The other ranks wait while rank zero evaluates the full fixed Val.
+    dist.init_process_group("nccl", timeout=timedelta(hours=1))
+    return distributed.rank()
 
 
 def batches(dataset, run, done):
@@ -299,9 +311,11 @@ def run_experiment(method, smoke, record, cfg, data_root, weights_root, started)
                     save_state()
                 return state, False
 
+            tick = time.monotonic()
             values = update(method, model, translate, perceptual, optimizer, scaler, next(stream), cfg,
                             next_step, state["stage"], state["stage_start"], smoke)
             if primary:
+                values["update_seconds"] = time.monotonic() - tick
                 writer.add_dict(values, next_step, prefix="train/")
             state["step"] = next_step
             state["overflow_retries"] += values["overflow_retries"]
@@ -350,7 +364,7 @@ def main():
     inference = json.loads((REPO / cfg["model"]["config"]).read_text(encoding="utf-8"))
     inference.update(translation="optical_to_sar_unet" if args.method == "dcflow" else None,
                      affine_ransac_px=cfg["run"]["ransac_px"])
-    primary = distributed.init(args.ranks if args.ranks > 1 else 0) == 0
+    primary = initialize_ranks(args.ranks) == 0
     try:
         if primary:
             launch.begin(RUN, record, [sys.executable, *sys.argv], entry=Path(__file__).relative_to(REPO).as_posix(),

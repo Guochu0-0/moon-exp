@@ -375,11 +375,14 @@ def main():
     parser.add_argument("method", choices=("cmrw", "dcflow"))
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--ranks", type=int, choices=(1, 2, 4), default=1)
+    parser.add_argument("--workers", type=int, choices=(0, 1, 2))
     parser.add_argument("--data")
     parser.add_argument("--weights", default=os.environ.get("MOON_WEIGHTS", "/remote-home/xufang/YGC/weights"))
     args = parser.parse_args()
     root = required_root("v2", args.data)
     path, cfg = settings(args.method, args.smoke)
+    if args.workers is not None:
+        cfg["run"]["workers"] = args.workers
     if args.ranks > 1:
         if args.method != "cmrw":
             parser.error("Multi-GPU is enabled for CMRW; DCFlow retains its translator batch statistics")

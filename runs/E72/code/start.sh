@@ -40,9 +40,12 @@ trap 'rmdir "$claim"' EXIT
 
 log="$run/ckpt/$record/$(date +%Y%m%d-%H%M%S)-$(hostname -s)-g$gpu.log"
 exec > >(tee -a "$log") 2>&1
+available_shm=$(timeout 10 df -Pk /dev/shm | awk 'NR == 2 {print $4}')
+if (( available_shm < 32768 )); then
+    args+=(--workers 0)
+fi
 if (( ranks > 1 )); then
     export NCCL_SHM_DISABLE=1
-    available_shm=$(timeout 10 df -Pk /dev/shm | awk 'NR == 2 {print $4}')
     # 160 can have an exhausted /dev/shm even with several free GPUs. Its NCCL
     # process group bus-errors there even with shared-memory transport disabled.
     if [[ -z ${E72_DIST_BACKEND:-} ]] && (( available_shm < 16384 )); then

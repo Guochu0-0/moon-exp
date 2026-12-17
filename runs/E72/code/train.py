@@ -89,15 +89,39 @@ def synchronize(value):
     return message[0]
 
 
-def initialize_ranks(count):
+def initialize_ranks(count, backend):
     if count == 1:
         return distributed.init(0)
     if int(os.environ.get("WORLD_SIZE", 0)) != count:
         raise RuntimeError(f"Expected torchrun with {count} ranks")
     torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
     # The other ranks wait while rank zero evaluates the full fixed Val.
-    dist.init_process_group("nccl", timeout=timedelta(hours=1))
+    dist.init_process_group(backend, timeout=timedelta(hours=1))
     return distributed.rank()
+
+
+@torch.no_grad()
+def average_grads(params):
+    if distributed.world() == 1:
+        return
+    if dist.get_backend() == "nccl":
+        distributed.average_grads(params)
+        return
+
+    present = torch.tensor([p.grad is not None for p in params], dtype=torch.int32)
+    dist.all_reduce(present, op=dist.ReduceOp.MAX)
+    groups = {}
+    for p, has_grad in zip(params, present.tolist()):
+        if has_grad:
+            if p.grad is None:
+                p.grad = torch.zeros_like(p)
+            groups.setdefault(p.grad.dtype, []).append(p.grad)
+    for gradients in groups.values():
+        flat = torch.cat([grad.reshape(-1) for grad in gradients]).cpu()
+        dist.all_reduce(flat)
+        flat = flat.to(gradients[0].device).div_(distributed.world())
+        for grad, part in zip(gradients, flat.split([grad.numel() for grad in gradients])):
+            grad.copy_(part.view_as(grad))
 
 
 def batches(dataset, run, done):
@@ -163,7 +187,7 @@ def update(method, model, translate, perceptual, optimizer, scaler, batch, cfg, 
                     metrics[key] = metrics.get(key, 0.0) + value * scale_loss
             metrics["loss"] = metrics.get("loss", 0.0) + total * scale_loss
         scale_before = scaler.get_scale()
-        distributed.average_grads(model.params)
+        average_grads(model.params)
         if smoke:
             scaler.unscale_(optimizer)
             grad_norms = gradient_groups(model, translate)
@@ -364,12 +388,13 @@ def main():
     inference = json.loads((REPO / cfg["model"]["config"]).read_text(encoding="utf-8"))
     inference.update(translation="optical_to_sar_unet" if args.method == "dcflow" else None,
                      affine_ransac_px=cfg["run"]["ransac_px"])
-    primary = initialize_ranks(args.ranks) == 0
+    backend = os.environ.get("E72_DIST_BACKEND", "nccl") if args.ranks > 1 else None
+    primary = initialize_ranks(args.ranks, backend) == 0
     try:
         if primary:
             launch.begin(RUN, record, [sys.executable, *sys.argv], entry=Path(__file__).relative_to(REPO).as_posix(),
                          config_file=path.relative_to(REPO).as_posix(), args=cfg, config=inference,
-                         data=str(root), weights_root=args.weights, ranks=args.ranks)
+                         data=str(root), weights_root=args.weights, ranks=args.ranks, backend=backend)
         try:
             state, complete = run_experiment(args.method, args.smoke, record, cfg, root, args.weights, time.monotonic())
         except validate.GPUContended as error:

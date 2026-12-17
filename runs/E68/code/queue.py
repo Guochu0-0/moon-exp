@@ -20,6 +20,8 @@ METHODS = ("main", "main__seed1", "main__seed2")
 POLL_SECONDS = 15
 # 避开同机其他队列相邻任务之间的短暂空档。
 IDLE_SECONDS = 180
+# Pipe batches still need multiprocessing semaphores and NCCL needs buffers.
+MIN_TRAIN_SHM_BYTES = 128 * 1024**2
 PYTHON = "/opt/envs/loftr/bin/python"
 
 
@@ -80,6 +82,12 @@ def run_method(host, method, phase, cards):
         current = gpu_state()
         if any(card not in current or not is_idle(current[card]) for card in cards):
             return
+        if phase == "train":
+            shm = os.statvfs("/dev/shm")
+            available = shm.f_bavail * shm.f_frsize
+            if available < MIN_TRAIN_SHM_BYTES:
+                print(f"{host} {record} waiting for /dev/shm ({available // 1024**2} MiB available)", flush=True)
+                return
         # GPFS GPU containers share /dev/shm with other jobs. The pipe route
         # passes the same batch values without using the tensor shm transport.
         env = {**os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "300",

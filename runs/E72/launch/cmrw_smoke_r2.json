@@ -1,0 +1,213 @@
+[
+ {
+  "start": "2026-12-17 06:19:18 +0000",
+  "end": "2026-12-17 14:21:53 +0800",
+  "status": "fail",
+  "commit": "bb2990657f313e25e2f0b0ee28e8109911e08ed5",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/moon-332",
+  "cuda_visible_devices": "GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw",
+   "--ranks",
+   "2",
+   "--smoke"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 3,
+    "effective_batch": 4,
+    "save_every": 1,
+    "retain_steps": [
+     0,
+     8000
+    ],
+    "validate_every": 1,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 3600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "edge_sensitivity": 150.0,
+    "smooth_ramp_steps": 1,
+    "stage1_min": 5000,
+    "stage1_max": 1,
+    "stage2_min_duration": 3000,
+    "stage2_max": 2,
+    "plateau_relative": 0.02
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 2
+ },
+ {
+  "start": "2026-12-17 06:23:06 +0000",
+  "end": "2026-12-17 06:25:09 +0000",
+  "status": "ok",
+  "commit": "3e144e2d2533674ff66e90aa1c095c0d83a029b2",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/moon-332",
+  "cuda_visible_devices": "GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw",
+   "--ranks",
+   "2",
+   "--smoke"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 3,
+    "effective_batch": 4,
+    "save_every": 1,
+    "retain_steps": [
+     0,
+     8000
+    ],
+    "validate_every": 1,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 3600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "edge_sensitivity": 150.0,
+    "smooth_ramp_steps": 1,
+    "stage1_min": 5000,
+    "stage1_max": 1,
+    "stage2_min_duration": 3000,
+    "stage2_max": 2,
+    "plateau_relative": 0.02
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 2,
+  "backend": "gloo",
+  "step": 3,
+  "stage": 3,
+  "complete": true,
+  "peak_cuda_bytes": 9318974976
+ }
+]

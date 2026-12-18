@@ -1,0 +1,230 @@
+{
+  "config": {
+    "model": {
+      "config": "configs/baselines/anymatch_roma__minmax.json",
+      "bn_mode": "eval",
+      "init": "",
+      "train_vgg": true,
+      "train_decoder": true,
+      "vgg_lr": 0.47,
+      "refine_lr": 0.47,
+      "vgg_dropout": 0.0,
+      "train_res": "560",
+      "lora_r": 0,
+      "lora_alpha": 16.0,
+      "lora_lr": 0.0001,
+      "lora_targets": "qkv",
+      "lora_dropout": 0.0,
+      "drop_path": 0.0,
+      "dino_unfreeze": 0,
+      "dino_ckpt": false,
+      "unc_head": false,
+      "sdpa": false,
+      "name": "roma"
+    },
+    "run": {
+      "seed": 0,
+      "val_seed": 72,
+      "match_seed": 0,
+      "steps": 14000,
+      "effective_batch": 4,
+      "save_every": 250,
+      "retain_steps": [
+        0,
+        8000
+      ],
+      "validate_every": 1000,
+      "train_count": 6909,
+      "val_count": 980,
+      "workers": 0,
+      "ransac_px": 3.0,
+      "segment_seconds": 12600
+    },
+    "optim": {
+      "decay_steps": 24000,
+      "weight_decay": 0.01,
+      "scaler_start": 256.0,
+      "max_overflows": 8,
+      "warmup": 125,
+      "matcher_lr": 2e-05,
+      "translator_lr": 0.0004,
+      "lr": 2e-05
+    },
+    "method": {
+      "width": 16,
+      "vgg_layers": [
+        3,
+        8,
+        15,
+        22
+      ],
+      "rotation_deg": 3.0,
+      "scale": 0.05,
+      "shift_px": 24.0,
+      "trim_fraction": 0.2,
+      "sequence_decay": 0.8,
+      "perceptual_weight": 2.0,
+      "consistency_weight": 0.05,
+      "stage1_min": 7000,
+      "stage1_nominal": 8000,
+      "stage1_max": 10000,
+      "plateau_relative": 0.02
+    }
+  },
+  "initial_weights_sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56",
+  "train_manifest_sha256": "dc0fe60dd79765d8b8d679d72fdf3c3a069629f45db0318af3dbc5624d0b3985",
+  "val_manifest_sha256": "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c",
+  "step": 14000,
+  "stage": 2,
+  "stage_start": 10000,
+  "history": [
+    {
+      "step": 0,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 24.119914530734626,
+      "epe_sar": 0.09555256363688683,
+      "perceptual": 1.5974405557525402
+    },
+    {
+      "step": 1000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.10370050905158325,
+      "epe_sar": 0.023385484432991672,
+      "perceptual": 1.4736727927412305
+    },
+    {
+      "step": 2000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.3745023747487944,
+      "epe_sar": 0.026011208366906763,
+      "perceptual": 1.4335738306142847
+    },
+    {
+      "step": 3000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.2708869136261697,
+      "epe_sar": 0.022971119760174533,
+      "perceptual": 1.4276849985122682
+    },
+    {
+      "step": 4000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.2563860242616157,
+      "epe_sar": 0.020631221436648344,
+      "perceptual": 1.4208313945604831
+    },
+    {
+      "step": 5000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.3789204098892455,
+      "epe_sar": 0.018166817540340885,
+      "perceptual": 1.3998317825550937
+    },
+    {
+      "step": 6000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.2346794982193684,
+      "epe_sar": 0.028140370865181393,
+      "perceptual": 1.410656757622349
+    },
+    {
+      "step": 7000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.19376479308976202,
+      "epe_sar": 0.018794578708214115,
+      "perceptual": 1.4022786350882783
+    },
+    {
+      "step": 8000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.2823837820516557,
+      "epe_sar": 0.01720895856447822,
+      "perceptual": 1.4052199693358673
+    },
+    {
+      "step": 9000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.24045080124419563,
+      "epe_sar": 0.01537965084521138,
+      "perceptual": 1.405506628995039
+    },
+    {
+      "step": 10000,
+      "stage": 1,
+      "pairs": 980,
+      "epe_opt": 0.20736367205271916,
+      "epe_sar": 0.015449881791232191,
+      "perceptual": 1.3986081120919207
+    },
+    {
+      "step": 11000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 0.20685143225199107,
+      "epe_sar": 0.01676909108646214,
+      "perceptual": 1.4412667130937382,
+      "inlier_rate": 0.1709467346938773,
+      "inlier_coverage": 0.4545770113127284,
+      "affine_success": 1.0
+    },
+    {
+      "step": 12000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 0.17706638346521222,
+      "epe_sar": 0.014477004975612674,
+      "perceptual": 1.427270190326535,
+      "inlier_rate": 0.26263785714285726,
+      "inlier_coverage": 0.5961896982961246,
+      "affine_success": 1.0
+    },
+    {
+      "step": 13000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 0.18936589848326177,
+      "epe_sar": 0.014161645619160666,
+      "perceptual": 1.4530944343732328,
+      "inlier_rate": 0.27225020408163264,
+      "inlier_coverage": 0.6110291626558046,
+      "affine_success": 1.0
+    },
+    {
+      "step": 14000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 0.1598340534281974,
+      "epe_sar": 0.014507752046825325,
+      "perceptual": 1.4861860266753606,
+      "inlier_rate": 0.2613766326530611,
+      "inlier_coverage": 0.6439612871261642,
+      "affine_success": 1.0
+    }
+  ],
+  "switches": [
+    {
+      "after_step": 10000,
+      "from": 1,
+      "to": 2,
+      "reason": "Reached the planned first-stage limit to leave time for later stages"
+    }
+  ],
+  "overflow_retries": 1,
+  "budget_revisions": [
+    {
+      "after_step": 6285,
+      "old_steps": 24000,
+      "new_steps": 14000
+    }
+  ]
+}

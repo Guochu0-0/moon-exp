@@ -1,4 +1,4 @@
-"""Evaluate fixed unlabelled Moon-v2 pairs without accessing Test or labels."""
+"""Synthetic validation and shared real-pair Moon-v2 inference."""
 
 from contextlib import contextmanager
 from pathlib import Path
@@ -45,18 +45,30 @@ def image_tensor(image, model):
 
 
 @contextmanager
-def predictions(run, method, provenance):
+def predictions(run, method, provenance, *, split="val"):
     if provenance is None:
         yield None
         return
     with TemporaryDirectory(dir=run / "ckpt") as temporary:
-        with PredWriter(temporary, method, "val", provenance=provenance) as writer:
+        with PredWriter(temporary, method, split, provenance=provenance) as writer:
             yield writer
         source = Path(temporary) / "preds" / method
         destination = run / "preds" / method
         destination.mkdir(parents=True, exist_ok=True)
-        for name in ("val.jsonl", "val_matches.npz", "val.meta.json"):
+        for name in (f"{split}.jsonl", f"{split}_matches.npz", f"{split}.meta.json"):
             (source / name).replace(destination / name)
+
+
+def real_affine(adapter, translate, optical, sar, cfg):
+    seed_all(cfg["run"]["match_seed"])
+    if translate is not None:
+        # Translate at the original image size before native RoMa preprocessing.
+        source = torch.from_numpy(np.ascontiguousarray(optical))[None, None].cuda()
+        optical = translate(source)[0, 0].cpu().numpy()
+    left, right, confidence = adapter.match(optical, sar)
+    matches = np.column_stack((left, right, confidence))
+    affine, fail, count, errors = affine_result(matches, cfg["run"]["ransac_px"])
+    return affine, fail, count, matches, errors
 
 
 @torch.no_grad()
@@ -82,16 +94,9 @@ def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage,
                 else:
                     errors = dcflow.validation(model.forward, translate, perceptual, a, b, rng, cfg["method"])
                 if real:
-                    seed_all(cfg["run"]["match_seed"])
-                    if translate is not None:
-                        # Translate at the original image size, then use the native adapter's preprocessing.
-                        source = torch.from_numpy(np.ascontiguousarray(opt))[None, None].cuda()
-                        opt = translate(source)[0, 0].cpu().numpy()
                     model.model.eval()
-                    left, right, confidence = model.adapter.match(opt, sar)
+                    affine, fail, count, matches, real_errors = real_affine(model.adapter, translate, opt, sar, cfg)
                     training_mode(model.model, cfg["model"]["bn_mode"])
-                    matches = np.column_stack((left, right, confidence))
-                    affine, fail, count, real_errors = affine_result(matches, cfg["run"]["ransac_px"])
                     errors.update(real_errors)
                     if output is not None:
                         output.write(pair, affine, fail=fail, matches=matches, n_inliers=count,

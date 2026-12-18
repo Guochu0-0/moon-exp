@@ -4,10 +4,11 @@ set -euo pipefail
 gpu=${1:?GPU index required}
 method=${2:?Method required}
 mode=${3:-train}
-[[ $gpu =~ ^[0-9]+(,[0-9]+)*$ && $method =~ ^(cmrw|dcflow)$ && $mode =~ ^(train|smoke)$ ]]
+[[ $gpu =~ ^[0-9]+(,[0-9]+)*$ && $method =~ ^(cmrw|dcflow)$ && $mode =~ ^(train|smoke|test)$ ]]
 IFS=, read -r -a indices <<< "$gpu"
 ranks=${#indices[@]}
 [[ $ranks == 1 || ( $method == cmrw && ( $ranks == 2 || $ranks == 4 ) ) ]]
+[[ $mode != test || $ranks == 1 ]]
 
 cd -- "$(dirname -- "$0")/../../.."
 run=runs/E72
@@ -16,6 +17,8 @@ args=(--ranks "$ranks")
 if [[ $mode == smoke ]]; then
     record=${method}_smoke_r$ranks
     args+=(--smoke)
+elif [[ $mode == test ]]; then
+    record=${method}_test
 fi
 
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
@@ -40,6 +43,10 @@ trap 'rmdir "$claim"' EXIT
 
 log="$run/ckpt/$record/$(date +%Y%m%d-%H%M%S)-$(hostname -s)-g$gpu.log"
 exec > >(tee -a "$log") 2>&1
+if [[ $mode == test ]]; then
+    /opt/envs/loftr/bin/python -u "$run/code/eval_terminal.py" "$method"
+    exit
+fi
 available_shm=$(timeout 10 df -Pk /dev/shm | awk 'NR == 2 {print $4}')
 if (( available_shm < 32768 )); then
     args+=(--workers 0)

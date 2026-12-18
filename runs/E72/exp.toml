@@ -1,0 +1,11 @@
+id = "E72"
+title = "Moon-v2 上的 CMRW 与 DCFlow 首轮收敛"
+data_version = "v2"
+parent = "E62"
+date = "2026-12-16"
+
+[methods.cmrw]
+name = "CMRW · AnyMatch-RoMa"
+
+[methods.dcflow]
+name = "DCFlow · AnyMatch-RoMa"

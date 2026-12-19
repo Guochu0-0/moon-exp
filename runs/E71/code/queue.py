@@ -117,8 +117,8 @@ def dispatch(host, phase, method, cards):
                 **os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "180",
                 "MOON_BATCH_TRANSPORT": transport,
             }
-            driver = "runs/E71/code/train_local_ipc.py" if local_ipc else "scripts/finetune/run.py"
-            cmd = [sys.executable, driver, "runs/E71", "--method", method, f"--{phase}-only"]
+            driver = ["-m", "runs.E71.code.train_local_ipc"] if local_ipc else ["scripts/finetune/run.py"]
+            cmd = [sys.executable, *driver, "runs/E71", "--method", method, f"--{phase}-only"]
             proc = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT,
                                     stdin=subprocess.DEVNULL, start_new_session=True)
             try:

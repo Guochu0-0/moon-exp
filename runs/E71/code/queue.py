@@ -103,8 +103,10 @@ def dispatch(host, phase, method, cards):
                     or any(not is_idle(current[card]) for card in cards)):
                 return
 
-            # Pipe batches still need multiprocessing semaphores, and NCCL needs buffers.
-            shm = shutil.disk_usage("/dev/shm")
+            # Per-rank IPC on 160 maps /dev/shm onto this experiment's local directory.
+            local_ipc = os.getenv("E71_LOCAL_IPC") if host == "160" and phase == "train" else None
+            shm_path = Path(local_ipc) / "shm" if local_ipc else Path("/dev/shm")
+            shm = shutil.disk_usage(shm_path)
             if phase == "train" and shm.free < MIN_TRAIN_SHM_BYTES:
                 print(f"{time.strftime('%F %T %z')} {host} {record} waiting for /dev/shm "
                       f"({shm.free // 1024**2} MiB available)", flush=True)
@@ -115,8 +117,8 @@ def dispatch(host, phase, method, cards):
                 **os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "180",
                 "MOON_BATCH_TRANSPORT": transport,
             }
-            cmd = [sys.executable, "scripts/finetune/run.py", "runs/E71", "--method", method,
-                   f"--{phase}-only"]
+            driver = "runs/E71/code/train_local_ipc.py" if local_ipc else "scripts/finetune/run.py"
+            cmd = [sys.executable, driver, "runs/E71", "--method", method, f"--{phase}-only"]
             proc = subprocess.Popen(cmd, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT,
                                     stdin=subprocess.DEVNULL, start_new_session=True)
             try:

@@ -21,10 +21,7 @@ for ((attempt=0; attempt<50; attempt++)); do
     sleep 0.1
 done
 test -S "$E71_GIT_SOCKET"
-export PATH="$bridge:$PATH"
-export LD_LIBRARY_PATH="$ipc_root/tools/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export PROOT_TMP_DIR="$ipc_root/tmp"
+export E71_LOCAL_IPC="$ipc_root" E71_NATIVE_GIT_PATH="$bridge"
 export PYTHONPATH="$PWD" PYTHONUNBUFFERED=1 MOON_GIT_TIMEOUT=300
-printf "%s 160 E71 training uses private local IPC and native Git checks\n" "$(date -Is)"
-"$ipc_root/tools/usr/bin/proot" -b "$ipc_root/shm:/dev/shm" \
-    /opt/envs/loftr/bin/python runs/E71/code/queue.py 160 train
+printf "%s 160 E71 training runs torchrun natively, with one IPC tracer per rank\n" "$(date -Is)"
+/opt/envs/loftr/bin/python runs/E71/code/queue.py 160 train

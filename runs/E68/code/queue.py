@@ -1,6 +1,7 @@
 """在共享 GPU 空闲时调用训练驱动，分开排队训练和评测。"""
 
 import csv
+import fcntl
 import json
 import os
 import signal
@@ -15,7 +16,8 @@ from workbench import launch
 
 REPO = Path(__file__).resolve().parents[3]
 RUN = REPO / "runs" / "E68"
-STATE = REPO.parents[1] / "roma-rl-326-queue"
+ROOT = REPO.parents[1]
+STATE = ROOT / "roma-rl-326-queue"
 METHODS = ("main", "main__seed1", "main__seed2")
 POLL_SECONDS = 15
 # 避开同机其他队列相邻任务之间的短暂空档。
@@ -69,6 +71,49 @@ def select(host, idle):
     return None
 
 
+def start_job(host, phase, cards, record, command, env, log, reservations):
+    """Use the same GPU launch lock and reservations as E71 on 160."""
+    reservation_dir = ROOT / f".gpu-reservations-{host}"
+    reservation_dir.mkdir(exist_ok=True)
+    with (ROOT / f".gpu-launch-{host}.lock").open("a") as gpu_lock:
+        fcntl.flock(gpu_lock, fcntl.LOCK_EX)
+        paths = [reservation_dir / card for card in cards]
+        current = gpu_state()
+        if any(path.exists() for path in paths) or any(not is_idle(current[card]) for card in cards):
+            return None
+        local_ipc = os.getenv("E68_LOCAL_IPC") if phase == "train" and host == "160" else None
+        if phase == "train":
+            shm_path = Path(local_ipc) / "shm" if local_ipc else Path("/dev/shm")
+            shm = os.statvfs(shm_path)
+            available = shm.f_bavail * shm.f_frsize
+            if available < MIN_TRAIN_SHM_BYTES:
+                print(f"{host} {record} waiting for {shm_path} ({available // 1024**2} MiB available)", flush=True)
+                return None
+        driver = ["-m", "runs.E68.code.train_local_ipc"] if local_ipc else ["scripts/finetune/run.py"]
+        proc = subprocess.Popen([PYTHON, *driver, *command], cwd=REPO, env=env, stdin=subprocess.DEVNULL,
+                                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            for path in paths:
+                with path.open("x") as reservation:
+                    reservations.append(path)
+                    reservation.write(f"{proc.pid} E68/{record}\n")
+        except OSError:
+            stop(proc)
+            raise
+        return proc
+
+
+def stop(proc):
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+        proc.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        proc.wait()
+    except ProcessLookupError:
+        proc.wait()
+
+
 def run_method(host, method, phase, cards):
     record = method if phase == "train" else f"{method}_eval"
     lock = STATE / f"{record}.lock"
@@ -76,29 +121,21 @@ def run_method(host, method, phase, cards):
         lock.mkdir()
     except FileExistsError:
         return
+    reservations = []
     try:
         if not pending(record) or launch_status(record).get("status") == "ok":
             return
-        current = gpu_state()
-        if any(card not in current or not is_idle(current[card]) for card in cards):
-            return
-        if phase == "train":
-            shm = os.statvfs("/dev/shm")
-            available = shm.f_bavail * shm.f_frsize
-            if available < MIN_TRAIN_SHM_BYTES:
-                print(f"{host} {record} waiting for /dev/shm ({available // 1024**2} MiB available)", flush=True)
-                return
         # GPFS GPU containers share /dev/shm with other jobs. The pipe route
         # passes the same batch values without using the tensor shm transport.
         env = {**os.environ, "GPU": ",".join(cards), "MOON_GIT_TIMEOUT": "300",
                "MOON_BATCH_TRANSPORT": "pipe"}
         logfile = RUN / "ckpt" / f"{record}_{host}_queue.log"
         logfile.parent.mkdir(exist_ok=True)
-        command = [PYTHON, "scripts/finetune/run.py", str(RUN.relative_to(REPO)),
-                   "--method", method, f"--{phase}-only"]
+        command = [str(RUN.relative_to(REPO)), "--method", method, f"--{phase}-only"]
         with logfile.open("a", encoding="utf-8") as log:
-            proc = subprocess.Popen(command, cwd=REPO, env=env, stdin=subprocess.DEVNULL,
-                                    stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+            proc = start_job(host, phase, cards, record, command, env, log, reservations)
+            if proc is None:
+                return
             print(f"{host} {record} GPU={env['GPU']} PID={proc.pid}", flush=True)
             reason = None
             conflicts = {}
@@ -115,14 +152,7 @@ def run_method(host, method, phase, cards):
                 except (KeyError, OSError, ValueError, subprocess.SubprocessError):
                     reason = "gpu_monitor"
                 if reason:
-                    try:
-                        os.killpg(proc.pid, signal.SIGTERM)
-                        proc.wait(timeout=30)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(proc.pid, signal.SIGKILL)
-                        proc.wait()
-                    except ProcessLookupError:
-                        proc.wait()
+                    stop(proc)
                     if conflicts:
                         # torchrun 接到 SIGTERM 后还要关闭各 rank。
                         time.sleep(POLL_SECONDS)
@@ -142,6 +172,8 @@ def run_method(host, method, phase, cards):
             print(f"{host} {record} rc={proc.returncode} stop={reason} "
                   f"gpu_conflicts={conflicts} gpu_pids_after_stop={remaining}", flush=True)
     finally:
+        for path in reservations:
+            path.unlink(missing_ok=True)
         lock.rmdir()
 
 
@@ -162,7 +194,10 @@ def main():
         idle = sorted(index for index, since in idle_since.items() if now - since >= IDLE_SECONDS)
         job = select(host, idle)
         if job:
-            run_method(host, *job)
+            try:
+                run_method(host, *job)
+            except (KeyError, OSError, ValueError, subprocess.SubprocessError) as exc:
+                print(f"{host} job dispatch failed: {exc}", flush=True)
             idle_since.clear()
         time.sleep(POLL_SECONDS)
 

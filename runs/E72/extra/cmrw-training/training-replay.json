@@ -1,0 +1,100 @@
+{
+  "pair": "ROI_052/patch_121",
+  "split": "train",
+  "update": 8001,
+  "stage": 2,
+  "sample_index": 0,
+  "weights_step": 8000,
+  "train_manifest_sha256": "dc0fe60dd79765d8b8d679d72fdf3c3a069629f45db0318af3dbc5624d0b3985",
+  "passes": [
+    {
+      "source": "Optical A",
+      "target": "Optical M",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.17084822058677673
+    },
+    {
+      "source": "Optical M",
+      "target": "Optical B",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.7390369772911072
+    },
+    {
+      "source": "SAR A",
+      "target": "SAR M",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.1552678644657135
+    },
+    {
+      "source": "SAR M",
+      "target": "SAR B",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.8434056043624878
+    },
+    {
+      "source": "Optical A",
+      "target": "SAR A",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.15960778295993805
+    },
+    {
+      "source": "SAR A",
+      "target": "Optical B",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.9919706583023071
+    },
+    {
+      "source": "SAR A",
+      "target": "Optical A",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.9820312261581421
+    },
+    {
+      "source": "Optical A",
+      "target": "SAR B",
+      "flow_shape": [
+        1,
+        2,
+        560,
+        560
+      ],
+      "in_bounds": 0.48057398200035095
+    }
+  ],
+  "weights_sha256": "8a39439b7767460305f411cabf8c96d0855c1f96ccde06a1d68ba65e5494f904"
+}

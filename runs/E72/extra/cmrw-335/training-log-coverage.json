@@ -1,0 +1,94 @@
+{
+  "stdout_files": [
+    {
+      "file": "20261216-190109-afb5eacb8165-g0.log",
+      "first": 10,
+      "last": 910
+    },
+    {
+      "file": "20261216-223801-afb5eacb8165-g0.log",
+      "first": 920,
+      "last": 1820
+    },
+    {
+      "file": "20261217-055048-afb5eacb8165-g0.log",
+      "first": 1830,
+      "last": 2720
+    },
+    {
+      "file": "20261217-063744-7b3282290ade-g0,1,2,3.log",
+      "first": 4010,
+      "last": 7140
+    },
+    {
+      "file": "20261217-092720-afb5eacb8165-g0.log",
+      "first": 2730,
+      "last": 3630
+    },
+    {
+      "file": "20261217-101442-7b3282290ade-g0,1,2,3.log",
+      "first": 7150,
+      "last": 9320
+    },
+    {
+      "file": "20261217-130415-afb5eacb8165-g0.log",
+      "first": 3640,
+      "last": 4000
+    },
+    {
+      "file": "20261217-135158-7b3282290ade-g0,1,2,3.log",
+      "first": 9330,
+      "last": 11000
+    },
+    {
+      "file": "20261217-172943-7b3282290ade-g0,1,2,3.log",
+      "first": 11010,
+      "last": 12950
+    },
+    {
+      "file": "20261217-210700-7b3282290ade-g0,1,2,3.log",
+      "first": 12960,
+      "last": 14000
+    }
+  ],
+  "tensorboard_files": [
+    "events.out.tfevents.1797418939.afb5eacb8165",
+    "events.out.tfevents.1797431959.afb5eacb8165",
+    "events.out.tfevents.1797457902.afb5eacb8165",
+    "events.out.tfevents.1797470924.afb5eacb8165",
+    "events.out.tfevents.1797483935.afb5eacb8165",
+    "events.out.tfevents.1797489543.7b3282290ade",
+    "events.out.tfevents.1797502578.7b3282290ade",
+    "events.out.tfevents.1797515617.7b3282290ade",
+    "events.out.tfevents.1797528676.7b3282290ade",
+    "events.out.tfevents.1797541713.7b3282290ade"
+  ],
+  "missing_stdout_steps": [],
+  "fields": {
+    "intra_opt": {
+      "n": 14000,
+      "start": 1,
+      "end": 14000
+    },
+    "intra_sar": {
+      "n": 14000,
+      "start": 1,
+      "end": 14000
+    },
+    "cross_opt": {
+      "n": 6000,
+      "start": 8001,
+      "end": 14000
+    },
+    "cross_sar": {
+      "n": 6000,
+      "start": 8001,
+      "end": 14000
+    },
+    "smooth": {
+      "n": 3000,
+      "start": 11001,
+      "end": 14000
+    }
+  }
+}

@@ -1,0 +1,108 @@
+[
+ {
+  "start": "2026-12-21 09:38:33 +0800",
+  "end": "2026-12-21 10:03:19 +0800",
+  "status": "ok",
+  "commit": "c984a53e5b264282cd0afa49ef2a15d95380abb5",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "e36d63048d55",
+  "cwd": "/remote-home/xufang/YGC/wt/moon-335",
+  "cuda_visible_devices": "GPU-704d40a7-2422-96dd-b419-a0795ac7a627",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/cmrw_followup.py",
+   "0"
+  ],
+  "entry": "runs/E72/code/cmrw_followup.py",
+  "config_file": "runs/E72/configs/cmrw.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 250,
+    "retain_steps": [
+     0,
+     8000
+    ],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "edge_sensitivity": 150.0,
+    "smooth_ramp_steps": 2000,
+    "stage1_min": 5000,
+    "stage1_max": 8000,
+    "stage2_min_duration": 3000,
+    "stage2_max": 11000,
+    "plateau_relative": 0.02
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null
+  },
+  "step": 0,
+  "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_0.pt",
+  "weights_sha256": "3eccf4d79fdfe91a5b284c3be6fad8ca264652ee3ff8c516f515a2845c714739",
+  "data_version": "v2",
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "split": "test",
+  "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+  "ransac_px": 3.0,
+  "pairs": 1605,
+  "complete": true
+ }
+]

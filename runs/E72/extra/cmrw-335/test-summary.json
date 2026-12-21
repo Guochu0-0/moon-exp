@@ -1,0 +1,590 @@
+[
+  {
+    "step": 0,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_0.pt",
+    "weights_sha256": "3eccf4d79fdfe91a5b284c3be6fad8ca264652ee3ff8c516f515a2845c714739",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 3.9395527914675537,
+      "auc@3": 0.08382627777807021,
+      "auc@5": 0.250582713096458,
+      "auc@10": 0.5181107736276743,
+      "auc@20": 0.7132736677666098,
+      "sr@1": 0.0,
+      "sr@2": 0.10218068535825545,
+      "sr@3": 0.3370716510903427,
+      "sr@5": 0.6361370716510903,
+      "sr@10": 0.8685358255451714,
+      "sr@20": 0.9289719626168225,
+      "auc@3_ci": [
+        0.07700410056386847,
+        0.09108254822818165
+      ],
+      "auc@5_ci": [
+        0.23996418489949342,
+        0.2626010989033944
+      ],
+      "auc@10_ci": [
+        0.5053851065667992,
+        0.5321125260251958
+      ],
+      "auc@20_ci": [
+        0.7016761800180183,
+        0.7245516185005315
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.08785046728971962,
+        0.11839563862928347
+      ],
+      "sr@3_ci": [
+        0.3146417445482866,
+        0.36138629283489093
+      ],
+      "sr@5_ci": [
+        0.6137071651090342,
+        0.660436137071651
+      ],
+      "sr@10_ci": [
+        0.8510903426791278,
+        0.8841277258566979
+      ],
+      "sr@20_ci": [
+        0.9165109034267913,
+        0.9414330218068536
+      ],
+      "inlier_rate": 0.49177196261682243,
+      "inlier_coverage": 0.6873209047573402
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  {
+    "step": 8000,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_8000.pt",
+    "weights_sha256": "8a39439b7767460305f411cabf8c96d0855c1f96ccde06a1d68ba65e5494f904",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 347.2972703924452,
+      "auc@3": 0.0022983775756434542,
+      "auc@5": 0.012422587145882458,
+      "auc@10": 0.04329081181116977,
+      "auc@20": 0.09104279875845771,
+      "sr@1": 0.0,
+      "sr@2": 0.0012461059190031153,
+      "sr@3": 0.014330218068535825,
+      "sr@5": 0.03987538940809969,
+      "sr@10": 0.10404984423676013,
+      "sr@20": 0.17009345794392525,
+      "auc@3_ci": [
+        0.0012187161143093143,
+        0.003518075144317538
+      ],
+      "auc@5_ci": [
+        0.009183248140237143,
+        0.01585993201773568
+      ],
+      "auc@10_ci": [
+        0.03625098075779733,
+        0.0501832406356056
+      ],
+      "auc@20_ci": [
+        0.08086102039455881,
+        0.10177080878513095
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.0,
+        0.003115264797507788
+      ],
+      "sr@3_ci": [
+        0.008722741433021807,
+        0.020560747663551402
+      ],
+      "sr@5_ci": [
+        0.03115264797507788,
+        0.04984423676012461
+      ],
+      "sr@10_ci": [
+        0.08971962616822429,
+        0.11900311526479751
+      ],
+      "sr@20_ci": [
+        0.15140186915887852,
+        0.1881619937694704
+      ],
+      "inlier_rate": 0.09906429906542055,
+      "inlier_coverage": 0.1845682752104106
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  {
+    "step": 8001,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_8001.pt",
+    "weights_sha256": "0bcec306eded964f0492cde4f32443601c2c8ffc6732c03f6f0de52af5692692",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 347.5117922618234,
+      "auc@3": 0.0022313960960201828,
+      "auc@5": 0.012530873181800326,
+      "auc@10": 0.04259447711475319,
+      "auc@20": 0.09119887640297408,
+      "sr@1": 0.0,
+      "sr@2": 0.001869158878504673,
+      "sr@3": 0.014330218068535825,
+      "sr@5": 0.038006230529595016,
+      "sr@10": 0.10342679127725857,
+      "sr@20": 0.16822429906542055,
+      "auc@3_ci": [
+        0.0011790728105063972,
+        0.0034896984496015616
+      ],
+      "auc@5_ci": [
+        0.009298964672812932,
+        0.01613450275367488
+      ],
+      "auc@10_ci": [
+        0.03580315906089518,
+        0.0494488311665459
+      ],
+      "auc@20_ci": [
+        0.08121778413063022,
+        0.10225342666503544
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.0,
+        0.003738317757009346
+      ],
+      "sr@3_ci": [
+        0.008722741433021807,
+        0.020560747663551402
+      ],
+      "sr@5_ci": [
+        0.029283489096573207,
+        0.04735202492211838
+      ],
+      "sr@10_ci": [
+        0.08909657320872275,
+        0.11775700934579439
+      ],
+      "sr@20_ci": [
+        0.15077881619937694,
+        0.18630841121495326
+      ],
+      "inlier_rate": 0.09940760124610591,
+      "inlier_coverage": 0.18411746188292888
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  {
+    "step": 11000,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_11000.pt",
+    "weights_sha256": "3ae9f40da9f8e1381f220b2cee8a1e772ba53df7ccd8dc05f915a32601535a2f",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 7.765100231012953,
+      "auc@3": 0.008102274390520954,
+      "auc@5": 0.059933846705674115,
+      "auc@10": 0.26350635337220907,
+      "auc@20": 0.514226080788812,
+      "sr@1": 0.0,
+      "sr@2": 0.0012461059190031153,
+      "sr@3": 0.05046728971962617,
+      "sr@5": 0.24236760124610593,
+      "sr@10": 0.632398753894081,
+      "sr@20": 0.8492211838006231,
+      "auc@3_ci": [
+        0.006205451975288084,
+        0.01015817435537457
+      ],
+      "auc@5_ci": [
+        0.053649164117819295,
+        0.06612696292515834
+      ],
+      "auc@10_ci": [
+        0.25066287028187784,
+        0.27649660043630037
+      ],
+      "auc@20_ci": [
+        0.4997848343256285,
+        0.5296016117635843
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.0,
+        0.003115264797507788
+      ],
+      "sr@3_ci": [
+        0.03987538940809969,
+        0.0616822429906542
+      ],
+      "sr@5_ci": [
+        0.22180685358255453,
+        0.26292834890965733
+      ],
+      "sr@10_ci": [
+        0.6062305295950156,
+        0.6566978193146418
+      ],
+      "sr@20_ci": [
+        0.8317601246105919,
+        0.8660436137071651
+      ],
+      "inlier_rate": 0.23642118380062307,
+      "inlier_coverage": 0.6991032432358233
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  {
+    "step": 11001,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_11001.pt",
+    "weights_sha256": "52e2bf85a697fb1b54c6e111de4b7e85f574026116b7de8dd1dad30d237bb5f0",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 7.556535521114,
+      "auc@3": 0.007950912970702894,
+      "auc@5": 0.0644719660915999,
+      "auc@10": 0.2691725022580646,
+      "auc@20": 0.5204486578911743,
+      "sr@1": 0.0,
+      "sr@2": 0.003738317757009346,
+      "sr@3": 0.0573208722741433,
+      "sr@5": 0.25669781931464175,
+      "sr@10": 0.6361370716510903,
+      "sr@20": 0.8542056074766355,
+      "auc@3_ci": [
+        0.005960334074572512,
+        0.01002926560532141
+      ],
+      "auc@5_ci": [
+        0.0583138701733592,
+        0.07143134639753222
+      ],
+      "auc@10_ci": [
+        0.25659060932771316,
+        0.2824131828815604
+      ],
+      "auc@20_ci": [
+        0.5058551101991463,
+        0.535587883232705
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.0012461059190031153,
+        0.006853582554517134
+      ],
+      "sr@3_ci": [
+        0.04735202492211838,
+        0.06853582554517133
+      ],
+      "sr@5_ci": [
+        0.2361214953271028,
+        0.27975077881619936
+      ],
+      "sr@10_ci": [
+        0.6105763239875389,
+        0.6585669781931465
+      ],
+      "sr@20_ci": [
+        0.8367601246105919,
+        0.8710280373831776
+      ],
+      "inlier_rate": 0.23620647975077882,
+      "inlier_coverage": 0.6998914845258088
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  },
+  {
+    "step": 14000,
+    "checkpoint": "/remote-home/xufang/YGC/moon-exp/runs/E72/ckpt/cmrw/ckpt_14000.pt",
+    "weights_sha256": "f660d9b4f1a613780949627aad5c875bfa603213b235a1bbcb46749d98cb9b91",
+    "data_version": "v2",
+    "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "summary": {
+      "n": 1605,
+      "fail_rate": 0.0,
+      "median": 8.03429508116045,
+      "auc@3": 0.004840734369359041,
+      "auc@5": 0.04277673511988687,
+      "auc@10": 0.23861911870816394,
+      "auc@20": 0.507889797930835,
+      "sr@1": 0.0,
+      "sr@2": 0.0012461059190031153,
+      "sr@3": 0.029283489096573207,
+      "sr@5": 0.1838006230529595,
+      "sr@10": 0.6193146417445483,
+      "sr@20": 0.8679127725856698,
+      "auc@3_ci": [
+        0.0033279223950325215,
+        0.006530058043944944
+      ],
+      "auc@5_ci": [
+        0.03758234709877884,
+        0.048238850614748294
+      ],
+      "auc@10_ci": [
+        0.2270313852524138,
+        0.2508165280817601
+      ],
+      "auc@20_ci": [
+        0.4945993500111041,
+        0.5213813452145426
+      ],
+      "sr@1_ci": [
+        0.0,
+        0.0
+      ],
+      "sr@2_ci": [
+        0.0,
+        0.003115264797507788
+      ],
+      "sr@3_ci": [
+        0.021806853582554516,
+        0.038006230529595016
+      ],
+      "sr@5_ci": [
+        0.16447040498442367,
+        0.20373831775700935
+      ],
+      "sr@10_ci": [
+        0.5950155763239875,
+        0.6429906542056075
+      ],
+      "sr@20_ci": [
+        0.8510903426791278,
+        0.8841277258566979
+      ],
+      "inlier_rate": 0.24866797507788163,
+      "inlier_coverage": 0.7164730288910326
+    },
+    "adapter": {
+      "model_class": "romatch.models.matcher.RegressionMatcher",
+      "coarse_resolution": [
+        560,
+        560
+      ],
+      "upsample_resolution": [
+        864,
+        864
+      ],
+      "output_resolution": [
+        864,
+        864
+      ],
+      "symmetric": true,
+      "upsample_preds": true,
+      "attenuate_cert": true,
+      "sample_mode": "threshold_balanced",
+      "sample_thresh": 0.05,
+      "sample_signature": "(matches, certainty, num=10000)",
+      "sample_num": 10000,
+      "match_signature": "(im_A_input, im_B_input, *args, batched=False, device=None)",
+      "match_batched": false,
+      "adapter_long_side": 640,
+      "adapter_swap": false,
+      "model_training": false,
+      "encoder_amp_dtype": "torch.float16",
+      "decoder_amp_dtype": "torch.float16",
+      "matmul_allow_tf32": false,
+      "cudnn_allow_tf32": true
+    }
+  }
+]

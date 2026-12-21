@@ -54,7 +54,7 @@ def plot_test(results):
     with (DEST / "test-readings.csv").open("w", encoding="utf-8", newline="") as stream:
         keys = ("step", "pair", "n_inliers", "n_matches", "inlier_rate", "inlier_coverage",
                 "affine_success", "error_px", "fail")
-        writer = csv.DictWriter(stream, fieldnames=keys)
+        writer = csv.DictWriter(stream, fieldnames=keys, lineterminator="\n")
         writer.writeheader()
         for result in results:
             writer.writerows(dict(step=result["step"], **p) for p in result["pairs"])
@@ -224,7 +224,7 @@ def loss_rows():
 def plot_losses():
     rows, logs, tb_files, stdout_steps = loss_rows()
     with (DEST / "training-losses.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=("step", "stage", *LOSS_TAGS))
+        writer = csv.DictWriter(stream, fieldnames=("step", "stage", *LOSS_TAGS), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     active = {key: [row["step"] for row in rows if key in row and (key != "smooth" or row["stage"] == 3)]

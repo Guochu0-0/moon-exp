@@ -1,0 +1,13 @@
+base = "_common"
+
+[optim]
+matcher_lr = 1e-5
+
+[run]
+save_every = 1000
+retain_steps = []
+
+[method]
+node_side = 32
+intra_weight = 1.0
+cross_weight = 0.5

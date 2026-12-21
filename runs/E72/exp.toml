@@ -9,3 +9,7 @@ name = "CMRW · AnyMatch-RoMa"
 
 [methods.dcflow]
 name = "DCFlow · AnyMatch-RoMa"
+
+[methods.cmrw_joint]
+name = "CMRW 联合回环 · AnyMatch-RoMa"
+ref = "E72/cmrw"

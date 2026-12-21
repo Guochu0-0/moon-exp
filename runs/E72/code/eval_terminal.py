@@ -1,4 +1,4 @@
-"""Score the two preselected terminal E72 checkpoints on the labelled Moon-v2 Test split."""
+"""Score a terminal E72 checkpoint on the labelled Moon-v2 Test split."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from train import REPO, RUN, cfg_hash, exclusive_gpu
+from train import METHODS, REPO, RUN, cfg_hash, exclusive_gpu
 from baselines.adapters.romatch import RomatchAdapter
 from baselines.data import Data
 from moonlib import inputs
@@ -64,7 +64,7 @@ def infer(method, checkpoint, cfg, data, pairs, inference, provenance):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("cmrw", "dcflow"))
+    parser.add_argument("method", choices=METHODS)
     args = parser.parse_args()
     method = args.method
     record = f"{method}_test"

@@ -80,6 +80,8 @@ def smoothness(probabilities, xy, optical, side, edge_sensitivity):
 
 def losses(predict, optical, sar, rng, stage, smooth_weight, settings):
     side = settings["node_side"]
+    intra_weight = settings.get("intra_weight", 1.0)
+    cross_weight = settings.get("cross_weight", 0.5)
     opt_f, sar_f, opt_b, sar_b, _, valid, labels, xy = crop_views(optical, sar, side, rng)
 
     def match(source, target):
@@ -88,15 +90,15 @@ def losses(predict, optical, sar, rng, stage, smooth_weight, settings):
     for name, image, forward, back in (("opt", optical, opt_f, opt_b), ("sar", sar, sar_f, sar_b)):
         pivot = warp(image, resized_crop(rng, image))
         loss = cycle_nll(match(forward, pivot), match(pivot, back), labels, valid)
-        yield loss, {"intra_" + name: loss.detach()}
+        yield loss if intra_weight == 1.0 else loss * intra_weight, {"intra_" + name: loss.detach()}
 
     if stage >= 2:
         opt_sar = match(opt_f, sar_f)
         cycle = cycle_nll(opt_sar, match(sar_f, opt_b), labels, valid)
         edge = smoothness(opt_sar, xy, opt_f, side, settings["edge_sensitivity"]) if smooth_weight else cycle.new_zeros(())
-        yield cycle * 0.5 + edge * smooth_weight, {"cross_opt": cycle.detach(), "smooth": edge.detach()}
+        yield cycle * cross_weight + edge * smooth_weight, {"cross_opt": cycle.detach(), "smooth": edge.detach()}
         cycle = cycle_nll(match(sar_f, opt_f), match(opt_f, sar_b), labels, valid)
-        yield cycle * 0.5, {"cross_sar": cycle.detach()}
+        yield cycle * cross_weight, {"cross_sar": cycle.detach()}
 
 
 def validation(predict, optical, sar, rng, settings):

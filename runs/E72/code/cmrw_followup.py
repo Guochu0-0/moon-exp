@@ -44,7 +44,7 @@ def require_gpu():
 def images(data, pair, inference):
     return tuple(
         inputs.get(modality, inference["input"][modality])(loader("test", pair)).astype(np.float32)
-        for modality, loader in (("optical", data.optical), ("sar", data.sar"))
+        for modality, loader in (("optical", data.optical), ("sar", data.sar))
     )
 
 

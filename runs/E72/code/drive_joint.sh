@@ -23,7 +23,8 @@ idle_cards() {
     local cards active
     cards=$(timeout 10 nvidia-smi --query-gpu=index,uuid,memory.used --format=csv,noheader,nounits) || return 1
     active=$(timeout 10 nvidia-smi --query-compute-apps=gpu_uuid --format=csv,noheader) || return 1
-    awk -F', *' -v active="$active" '$3 == 0 && index(active, $2) == 0 {print $1}' <<< "$cards"
+    # Idle V100s can report a few MiB of driver allocations.
+    awk -F', *' -v active="$active" '$3 ~ /^[0-9]+$/ && $3 <= 16 && index(active, $2) == 0 {print $1}' <<< "$cards"
 }
 
 while ! complete "$method"; do

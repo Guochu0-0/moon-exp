@@ -102,12 +102,43 @@ CMRW 的 8,000、3,000、3,000 步覆盖了边缘平滑权重升满后的观测�
 
 图 6　训练中每条回环的两次前向。第一阶段只使用图中的两条同模态回环，第二阶段加入两条跨模态回环，第三阶段为光学到 SAR 的预测再计算平滑损失。
 
-*Test 样例的直接匹配。* 第 8,000 步，两个图对的跨模态四点均值为 158.5–306.4 px，同模态为 1.1–1.4 px。第 11,000 步，四组跨模态均值都低于第 8,000 步。下表保留固定 Test 查询点的八张对照图。
+*Test 样例的直接匹配。* 第 8,000 步，两个图对的跨模态四点均值为 158.5–306.4 px，同模态为 1.1–1.4 px。第 11,000 步，四组跨模态均值都低于第 8,000 步。下方按图对和匹配方向展示固定 Test 查询点的八张对照图。
 
-| 固定图对 | 光学 → 光学 | SAR → SAR | 光学 → SAR | SAR → 光学 |
-|---|---|---|---|---|
-| ROI_006/patch_0 | [图](extra/cmrw-335/ROI_006-patch_0-opt-opt.jpg) | [图](extra/cmrw-335/ROI_006-patch_0-sar-sar.jpg) | [图](extra/cmrw-335/ROI_006-patch_0-opt-sar.jpg) | [图](extra/cmrw-335/ROI_006-patch_0-sar-opt.jpg) |
-| ROI_007/patch_1 | [图](extra/cmrw-335/ROI_007-patch_1-opt-opt.jpg) | [图](extra/cmrw-335/ROI_007-patch_1-sar-sar.jpg) | [图](extra/cmrw-335/ROI_007-patch_1-opt-sar.jpg) | [图](extra/cmrw-335/ROI_007-patch_1-sar-opt.jpg) |
+**ROI_006/patch_0**
+
+*光学 → 光学*
+
+![ROI_006/patch_0 光学 → 光学](extra/cmrw-335/ROI_006-patch_0-opt-opt.jpg)
+
+*SAR → SAR*
+
+![ROI_006/patch_0 SAR → SAR](extra/cmrw-335/ROI_006-patch_0-sar-sar.jpg)
+
+*光学 → SAR*
+
+![ROI_006/patch_0 光学 → SAR](extra/cmrw-335/ROI_006-patch_0-opt-sar.jpg)
+
+*SAR → 光学*
+
+![ROI_006/patch_0 SAR → 光学](extra/cmrw-335/ROI_006-patch_0-sar-opt.jpg)
+
+**ROI_007/patch_1**
+
+*光学 → 光学*
+
+![ROI_007/patch_1 光学 → 光学](extra/cmrw-335/ROI_007-patch_1-opt-opt.jpg)
+
+*SAR → SAR*
+
+![ROI_007/patch_1 SAR → SAR](extra/cmrw-335/ROI_007-patch_1-sar-sar.jpg)
+
+*光学 → SAR*
+
+![ROI_007/patch_1 光学 → SAR](extra/cmrw-335/ROI_007-patch_1-opt-sar.jpg)
+
+*SAR → 光学*
+
+![ROI_007/patch_1 SAR → 光学](extra/cmrw-335/ROI_007-patch_1-sar-opt.jpg)
 
 **讨论**
 

@@ -64,9 +64,11 @@ def plot_test(results):
     fig.suptitle("CMRW on Moon-v2 Test · 1,605 labelled pairs", fontsize=17)
     plots = (("Mean RANSAC inlier rate", ("inlier_rate",)), ("Mean inlier spatial coverage", ("inlier_coverage",)),
              ("Area under the success curve", ("auc@3", "auc@5", "auc@10")),
-             ("Success rate", ("sr@3", "sr@5", "sr@10")), ("Median pair error (px)", ("median",)))
+             ("Success rate", ("sr@3", "sr@5", "sr@10")), ("Median pair error (px, log scale)", ("median",)))
     for axis, (title, keys) in zip(axes.flat, plots):
         curve_axis(axis, title, percentage=keys != ("median",))
+        if keys == ("median",):
+            axis.set_yscale("log")
         for key, color in zip(keys, STYLE.values()):
             values = [row["summary"][key] if row["summary"][key] is not None else np.nan for row in results]
             label = f"{key.split('@')[1]} px" if "@" in key else None

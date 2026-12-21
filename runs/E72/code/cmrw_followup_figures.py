@@ -269,6 +269,32 @@ def image_panel(axis, image, size, title):
     axis.set_axis_off()
 
 
+def label_errors(axis, predictions, errors, size):
+    """Keep labels apart when distinct queries predict nearly the same point."""
+    anchors = np.asarray(predictions) / np.asarray(size)
+    anchors[:, 1] = 1 - anchors[:, 1]
+    half_box = np.array([0.13, 0.037])
+    placed = []
+    for index, (point, anchor, error, color) in enumerate(zip(predictions, anchors, errors, POINT_COLORS), 1):
+        options = [
+            np.clip(anchor + (dx, dy), half_box, 1 - half_box)
+            for dx in (-0.18, 0.18, -0.28, 0.28)
+            for dy in (-0.07, 0.07, -0.15, 0.15, -0.23, 0.23)
+        ]
+
+        def rank(center):
+            overlaps = sum((np.abs(other - center) < 2 * half_box).all() for other in placed)
+            hides = int((np.abs(anchors - center) < half_box).all(axis=1).sum())
+            return overlaps, hides, np.linalg.norm(center - anchor)
+
+        center = min(options, key=rank)
+        placed.append(center)
+        axis.annotate(f"{index} · {error:.1f} px", point, xytext=center, textcoords="axes fraction",
+                      ha="center", va="center", fontsize=7.5, color=color, annotation_clip=False,
+                      arrowprops=dict(arrowstyle="-", color=color, alpha=0.72, lw=0.65, shrinkB=2),
+                      bbox=dict(facecolor="#14232e", edgecolor="none", alpha=0.88, pad=1))
+
+
 def plot_example(stem, results):
     figure, axes = plt.subplots(len(results), 2, figsize=(7.6, 3.10 * len(results) + 0.5),
                                 layout="constrained", squeeze=False)
@@ -289,8 +315,8 @@ def plot_example(stem, results):
             raise ValueError(f"Changed query or ground truth across weights for {stem}")
         image_panel(axis_a, left, size, f"{step:,} updates · Source")
         image_panel(axis_b, right, size, f'Target · Mean {row["mean_error_px"]:.1f} px (n={len(row["source"])})')
-        for index, (src, truth, pred, error, color) in enumerate(zip(
-                row["source"], row["truth"], row["prediction"], row["error_px"], POINT_COLORS), 1):
+        for index, (src, truth, pred, color) in enumerate(zip(
+                row["source"], row["truth"], row["prediction"], POINT_COLORS), 1):
             axis_a.plot(*src, marker="o", markeredgecolor=color, markerfacecolor="none", markersize=6, mew=1.3)
             axis_a.annotate(str(index), src, xytext=(5, 5), textcoords="offset points", color=color, fontsize=8,
                             bbox=dict(facecolor="#14232e", edgecolor="none", alpha=0.85, pad=1))
@@ -298,11 +324,7 @@ def plot_example(stem, results):
                             arrowprops=dict(arrowstyle="-|>", color=color, linewidth=1.25, shrinkA=0, shrinkB=0))
             axis_b.plot(*pred, marker=".", color=color, markersize=3)
             axis_b.plot(*truth, marker="x", color=color, markersize=7, mew=1.2)
-            offset = (5 if pred[0] < size[0] / 2 else -5, 6 if pred[1] > size[1] / 2 else -6)
-            axis_b.annotate(f"{index} · {error:.1f} px", pred, xytext=offset, textcoords="offset points",
-                            ha="left" if offset[0] > 0 else "right", va="bottom" if offset[1] > 0 else "top",
-                            fontsize=7.5, color=color, annotation_clip=False,
-                            bbox=dict(facecolor="#14232e", edgecolor="none", alpha=0.85, pad=1))
+        label_errors(axis_b, row["prediction"], row["error_px"], size)
     figure_save(figure, stem + ".jpg", dpi=140)
 
 

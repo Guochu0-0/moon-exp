@@ -1,4 +1,4 @@
-"""Verify the joint CMRW run and archive its checkpoint and convergence readings."""
+"""Verify the joint CMRW run and archive its readings in the loftr environment."""
 
 import csv
 import json
@@ -18,7 +18,8 @@ REPO = RUN.parents[1]
 sys.path.insert(0, str(REPO))
 
 from moonlib.data_version import sha256
-from workbench import launch, tb
+from workbench import launch
+from cmrw_followup_figures import scalars
 
 METHOD = "cmrw_joint"
 DEST = RUN / "extra" / "cmrw-338"
@@ -76,15 +77,15 @@ def verify():
 
 def training_curves():
     directory = RUN / "tb" / METHOD / "scalars"
-    series = tb.read_dir(directory)
     steps = list(range(1, 14001))
     keys = (*LOSS_TITLES, "loss", "smooth", "smooth_weight", "overflow_retries", "update_seconds")
+    series, _ = scalars(directory, keys)
     columns = {}
     for key in keys:
-        readings = series[f"train/{key}"]
-        if readings["step"] != steps or not all(math.isfinite(x) for x in readings["value"]):
+        readings = series[key]
+        if sorted(readings) != steps or not all(math.isfinite(x) for x in readings.values()):
             raise ValueError(f"Invalid or incomplete TensorBoard readings for {key}")
-        columns[key] = readings["value"]
+        columns[key] = [readings[step] for step in steps]
     if any(columns["smooth"]) or any(columns["smooth_weight"]):
         raise ValueError("Smoothing was enabled")
     for a, b, c, d, total in zip(*(columns[key] for key in (*LOSS_TITLES, "loss"))):

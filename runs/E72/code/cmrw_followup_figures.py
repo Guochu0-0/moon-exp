@@ -143,7 +143,7 @@ def message(buf, offset, field):
     return buf[start:start + length]
 
 
-def scalar_events(path):
+def scalar_events(path, tags):
     """Read the simple_value event layout emitted by workbench.tbwriter."""
     with path.open("rb") as stream:
         while header := stream.read(12):
@@ -162,18 +162,19 @@ def scalar_events(path):
             tag = message(value, 0, 10).decode()
             if value[-5] != 21:
                 raise ValueError("Expected simple_value")
-            if tag.startswith("train/") and tag[6:] in LOSS_TAGS:
+            if tag.startswith("train/") and tag[6:] in tags:
                 yield tag[6:], step, struct.unpack_from("<f", value, len(value) - 4)[0]
 
 
-def scalars():
-    directory = ORIGINAL / "tb" / "cmrw" / "scalars"
+def scalars(directory=None, tags=LOSS_TAGS):
+    if directory is None:
+        directory = ORIGINAL / "tb" / "cmrw" / "scalars"
     files = sorted(directory.glob("events.out.tfevents.*"),
                    key=lambda path: (int(path.name.split(".")[3]), path.name))
     series = defaultdict(dict)
     for path in files:
         segment = defaultdict(dict)
-        for tag, step, value in scalar_events(path):
+        for tag, step, value in scalar_events(path, tags):
             segment[tag][step] = value
         # Match workbench.tb.read_dir: a resumed segment replaces the
         # overlapping tail for each of its scalar tags.

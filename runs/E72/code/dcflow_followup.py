@@ -50,7 +50,7 @@ def weights_path(state, inference):
 
 def translator(checkpoint, cfg, *, training=False):
     translate = Translator(cfg["method"]["width"]).cuda().train(training)
-    saved = torch.load(checkpoint, map_location="cpu", mmap=True)
+    saved = torch.load(str(checkpoint), map_location="cpu", mmap=True)
     translate.load_state_dict(saved["translator"], strict=True)
     return translate
 

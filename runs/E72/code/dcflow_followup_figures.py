@@ -49,9 +49,9 @@ def inventory(inference, validation):
     start_digest = sha256(start_path)
     if start_digest != validation["initial_weights_sha256"]:
         raise ValueError("Published initialization hash changed")
-    published = torch.load(start_path, map_location="cpu", mmap=True)["model"]
+    published = torch.load(str(start_path), map_location="cpu", mmap=True)["model"]
     resume_path = ORIGINAL / "ckpt" / "dcflow" / "resume.pt"
-    resume = torch.load(resume_path, map_location="cpu", mmap=True)
+    resume = torch.load(str(resume_path), map_location="cpu", mmap=True)
     if resume["signature"]["initial_weights_sha256"] != start_digest:
         raise ValueError("Resume archive has a different initialization")
     rows = []
@@ -59,7 +59,7 @@ def inventory(inference, validation):
         path = weights_path(str(step), inference)
         row = dict(step=step, file=str(path), present=path.is_file())
         if row["present"]:
-            state = torch.load(path, map_location="cpu", mmap=True)
+            state = torch.load(str(path), map_location="cpu", mmap=True)
             for key, reference in (("model", published), ("translator", resume["weights"]["translator"])):
                 tensors = state[key]
                 if tensors.keys() != reference.keys() or any(

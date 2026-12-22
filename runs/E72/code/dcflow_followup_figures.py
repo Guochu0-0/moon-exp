@@ -285,6 +285,7 @@ def plot_test():
                                for r, reference in zip(record["pairs"], archive["pairs"])
                                if r["error_px"] is not None and reference["error_px"] is not None])
             entry["original"]["median_abs_pair_error_delta_px"] = float(np.median(np.abs(errors[:, 0] - errors[:, 1])))
+            entry["original"]["pairs_finite_in_both"] = len(errors)
         summary.append(entry)
         for source, cohort in (("archive" if state == "anymatch" else "repeat", record),
                                ("original", record.get("original"))):
@@ -312,14 +313,20 @@ def plot_test():
             axis.set_yscale("log")
         for key, color in zip(columns, COLOR):
             label = f"{key.split('@')[1]} px" if "@" in key else None
-            axis.plot(steps, [by_state[str(s)]["summary"][key] for s in steps], color=color, marker="o", ms=4, label=label)
+            values = [by_state[str(s)]["summary"][key] for s in steps]
+            axis.plot(steps, values, color=color, marker="o", ms=4, label=label)
+            if key == "median":
+                for step, value in zip(steps, values):
+                    if value is None:
+                        axis.text(step, 0.96, "∞", transform=axis.get_xaxis_transform(), color=color,
+                                  horizontalalignment="center", verticalalignment="top", fontsize=13)
             axis.axhline(control["summary"][key], color=color, linestyle="--", lw=0.9, alpha=0.66)
         if len(columns) > 1:
             axis.legend(frameon=False, ncols=3)
     axis = axes.flat[-1]
     axis.axis("off")
     table = []
-    for step in (8000, 10000, 10001, 14000):
+    for step in STEPS:
         if str(step) in by_state:
             metrics = by_state[str(step)]["summary"]
             median = metrics["median"]

@@ -5,6 +5,7 @@ import ast
 import csv
 import math
 import re
+import struct
 from collections import defaultdict
 
 import matplotlib
@@ -16,6 +17,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
 from cmrw_followup import ORIGINAL, read, save
+from cmrw_followup_figures import message, varint
 from dcflow_followup import DEST, SCRATCH, STATES, STEPS, begin, weights_path
 from moonlib.data_version import sha256
 from train import RUN
@@ -95,24 +97,43 @@ def same(left, right):
     return math.isclose(left, right, rel_tol=1e-6, abs_tol=1e-8)
 
 
+def train_scalars(path):
+    """Read the scalar-only TFRecord layout emitted by workbench.tbwriter."""
+    with path.open("rb") as stream:
+        while header := stream.read(12):
+            if len(header) != 12:
+                raise ValueError(f"Truncated event header in {path.name}")
+            length = struct.unpack_from("<Q", header)[0]
+            record = stream.read(length + 4)
+            if len(record) != length + 4:
+                raise ValueError(f"Truncated event payload in {path.name}")
+            body = record[:-4]
+            if body[0] != 9 or body[9] != 16:
+                raise ValueError(f"Unexpected event layout in {path.name}")
+            step, offset = varint(body, 10)
+            if body[offset] == 26:
+                continue
+            value = message(message(body, offset, 42), 0, 10)
+            tag = message(value, 0, 10).decode()
+            if value[-5] != 21:
+                raise ValueError(f"Expected scalar simple_value for {tag}")
+            if tag.startswith("train/") and tag[6:] in LOSSES:
+                yield tag[6:], step, struct.unpack_from("<f", value, len(value) - 4)[0]
+
+
 def training_rows(settings):
     log_root = ORIGINAL / "ckpt" / "dcflow"
     tb_root = ORIGINAL / "tb" / "dcflow" / "scalars"
     expected = {tag: range(BOUNDARY + 1 if tag == "consistency" else 1, END + 1) for tag in LOSSES}
     tb_values, tb_segments = defaultdict(dict), []
     for path in tb.event_files(tb_root):
-        spans = {}
-        for tagged, points in tb.read_file(path).items():
-            key = tagged.removeprefix("train/")
-            if not tagged.startswith("train/") or key not in LOSSES:
-                continue
-            values = dict(points)
-            spans[key] = bounds(values)
-            for step, value in values.items():
-                if step in tb_values[key] and not same(tb_values[key][step], value):
-                    raise ValueError(f"Conflicting original TensorBoard values for {key} at {step}")
-            tb_values[key].update(values)
-        tb_segments.append(dict(file=path.name, **spans))
+        local = defaultdict(set)
+        for key, step, value in train_scalars(path):
+            if step in tb_values[key] and not same(tb_values[key][step], value):
+                raise ValueError(f"Conflicting original TensorBoard values for {key} at {step}")
+            tb_values[key][step] = value
+            local[key].add(step)
+        tb_segments.append(dict(file=path.name, **{key: bounds(steps) for key, steps in local.items()}))
 
     pattern = re.compile(r"train (\d+)/(\d+) stage=(\d+) (\{.*\})")
     stdout, stdout_segments = {}, []

@@ -11,8 +11,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-import dcflow
 from cmrw_followup import examples, images, read, require_gpu, save
+import dcflow
 from dcflow_followup import DEST, STEPS, WEIGHTS, begin, context, translator, weights_path
 from geometry import grid, inside, project, sample, synthetic_affine, warp
 from moonlib.data_version import manifest_sha256, sha256

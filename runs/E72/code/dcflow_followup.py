@@ -33,9 +33,9 @@ def context():
     cfg, inference = old["args"], old["config"]
     root = required_root("v2")
     data, ds = Data(root), Dataset(root)
-    pairs = data.pairs("test")
+    pairs = [json.loads(line)["pair"] for line in (TERMINAL / "test.jsonl").read_text(encoding="utf-8").splitlines()]
     manifest = manifest_sha256(pairs)
-    if len(pairs) != 1605 or pairs != ds.labelled("test") or manifest != old["manifest_sha256"]:
+    if len(pairs) != 1605 or len(set(pairs)) != len(pairs) or manifest != old["manifest_sha256"]:
         raise ValueError("Test manifest disagrees with original E72")
     if cfg["run"]["seed"] != 0 or cfg["run"]["ransac_px"] != protocol.RANSAC_PX:
         raise ValueError("Wrong seed or RANSAC setting")

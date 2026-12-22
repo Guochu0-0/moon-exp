@@ -1,6 +1,7 @@
 """Measure the original seed-0 DCFlow checkpoints on the E72 Test manifest."""
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -83,7 +84,7 @@ def measure(state, checkpoint, cfg, inference, data, ds, pairs):
     require_gpu()
     torch.set_num_threads(2)
     adapter = RomatchAdapter(REPO / inference["repo"], str(checkpoint), device="cuda", **inference["params"])
-    translate = None if state == "anymatch" else translator(checkpoint, cfg)
+    translate = translator(checkpoint, cfg)
     rows = []
     for i, pair in enumerate(pairs, 1):
         if i % 25 == 1:
@@ -116,6 +117,32 @@ def archived(directory, pairs, ds, manifest):
                 summary=summarize(rows), pairs=rows)
 
 
+def baseline(pairs, ds, manifest, inference, digest):
+    compare = RUN / "extra" / "cmrw-335" / "test-readings.csv"
+    prior = read(RUN / "launch" / "cmrw_335_s0.json")[-1]
+    if (prior["status"] != "ok" or prior["manifest_sha256"] != manifest or prior["step"] != 0 or
+            prior["ransac_px"] != protocol.RANSAC_PX or prior["args"]["run"]["match_seed"] != 0 or
+            any(prior["config"][key] != inference[key] for key in ("repo", "weights", "params", "input"))):
+        raise ValueError("CMRW step-0 coverage was not measured under the E72 baseline protocol")
+    archive = archived(BASELINE, pairs, ds, manifest)
+    with compare.open(encoding="utf-8", newline="") as stream:
+        direct = [row for row in csv.DictReader(stream) if row["step"] == "0"]
+    if [row["pair"] for row in direct] != pairs:
+        raise ValueError("CMRW step-0 coverage uses a different Test manifest")
+    max_delta = 0.0
+    for row, check in zip(archive["pairs"], direct):
+        delta = abs(row["error_px"] - float(check["error_px"]))
+        if (any(row[key] != int(check[key]) for key in ("n_inliers", "n_matches")) or
+                row["fail"] != (check["fail"] or None) or delta > 0.001):
+            raise ValueError(f"Archived baseline and CMRW step 0 differ at {row['pair']}")
+        max_delta = max(max_delta, delta)
+        row["inlier_coverage"] = float(check["inlier_coverage"])
+    return {**archive, "summary": summarize(archive["pairs"]),
+            "coverage_source": compare.relative_to(REPO).as_posix(), "coverage_source_step": 0,
+            "coverage_source_weights_sha256": prior["weights_sha256"], "published_weights_sha256": digest,
+            "coverage_max_abs_error_delta_px": max_delta}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("state", choices=STATES)
@@ -128,15 +155,19 @@ def main():
     if state in expected and digest != expected[state]:
         raise ValueError(f"{checkpoint} disagrees with the original E72 weight hash")
     fields = dict(state=state, data=str(root), data_version="v2", split="test", manifest_sha256=manifest,
-                  ransac_px=protocol.RANSAC_PX, checkpoint=str(checkpoint), weights_sha256=digest,
-                  gpu_model=torch.cuda.get_device_name(0))
+                  ransac_px=protocol.RANSAC_PX, checkpoint=str(checkpoint), weights_sha256=digest)
     record = f"dcflow_341_test_{state}"
     inference = {**inference, "translation": None if state == "anymatch" else inference["translation"]}
+    if state != "anymatch":
+        fields["gpu_model"] = torch.cuda.get_device_name(0)
     begin(record, cfg, inference, **fields)
     try:
-        result = measure(state, checkpoint, cfg, inference, data, ds, pairs)
-        if state in expected:
-            result["original"] = archived(BASELINE if state == "anymatch" else TERMINAL, pairs, ds, manifest)
+        if state == "anymatch":
+            result = baseline(pairs, ds, manifest, inference, digest)
+        else:
+            result = measure(state, checkpoint, cfg, inference, data, ds, pairs)
+            if state == "14000":
+                result["original"] = archived(TERMINAL, pairs, ds, manifest)
         save(SCRATCH / state / "test.json", dict(**fields, **result))
     except BaseException as error:
         launch.end(RUN, record, "fail", error=f"{type(error).__name__}: {error}")

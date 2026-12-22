@@ -286,7 +286,8 @@ def plot_test():
                                if r["error_px"] is not None and reference["error_px"] is not None])
             entry["original"]["median_abs_pair_error_delta_px"] = float(np.median(np.abs(errors[:, 0] - errors[:, 1])))
         summary.append(entry)
-        for source, cohort in (("repeat", record), ("original", record.get("original"))):
+        for source, cohort in (("archive" if state == "anymatch" else "repeat", record),
+                               ("original", record.get("original"))):
             if cohort is None:
                 continue
             for row in cohort["pairs"]:
@@ -312,8 +313,7 @@ def plot_test():
         for key, color in zip(columns, COLOR):
             label = f"{key.split('@')[1]} px" if "@" in key else None
             axis.plot(steps, [by_state[str(s)]["summary"][key] for s in steps], color=color, marker="o", ms=4, label=label)
-            value = control["original"]["summary"][key]
-            axis.axhline(control["summary"][key] if value is None else value, color=color, linestyle="--", lw=0.9, alpha=0.66)
+            axis.axhline(control["summary"][key], color=color, linestyle="--", lw=0.9, alpha=0.66)
         if len(columns) > 1:
             axis.legend(frameon=False, ncols=3)
     axis = axes.flat[-1]

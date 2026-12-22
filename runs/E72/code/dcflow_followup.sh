@@ -19,7 +19,10 @@ for state in "$@"; do
     trap 'rmdir "$claim"' EXIT
     active=$(timeout 10 nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-compute-apps=pid --format=csv,noheader,nounits)
     [[ -z $active ]] || { echo "GPU $index ($CUDA_VISIBLE_DEVICES) is busy" >&2; exit 4; }
-    if [[ $state == views ]]; then
+    if [[ $state == replay ]]; then
+        entry=dcflow_followup_views.py
+        args=(--replay-only)
+    elif [[ $state == views ]]; then
         entry=dcflow_followup_views.py
         args=()
     else

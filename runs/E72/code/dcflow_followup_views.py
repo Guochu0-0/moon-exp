@@ -1,5 +1,6 @@
 """Visualize the DCFlow translator, direct RoMa output and actual training geometry."""
 
+import argparse
 import math
 from copy import deepcopy
 
@@ -130,7 +131,7 @@ def calc_examples(cfg, inference, data, ds, pairs, weights):
 
 def mark(axis, point, color, symbol, *, size=29):
     axis.scatter(*point, c=color, marker=symbol, s=size, linewidths=0.9,
-                 edgecolors="black" if symbol != "x" else None, zorder=5)
+                 edgecolors=None if symbol in ("x", "+") else "black", zorder=5)
 
 
 def render_examples(records):
@@ -196,12 +197,12 @@ def render_replay(pair, views, coords, valid, norm, matrix):
     mark(axes[1, 1], q, SUPERVISION, "o", size=95)
     mark(axes[1, 2], output, PREDICTED, "x", size=125)
     mark(axes[1, 2], target, SUPERVISION, "+", size=125)
-    axes[1, 2].annotate(f"  residual {norm:.2f} px", (output + target) / 2, color="#fff8db", fontsize=9,
-                        xytext=(12, 12), textcoords="offset points", bbox=dict(facecolor="#24262b", alpha=0.82))
+    axes[1, 2].text(0.04, 0.93, f"Residual: {norm:.2f} px", transform=axes[1, 2].transAxes, color="#fff8db",
+                    fontsize=9, bbox=dict(facecolor="#24262b", alpha=0.82))
     axes[1, 2].plot(*np.stack((output, target)).T, color="#fff8db", linewidth=1.7)
     mark(axes[2, 2], q, SUPERVISION, "o", size=95)
-    for ax, pt, label in ((axes[1, 1], q, "q"), (axes[0, 1], p, "p = T⁻¹(q)"),
-                          (axes[0, 2], match, "m = f(p)"), (axes[1, 2], target, "T(m)")):
+    for ax, pt, label in ((axes[1, 1], q, "1. q"), (axes[0, 1], p, "2. p = T⁻¹(q)"),
+                          (axes[0, 2], match, "3. m = f(p)"), (axes[1, 2], target, "4. T(m)")):
         ax.annotate(label, pt, xytext=(-4, 12), textcoords="offset points", fontsize=10, color=SUPERVISION,
                     bbox=dict(facecolor="#171d24", edgecolor="none", alpha=0.85))
     axes[1, 2].legend(handles=[Line2D([], [], color=PREDICTED, marker="x", linestyle="", label="New prediction"),
@@ -307,6 +308,9 @@ def replay(cfg, root, checkpoint, digest):
 
 @torch.no_grad()
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--replay-only", action="store_true")
+    replay_only = parser.parse_args().replay_only
     _, cfg, inference, root, data, ds, pairs, manifest = context()
     weights = {step: weights_path(str(step), inference) for step in STEPS}
     weights = {step: path for step, path in weights.items() if path.is_file()}
@@ -315,12 +319,13 @@ def main():
     torch.empty(1, device="cuda")
     require_gpu()
     DEST.mkdir(parents=True, exist_ok=True)
-    record = "dcflow_341_views"
+    record = "dcflow_341_replay" if replay_only else "dcflow_341_views"
     begin(record, cfg, inference, data=str(root), manifest_sha256=manifest,
           weights={step: str(path) for step, path in weights.items()}, gpu_model=torch.cuda.get_device_name(0))
     try:
         pair = replay(cfg, root, weights[10000], sha256(weights[10000]))
-        render_examples(calc_examples(cfg, inference, data, ds, pairs, weights))
+        if not replay_only:
+            render_examples(calc_examples(cfg, inference, data, ds, pairs, weights))
     except BaseException as error:
         launch.end(RUN, record, "fail", error=f"{type(error).__name__}: {error}")
         raise

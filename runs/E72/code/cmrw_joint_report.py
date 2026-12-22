@@ -17,8 +17,9 @@ RUN = Path(__file__).resolve().parents[1]
 REPO = RUN.parents[1]
 sys.path.insert(0, str(REPO))
 
-from moonlib.data_version import sha256
+from moonlib.data_version import INLIER_SELECTION, sha256
 from workbench import launch
+from workbench.records import Run
 from cmrw_followup_figures import scalars
 
 METHOD = "cmrw_joint"
@@ -68,11 +69,15 @@ def verify():
     ]
     if len({item["sha256"] for item in archive}) != len(archive):
         raise ValueError("Some training checkpoints have identical contents")
-    for split in ("val", "test"):
-        meta = read(RUN / "preds" / METHOD / f"{split}.meta.json")
-        if meta["step"] != 14000 or meta["weights_sha256"] != archive[-1]["sha256"]:
-            raise ValueError(f"{split} predictions do not match the terminal checkpoint")
-    return history, archive
+    run = Run(RUN.name, RUN, {"data_version": "v2"}, [METHOD])
+    peak = run.checkpoint_selection(METHOD)
+    step = max(history[1:], key=lambda row: row["inlier_rate"])["step"]
+    weight = next(item for item in archive if item["step"] == step)
+    if (peak is None or peak["metric"] != INLIER_SELECTION or peak["step"] != step
+            or peak["weights_sha256"] != weight["sha256"]
+            or peak["val_manifest_sha256"] != record["val_manifest_sha256"]):
+        raise ValueError("Val and Test predictions do not match the trained checkpoint selected by Val")
+    return history, archive, step
 
 
 def training_curves():
@@ -109,7 +114,7 @@ def training_curves():
     plt.close(fig)
 
 
-def validation_curves(history):
+def validation_curves(history, selected_step):
     steps = [row["step"] for row in history]
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), layout="constrained")
     fig.suptitle("CMRW joint training · fixed Moon-v2 Val (980 pairs)")
@@ -122,6 +127,10 @@ def validation_curves(history):
         axis.plot(steps, [row[key] for row in history], marker=".", color="#147d88")
         axis.yaxis.set_major_formatter(PercentFormatter(1))
         axis.set_title(title)
+    selected = next(row for row in history if row["step"] == selected_step)
+    axes[1].scatter([selected_step], [selected["inlier_rate"]], zorder=3, color="#ac583c",
+                    label=f"Selected checkpoint ({selected_step:,})")
+    axes[1].legend(frameon=False)
     for axis in axes:
         axis.set_xlabel("Optimizer updates")
         axis.grid(axis="y", alpha=0.24)
@@ -134,10 +143,10 @@ def main():
     record = f"{METHOD}_report"
     launch.begin(RUN, record, [sys.executable, entry], entry=entry)
     try:
-        history, archive = verify()
+        history, archive, selected_step = verify()
         DEST.mkdir(parents=True, exist_ok=True)
         training_curves()
-        validation_curves(history)
+        validation_curves(history, selected_step)
         dump(DEST / "checkpoints.json", archive)
     except BaseException as error:
         launch.end(RUN, record, "fail", error=f"{type(error).__name__}: {error}")

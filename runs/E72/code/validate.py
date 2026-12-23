@@ -72,7 +72,8 @@ def real_affine(adapter, translate, optical, sar, cfg):
 
 
 @torch.no_grad()
-def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage, provenance, exclusive_gpu):
+def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage, provenance, exclusive_gpu, *,
+             objective=None):
     real = stage >= 2
     data = Data(root)
     optical_map = inputs.get("optical", model.input["optical"])
@@ -89,7 +90,7 @@ def evaluate(method, run, model, translate, perceptual, root, pairs, cfg, stage,
                 opt = optical_map(data.optical("val", pair)).astype(np.float32)
                 sar = sar_map(data.sar("val", pair)).astype(np.float32)
                 a, b = image_tensor(opt, model), image_tensor(sar, model)
-                if method == "cmrw":
+                if (objective or method) == "cmrw":
                     errors = cmrw.validation(model.forward, a, b, rng, cfg["method"])
                 else:
                     errors = dcflow.validation(model.forward, translate, perceptual, a, b, rng, cfg["method"])

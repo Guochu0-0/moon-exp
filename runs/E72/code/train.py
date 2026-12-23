@@ -37,6 +37,9 @@ from schedule import transition_reason
 from workbench import launch
 from workbench.tbwriter import ScalarWriter
 
+JOINT_METHOD = "cmrw_joint"
+METHODS = ("cmrw", "dcflow", JOINT_METHOD)
+
 
 def atomic_save(value, path):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +69,7 @@ def settings(method, smoke):
     cfg["model"] = {**PARAMS, **cfg["model"]}
     cfg["optim"]["lr"] = cfg["optim"]["matcher_lr"]
     if smoke:
-        cfg["run"].update(steps=3 if method == "cmrw" else 2, save_every=1, validate_every=1,
+        cfg["run"].update(steps=2 if method in ("dcflow", JOINT_METHOD) else 3, save_every=1, validate_every=1,
                           workers=0, segment_seconds=3600)
         cfg["method"].update(stage1_max=1, stage2_max=2, smooth_ramp_steps=1)
     return path, cfg
@@ -213,6 +216,8 @@ def update(method, model, translate, perceptual, optimizer, scaler, batch, cfg, 
 
 def run_experiment(method, smoke, record, cfg, data_root, weights_root, started):
     primary = distributed.rank() == 0
+    joint = method == JOINT_METHOD
+    objective = "cmrw" if joint else method
     torch.empty(1, device="cuda")
     if distributed.world() > 1:
         dist.barrier()
@@ -248,7 +253,8 @@ def run_experiment(method, smoke, record, cfg, data_root, weights_root, started)
     ckpt = RUN / "ckpt" / record
     curve = ckpt / "validation.json" if smoke else RUN / "extra" / "data" / f"{method}-validation.json"
     resume = ckpt / "resume.pt"
-    state = {"step": 0, "stage": 1, "stage_start": 0, "history": [], "switches": [], "overflow_retries": 0}
+    state = {"step": 0, "stage": 2 if joint else 1, "stage_start": 0, "history": [],
+             "switches": [], "overflow_retries": 0}
     weights_changed = False
 
     def weights():
@@ -289,6 +295,9 @@ def run_experiment(method, smoke, record, cfg, data_root, weights_root, started)
             keep = terminal or switching or step % control["save_every"] == 0
             retained = ckpt / f"ckpt_{step}.pt"
             path = retained if smoke or terminal or switching or step in control["retain_steps"] else ckpt / "rolling.pt"
+            if joint:
+                keep = step > 0 and keep
+                path = retained
             if primary and keep and (weights_changed or not path.exists()):
                 payload = weights()
                 atomic_save(payload, path)
@@ -305,14 +314,15 @@ def run_experiment(method, smoke, record, cfg, data_root, weights_root, started)
                                   "config_sha256": cfg_hash(cfg)}
                 try:
                     validation = validate.evaluate(method, RUN, model, translate, perceptual, data_root, val, cfg,
-                                                   stage, provenance, exclusive_gpu)
+                                                   stage, provenance, exclusive_gpu, objective=objective)
                 except validate.GPUContended:
                     print("GPU gained another compute process during Val; replaying Val after resuming", flush=True)
                     validation = None
                 if validation is not None:
                     writer.add_dict(validation, step, prefix="val/")
                     state["history"].append({"step": step, "stage": stage, "pairs": len(val), **validation})
-                    reason = None if terminal else transition_reason(method, stage, state["stage_start"], state["history"], cfg["method"])
+                    reason = None if terminal or joint else transition_reason(
+                        method, stage, state["stage_start"], state["history"], cfg["method"])
                     if reason:
                         retain_checkpoint(path, retained)
                         state["switches"].append({"after_step": step, "from": stage, "to": stage + 1, "reason": reason})
@@ -336,7 +346,7 @@ def run_experiment(method, smoke, record, cfg, data_root, weights_root, started)
                 return state, False
 
             tick = time.monotonic()
-            values = update(method, model, translate, perceptual, optimizer, scaler, next(stream), cfg,
+            values = update(objective, model, translate, perceptual, optimizer, scaler, next(stream), cfg,
                             next_step, state["stage"], state["stage_start"], smoke)
             if primary:
                 values["update_seconds"] = time.monotonic() - tick
@@ -372,19 +382,21 @@ def normalized_signature(signature):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("method", choices=("cmrw", "dcflow"))
+    parser.add_argument("method", choices=METHODS)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--ranks", type=int, choices=(1, 2, 4), default=1)
     parser.add_argument("--workers", type=int, choices=(0, 1, 2))
     parser.add_argument("--data")
     parser.add_argument("--weights", default=os.environ.get("MOON_WEIGHTS", "/remote-home/xufang/YGC/weights"))
     args = parser.parse_args()
+    if args.method == JOINT_METHOD and args.ranks != 4:
+        parser.error(f"{JOINT_METHOD} requires four ranks")
     root = required_root("v2", args.data)
     path, cfg = settings(args.method, args.smoke)
     if args.workers is not None:
         cfg["run"]["workers"] = args.workers
     if args.ranks > 1:
-        if args.method != "cmrw":
+        if args.method == "dcflow":
             parser.error("Multi-GPU is enabled for CMRW; DCFlow retains its translator batch statistics")
         cfg["run"]["workers"] = 0
     record = f"{args.method}_smoke_r{args.ranks}" if args.smoke else args.method

@@ -4,11 +4,16 @@ set -euo pipefail
 gpu=${1:?GPU index required}
 method=${2:?Method required}
 mode=${3:-train}
-[[ $gpu =~ ^[0-9]+(,[0-9]+)*$ && $method =~ ^(cmrw|dcflow)$ && $mode =~ ^(train|smoke|test)$ ]]
+[[ $gpu =~ ^[0-9]+(,[0-9]+)*$ && $method =~ ^(cmrw|cmrw_joint|dcflow)$ && $mode =~ ^(train|smoke|test)$ ]]
 IFS=, read -r -a indices <<< "$gpu"
 ranks=${#indices[@]}
-[[ $ranks == 1 || ( $method == cmrw && ( $ranks == 2 || $ranks == 4 ) ) ]]
-[[ $mode != test || $ranks == 1 ]]
+if [[ $mode == test ]]; then
+    [[ $ranks == 1 ]]
+elif [[ $method == cmrw_joint ]]; then
+    [[ $ranks == 4 ]]
+else
+    [[ $ranks == 1 || ( $method == cmrw && ( $ranks == 2 || $ranks == 4 ) ) ]]
+fi
 
 cd -- "$(dirname -- "$0")/../../.."
 run=runs/E72

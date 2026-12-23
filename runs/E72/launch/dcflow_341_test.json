@@ -1,0 +1,110 @@
+[
+ {
+  "start": "2026-12-22 21:00:14 +0800",
+  "end": "2026-12-22 21:00:16 +0800",
+  "status": "ok",
+  "commit": "059859058c4e8a45ae2302e397b21d10c171d44e",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/moon-341",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/dcflow_followup_figures.py",
+   "test"
+  ],
+  "entry": "runs/E72/code/dcflow_followup_figures.py",
+  "config_file": "runs/E72/configs/dcflow.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 250,
+    "retain_steps": [
+     0,
+     8000
+    ],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 2e-05,
+    "translator_lr": 0.0004,
+    "lr": 2e-05
+   },
+   "method": {
+    "width": 16,
+    "vgg_layers": [
+     3,
+     8,
+     15,
+     22
+    ],
+    "rotation_deg": 3.0,
+    "scale": 0.05,
+    "shift_px": 24.0,
+    "trim_fraction": 0.2,
+    "sequence_decay": 0.8,
+    "perceptual_weight": 2.0,
+    "consistency_weight": 0.05,
+    "stage1_min": 7000,
+    "stage1_nominal": 8000,
+    "stage1_max": 10000,
+    "plateau_relative": 0.02
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": "optical_to_sar_unet"
+  },
+  "complete": true
+ }
+]

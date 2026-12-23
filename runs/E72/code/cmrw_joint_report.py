@@ -94,7 +94,11 @@ def training_curves():
     if any(columns["smooth"]) or any(columns["smooth_weight"]):
         raise ValueError("Smoothing was enabled")
     for a, b, c, d, total in zip(*(columns[key] for key in (*LOSS_TITLES, "loss"))):
-        if not math.isclose(a + b + 0.5 * (c + d), total, abs_tol=1e-5):
+        expected = a + b + 0.5 * (c + d)
+        # Each of the four losses and their total is rounded independently to
+        # five decimals before the TensorBoard writer stores it as float32.
+        rounding_bound = 2e-5 + 2**-23 * max(abs(expected), abs(total))
+        if abs(expected - total) > rounding_bound:
             raise ValueError("Logged total loss differs from the four weighted cycle losses")
 
     with (DEST / "training-losses.csv").open("w", encoding="utf-8", newline="") as stream:

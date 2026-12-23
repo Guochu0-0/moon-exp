@@ -1,0 +1,15 @@
+{
+  "commit": "5448ced0ac49121f46bd34f4a607cad78da88e64",
+  "dirty": false,
+  "host": "7b3282290ade",
+  "written": "2026-12-22 14:13:03 +0000",
+  "data_version": "v2",
+  "step": 14000,
+  "split": "val",
+  "ransac_px": 3.0,
+  "manifest_sha256": "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c",
+  "weights_sha256": "977570f05c747b570a92ff8baed515105bf70e23adde5ce539b91bd1788e593b",
+  "config_sha256": "51499785866a87aa67e980e2572e38fc2266130f4445505a32fd32e528d02eb1",
+  "prediction_sha256": "cf6fa95b5a1d65fb07dad4e919d6fcc60b470f5a8cca34ef45f8aec09cc3c2ed",
+  "matches_sha256": "7b68489809fc6f5d1ab05027ce91891dc2b83ec7cde823c06f57b8884401b531"
+}

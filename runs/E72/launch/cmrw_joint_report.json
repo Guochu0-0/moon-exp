@@ -1,0 +1,38 @@
+[
+ {
+  "start": "2026-12-22 14:41:16 +0000",
+  "end": "2026-12-22 14:41:40 +0000",
+  "status": "fail",
+  "commit": "5448ced0ac49121f46bd34f4a607cad78da88e64",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/cmrw_joint_report.py"
+  ],
+  "entry": "runs/E72/code/cmrw_joint_report.py",
+  "error": "ValueError: Logged total loss differs from the four weighted cycle losses"
+ },
+ {
+  "start": "2026-12-23 10:20:18 +0000",
+  "end": "2026-12-23 10:20:40 +0000",
+  "status": "ok",
+  "commit": "c97ca17408ebca461b4642afac4eaefc15139309",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": null,
+  "cuda_device_order": null,
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/cmrw_joint_report.py"
+  ],
+  "entry": "runs/E72/code/cmrw_joint_report.py",
+  "checkpoints": 14
+ }
+]

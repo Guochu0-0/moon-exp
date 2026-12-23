@@ -1,0 +1,1006 @@
+[
+ {
+  "start": "2026-12-21 08:25:41 +0000",
+  "end": "2026-12-21 11:55:51 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 1609,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9297635840
+ },
+ {
+  "start": "2026-12-21 12:01:57 +0000",
+  "end": "2026-12-21 15:32:06 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 3272,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-21 15:37:46 +0000",
+  "end": "2026-12-21 19:22:23 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 5000,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-21 19:28:41 +0000",
+  "end": "2026-12-21 22:58:54 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 6820,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-21 23:05:02 +0000",
+  "end": "2026-12-22 02:35:14 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 8433,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-22 02:41:24 +0000",
+  "end": "2026-12-22 06:11:33 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 10054,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-22 06:17:41 +0000",
+  "end": "2026-12-22 08:51:16 +0000",
+  "status": "ok",
+  "commit": "7d904ab9a6458a36f6b59621ce9d0f1a4f8e32f9",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4",
+   "--workers",
+   "0"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "gloo",
+  "step": 11340,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9305125888
+ },
+ {
+  "start": "2026-12-22 09:05:59 +0000",
+  "end": "2026-12-22 09:17:43 +0000",
+  "status": "ok",
+  "commit": "5448ced0ac49121f46bd34f4a607cad78da88e64",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "nccl",
+  "step": 11470,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9304107520
+ },
+ {
+  "start": "2026-12-22 09:23:28 +0000",
+  "end": "2026-12-22 11:15:56 +0000",
+  "status": "ok",
+  "commit": "5448ced0ac49121f46bd34f4a607cad78da88e64",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "nccl",
+  "step": 12520,
+  "stage": 2,
+  "complete": false,
+  "peak_cuda_bytes": 9304107520
+ },
+ {
+  "start": "2026-12-22 11:21:43 +0000",
+  "end": "2026-12-22 14:13:13 +0000",
+  "status": "ok",
+  "commit": "5448ced0ac49121f46bd34f4a607cad78da88e64",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "7b3282290ade",
+  "cwd": "/remote-home/xufang/YGC/wt/cmrw-338",
+  "cuda_visible_devices": "GPU-55c50b18-1263-0198-f67c-8c49c21d4749,GPU-1e813108-e376-140d-c1b9-f52dfa9435bf,GPU-fdca2354-439f-dd9a-7669-a584770ebb3b,GPU-532bbb32-e505-bc21-b95a-16486d582988",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "/opt/envs/loftr/bin/python",
+   "runs/E72/code/train.py",
+   "cmrw_joint",
+   "--ranks",
+   "4"
+  ],
+  "entry": "runs/E72/code/train.py",
+  "config_file": "runs/E72/configs/cmrw_joint.toml",
+  "args": {
+   "model": {
+    "config": "configs/baselines/anymatch_roma__minmax.json",
+    "bn_mode": "eval",
+    "init": "",
+    "train_vgg": true,
+    "train_decoder": true,
+    "vgg_lr": 0.47,
+    "refine_lr": 0.47,
+    "vgg_dropout": 0.0,
+    "train_res": "560",
+    "lora_r": 0,
+    "lora_alpha": 16.0,
+    "lora_lr": 0.0001,
+    "lora_targets": "qkv",
+    "lora_dropout": 0.0,
+    "drop_path": 0.0,
+    "dino_unfreeze": 0,
+    "dino_ckpt": false,
+    "unc_head": false,
+    "sdpa": false,
+    "name": "roma"
+   },
+   "run": {
+    "seed": 0,
+    "val_seed": 72,
+    "match_seed": 0,
+    "steps": 14000,
+    "effective_batch": 4,
+    "save_every": 1000,
+    "retain_steps": [],
+    "validate_every": 1000,
+    "train_count": 6909,
+    "val_count": 980,
+    "workers": 0,
+    "ransac_px": 3.0,
+    "segment_seconds": 12600
+   },
+   "optim": {
+    "decay_steps": 24000,
+    "weight_decay": 0.01,
+    "scaler_start": 256.0,
+    "max_overflows": 8,
+    "warmup": 125,
+    "matcher_lr": 1e-05,
+    "lr": 1e-05
+   },
+   "method": {
+    "node_side": 32,
+    "intra_weight": 1.0,
+    "cross_weight": 0.5
+   }
+  },
+  "config": {
+   "method": "anymatch_roma__minmax",
+   "adapter": "romatch",
+   "repo": "third_party/AnyMatch/third_party/RoMa_AnyMatch",
+   "weights": "anymatch/RoMa_AnyMatch.pth",
+   "params": {
+    "long_side": 640,
+    "weights_key": "model"
+   },
+   "input": {
+    "optical": "div255",
+    "sar": "minmax"
+   },
+   "seed": 0,
+   "translation": null,
+   "affine_ransac_px": 3.0
+  },
+  "data": "/remote-home/xufang/YGC/dataset/Moon-v2",
+  "weights_root": "/remote-home/xufang/YGC/weights",
+  "ranks": 4,
+  "backend": "nccl",
+  "step": 14000,
+  "stage": 2,
+  "complete": true,
+  "peak_cuda_bytes": 9304107520
+ }
+]

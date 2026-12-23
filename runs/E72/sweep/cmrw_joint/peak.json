@@ -1,0 +1,268 @@
+{
+  "data_version": "v2",
+  "metric": "val_inlier_mean",
+  "step": 14000,
+  "val": {
+    "n": 980,
+    "inlier_mean": 0.20956336734693878,
+    "inlier_median": 0.21295,
+    "fit_failures": 0,
+    "zero_matches": 0,
+    "execution_errors": 0
+  },
+  "candidates": [
+    {
+      "step": 1000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.10666806122448984
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 2000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.12403755102040805
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 3000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.13306663265306104
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 4000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.1528772448979592
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 5000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.1611502040816328
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 6000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.166087142857143
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 7000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.18348918367346956
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 8000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.18546102040816342
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 9000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.18402459183673459
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 10000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.19643959183673468
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 11000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.19948571428571424
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 12000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.20859377551020375
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 13000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.204265612244898
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    },
+    {
+      "step": 14000,
+      "summary": {
+        "n": 980,
+        "inlier_mean": 0.20956336734693878
+      },
+      "coverage": {
+        "n_pairs": 980,
+        "n_labelled": 0,
+        "n_pred": 980,
+        "missing": 0,
+        "unknown": []
+      }
+    }
+  ],
+  "test": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 7.150405255262811,
+    "auc@3": 0.006783429312195267,
+    "auc@5": 0.06374737707691584,
+    "auc@10": 0.2914931528928627,
+    "auc@20": 0.5672426127129447,
+    "sr@1": 0.0,
+    "sr@2": 0.003115264797507788,
+    "sr@3": 0.04984423676012461,
+    "sr@5": 0.27102803738317754,
+    "sr@10": 0.7121495327102804,
+    "sr@20": 0.9171339563862928,
+    "auc@3_ci": [
+      0.005016872079606598,
+      0.008666935668553212
+    ],
+    "auc@5_ci": [
+      0.05740340788012389,
+      0.07044484788203272
+    ],
+    "auc@10_ci": [
+      0.278682450749518,
+      0.3045434544312928
+    ],
+    "auc@20_ci": [
+      0.5547794538975085,
+      0.579456814558042
+    ],
+    "sr@1_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@2_ci": [
+      0.0006230529595015577,
+      0.006230529595015576
+    ],
+    "sr@3_ci": [
+      0.03987538940809969,
+      0.060451713395638616
+    ],
+    "sr@5_ci": [
+      0.25045171339563865,
+      0.2947196261682243
+    ],
+    "sr@10_ci": [
+      0.6890654205607477,
+      0.7339563862928349
+    ],
+    "sr@20_ci": [
+      0.902803738317757,
+      0.9302336448598131
+    ]
+  },
+  "weights_sha256": "977570f05c747b570a92ff8baed515105bf70e23adde5ce539b91bd1788e593b",
+  "val_manifest_sha256": "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c"
+}

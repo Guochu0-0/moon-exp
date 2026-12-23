@@ -1,0 +1,215 @@
+{
+  "config": {
+    "model": {
+      "config": "configs/baselines/anymatch_roma__minmax.json",
+      "bn_mode": "eval",
+      "init": "",
+      "train_vgg": true,
+      "train_decoder": true,
+      "vgg_lr": 0.47,
+      "refine_lr": 0.47,
+      "vgg_dropout": 0.0,
+      "train_res": "560",
+      "lora_r": 0,
+      "lora_alpha": 16.0,
+      "lora_lr": 0.0001,
+      "lora_targets": "qkv",
+      "lora_dropout": 0.0,
+      "drop_path": 0.0,
+      "dino_unfreeze": 0,
+      "dino_ckpt": false,
+      "unc_head": false,
+      "sdpa": false,
+      "name": "roma"
+    },
+    "run": {
+      "seed": 0,
+      "val_seed": 72,
+      "match_seed": 0,
+      "steps": 14000,
+      "effective_batch": 4,
+      "save_every": 1000,
+      "retain_steps": [],
+      "validate_every": 1000,
+      "train_count": 6909,
+      "val_count": 980,
+      "workers": 0,
+      "ransac_px": 3.0,
+      "segment_seconds": 12600
+    },
+    "optim": {
+      "decay_steps": 24000,
+      "weight_decay": 0.01,
+      "scaler_start": 256.0,
+      "max_overflows": 8,
+      "warmup": 125,
+      "matcher_lr": 1e-05,
+      "lr": 1e-05
+    },
+    "method": {
+      "node_side": 32,
+      "intra_weight": 1.0,
+      "cross_weight": 0.5
+    }
+  },
+  "initial_weights_sha256": "386bcc2173737b5b9309a54ee7f0f7268045d73438be9946fa93bb5afe6b3f56",
+  "train_manifest_sha256": "dc0fe60dd79765d8b8d679d72fdf3c3a069629f45db0318af3dbc5624d0b3985",
+  "val_manifest_sha256": "14d35551214267f86201caad19afbe66a6abf4e910bd908a5b72fa60dc7e7c7c",
+  "step": 14000,
+  "stage": 2,
+  "stage_start": 0,
+  "history": [
+    {
+      "step": 0,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 50.9155748105779,
+      "epe_sar": 55.53317983077497,
+      "inlier_rate": 0.2907406122448977,
+      "inlier_coverage": 0.4852540220855139,
+      "affine_success": 1.0
+    },
+    {
+      "step": 1000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 25.96713786976678,
+      "epe_sar": 25.592851564592245,
+      "inlier_rate": 0.10666806122448984,
+      "inlier_coverage": 0.5284966578367899,
+      "affine_success": 1.0
+    },
+    {
+      "step": 2000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 20.962082544638186,
+      "epe_sar": 21.186479750944642,
+      "inlier_rate": 0.12403755102040805,
+      "inlier_coverage": 0.54528112351781,
+      "affine_success": 1.0
+    },
+    {
+      "step": 3000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 18.893042784807633,
+      "epe_sar": 18.818454435163616,
+      "inlier_rate": 0.13306663265306104,
+      "inlier_coverage": 0.5536237984168322,
+      "affine_success": 1.0
+    },
+    {
+      "step": 4000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 18.438665732072323,
+      "epe_sar": 17.64769725361649,
+      "inlier_rate": 0.1528772448979592,
+      "inlier_coverage": 0.5692885760926578,
+      "affine_success": 1.0
+    },
+    {
+      "step": 5000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 17.301455256160423,
+      "epe_sar": 17.442793049860974,
+      "inlier_rate": 0.1611502040816328,
+      "inlier_coverage": 0.5636080600119371,
+      "affine_success": 1.0
+    },
+    {
+      "step": 6000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 16.531246833412016,
+      "epe_sar": 16.156522737473857,
+      "inlier_rate": 0.166087142857143,
+      "inlier_coverage": 0.5772316833918123,
+      "affine_success": 1.0
+    },
+    {
+      "step": 7000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 15.858213016694906,
+      "epe_sar": 15.229131216905555,
+      "inlier_rate": 0.18348918367346956,
+      "inlier_coverage": 0.5901343341013331,
+      "affine_success": 1.0
+    },
+    {
+      "step": 8000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 15.346853955424562,
+      "epe_sar": 14.630445329267152,
+      "inlier_rate": 0.18546102040816342,
+      "inlier_coverage": 0.589323414590592,
+      "affine_success": 1.0
+    },
+    {
+      "step": 9000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 15.116766974877338,
+      "epe_sar": 14.368071458291034,
+      "inlier_rate": 0.18402459183673459,
+      "inlier_coverage": 0.5826973497275331,
+      "affine_success": 1.0
+    },
+    {
+      "step": 10000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 15.22478063398478,
+      "epe_sar": 14.378567492961883,
+      "inlier_rate": 0.19643959183673468,
+      "inlier_coverage": 0.6003905850270127,
+      "affine_success": 1.0
+    },
+    {
+      "step": 11000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 14.792230210012319,
+      "epe_sar": 13.964743624171431,
+      "inlier_rate": 0.19948571428571424,
+      "inlier_coverage": 0.6076461324815983,
+      "affine_success": 1.0
+    },
+    {
+      "step": 12000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 13.992422389497563,
+      "epe_sar": 13.183422529454134,
+      "inlier_rate": 0.20859377551020375,
+      "inlier_coverage": 0.6116772657085919,
+      "affine_success": 1.0
+    },
+    {
+      "step": 13000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 14.505378082820348,
+      "epe_sar": 13.878211839101752,
+      "inlier_rate": 0.204265612244898,
+      "inlier_coverage": 0.6168391288428537,
+      "affine_success": 1.0
+    },
+    {
+      "step": 14000,
+      "stage": 2,
+      "pairs": 980,
+      "epe_opt": 13.974552257936828,
+      "epe_sar": 12.812086585589817,
+      "inlier_rate": 0.20956336734693878,
+      "inlier_coverage": 0.61812643101278,
+      "affine_success": 1.0
+    }
+  ],
+  "switches": [],
+  "overflow_retries": 7
+}

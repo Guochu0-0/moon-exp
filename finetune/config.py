@@ -64,6 +64,7 @@ RUN = {
     "eval_gpus": [],       # 非空时用这些卡并行评独立Val存档，全部完成后才选模/评Test（#267）
     "record_hashes": False, # 启动时记录权重、固定标签、续训存档的SHA256（#267）
     "sweep": "all",         # all：逐个评 Val 再按 select 评 Test；last：末次 Val；last_test：末次 Val 和 Test
+    "require_complete_sweep": False,  # Moon-v2：只在计划存档均有完整 Val 结果时做正式 Test
     "halt_above": {},       # 提前停（#221）：日志量 → 阈值；最近 halt_window 个记录的中位数超过阈值就停训
     "halt_below": {},       # 同上，中位数低于阈值就停
     "save_on_halt": False,  # 提前停时保存触发停训的权重
@@ -157,6 +158,9 @@ def expand(raw: dict) -> dict:
         raise ConfigError(f"[run] select 可选 {SELECT}，得到 {out['run']['select']!r}")
     if out["run"]["sweep"] not in SWEEP:
         raise ConfigError(f"[run] sweep 可选 {SWEEP}，得到 {out['run']['sweep']!r}")
+    if out["run"]["require_complete_sweep"] and (
+            out["run"]["select"] != "val_inlier_mean" or out["run"]["save_every"] <= 0):
+        raise ConfigError("[run] require_complete_sweep 要求 Moon-v2 选权重和周期存档")
     if out["run"]["rolling_checkpoint"] and out["run"]["sweep"] == "all":
         raise ConfigError("[run] rolling_checkpoint 要求末次评测（last / last_test）")
     if out["run"]["stop_at"] < 0 or out["run"]["stop_at"] > out["optim"]["steps"]:

@@ -12,6 +12,21 @@ from moonlib.data_version import manifest_sha256, prediction_sha256, sha256
 from workbench.__main__ import main as workbench
 
 
+def test_complete_sweep_rejects_missing_checkpoints_before_test(tmp_path, monkeypatch):
+    spec = importlib.util.spec_from_file_location(
+        "versioned_driver", Path(__file__).resolve().parents[1] / "scripts/finetune/run.py")
+    driver = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(driver)
+    job = object.__new__(driver.Job)
+    job.S = tmp_path
+    job.version = "v2"
+    job.cfg = {"run": {"require_complete_sweep": True, "save_every": 250}, "optim": {"steps": 500}}
+    (tmp_path / "exp.toml").write_text('data_version = "v2"\n')
+    monkeypatch.setattr(job, "sweep_val", lambda *_: [{"step": 250, "summary": {"inlier_mean": 0.4}}])
+    with pytest.raises(driver.EvaluationError, match="500"):
+        job.select_by_inlier_rate([], False)
+
+
 @pytest.mark.parametrize("version", ["v1", "v2"])
 def test_driver_routes_training_and_evaluation_and_selects_valid_checkpoint(tmp_path, monkeypatch, version):
     spec = importlib.util.spec_from_file_location(

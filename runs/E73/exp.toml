@@ -1,0 +1,16 @@
+id = "E73"
+title = "使用 CMRW 和 DCFlow 的一致性损失微调 RoMa"
+data_version = "v2"
+parent = "E72"
+date = "2026-12-26"
+
+[methods.anymatch]
+name = "未微调 AnyMatch-RoMa"
+
+[methods.cmrw]
+name = "AnyMatch-RoMa + CMRW"
+ref = "E73/anymatch"
+
+[methods.dcflow]
+name = "AnyMatch-RoMa + DCFlow"
+ref = "E73/anymatch"

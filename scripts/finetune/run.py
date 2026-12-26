@@ -334,6 +334,13 @@ class Job:
             raise EvaluationError(f"{self.S}/exp.toml 的数据版本与实验不符")
         candidates = self.sweep_val(ckpts, False)
         rated = [c for c in candidates if c.get("summary", {}).get("inlier_mean") is not None]
+        if self.cfg["run"]["require_complete_sweep"]:
+            every, last = self.cfg["run"]["save_every"], self.cfg["optim"]["steps"]
+            required = set(range(every, last + 1, every)) | {last}
+            missing = sorted(required - {c["step"] for c in rated})
+            if missing:
+                raise EvaluationError(f"计划存档缺少完整的 Moon-v2 Val 结果：{missing}；请查看 sweep.log")
+            rated = [c for c in rated if c["step"] in required]
         chosen = max(rated, key=lambda c: c["summary"]["inlier_mean"], default=None)
         step = chosen["step"] if chosen else None
         peak = {"data_version": self.version, "metric": INLIER_SELECTION, "step": step, "candidates": candidates,

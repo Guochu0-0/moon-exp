@@ -1,4 +1,4 @@
-base = "_common.toml"
+base = "_common"
 
 [consistency]
 method = "cmrw"

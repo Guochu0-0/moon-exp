@@ -352,6 +352,8 @@ def main(argv=None):
                     stats = D.mean_stats(rows)
                 rec = {"step": step, "pairs": pairs, "loss": loss_v, **stats, **upd,
                        "sec": round(time.time() - t0, 3)}
+                if optim.skipped:
+                    rec["update_skipped"] = True
                 if step == 1 and torch.cuda.is_available():
                     rec["mem_gb"] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
                 log.write(json.dumps(rec, ensure_ascii=False) + "\n")

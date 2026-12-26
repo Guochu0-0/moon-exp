@@ -1,10 +1,49 @@
+from pathlib import Path
+
+import numpy as np
+import pytest
 import torch
+
+from finetune import augment, config, data
 
 from finetune.parts.consistency import coarse_cycle, equivariance_loss, fine_cycle, normalized_transform
 from finetune.parts.pseudo import grid
 
 
 IDENTITY = torch.eye(2, 3).unsqueeze(0)
+
+
+@pytest.mark.parametrize("method", ("cmrw", "dcflow"))
+def test_experiment_config_loads_one_training_signal(method):
+    repo = Path(__file__).resolve().parents[1]
+    cfg = config.load(repo / "runs" / "E73" / "configs" / f"{method}.toml")
+    assert config.parts_of(cfg) == ["consistency"]
+    assert cfg["consistency"]["method"] == method
+    assert cfg["optim"]["batch"] == 4 and cfg["optim"]["steps"] == 8000
+
+
+def test_dataset_keeps_originals_and_applies_one_affine_before_resize(monkeypatch):
+    original = np.arange(64, dtype=np.float32).reshape(8, 8)
+    transform = np.array([[1, 0, 2], [0, 1, 0]], dtype=float)
+
+    class Images:
+        def pairs(self, split, labelled_only):
+            return ["R/p"]
+
+        def optical(self, split, pair):
+            return original
+
+        def sar(self, split, pair):
+            return original + 100
+
+    monkeypatch.setattr(data, "Data", lambda root: Images())
+    monkeypatch.setattr(data.inputs, "get", lambda *_: lambda image: image)
+    monkeypatch.setattr(augment, "sample_T", lambda rng, **kw: transform)
+    sample = data.PairSet(".", "train", lambda x: x[::2, ::2], affine_views=True)[0]
+    torch.testing.assert_close(sample["T"], torch.from_numpy(transform))
+    for i, image in enumerate((original, original + 100)):
+        torch.testing.assert_close(sample[f"image{i}"], torch.from_numpy(image[::2, ::2])[None])
+        torch.testing.assert_close(sample[f"image{i}_warped"], torch.from_numpy(augment.warp(image, transform)[::2, ::2])[None])
 
 
 def test_sparse_cycle_matches_dense_value_and_both_gradients():

@@ -3058,6 +3058,7 @@ def test_pairset_raw_sar_is_unperturbed():
     def make(raw):
         ds = PairSet.__new__(PairSet)
         ds.resize_hi, ds.raw_sar, ds.neg, ds.seed, ds.aug = None, raw, False, 0, ("geo",)
+        ds.affine_views = False
         ds.aug_kw = {"shift": 128.0, "rot": 20.0, "scale": 0.2, "disk": True}
         ds.src, ds.pairs = {"R/p": "train"}, ["R/p"]
         ds.data = types.SimpleNamespace(optical=lambda sp, q: opt, sar=lambda sp, q: sar)

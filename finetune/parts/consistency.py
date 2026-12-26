@@ -15,7 +15,7 @@ SCALES = (16, 8, 4, 2, 1)
 
 
 def fill(p):
-    pass
+    return p
 
 
 def check(cfg):

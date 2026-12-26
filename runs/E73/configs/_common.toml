@@ -22,7 +22,6 @@ save_zero = false
 select = "val_inlier_mean"
 sweep = "all"
 require_complete_sweep = true
-count_updates = true
 record_hashes = true
 workers = 0
 save_optim = true

@@ -5,6 +5,7 @@ import errno
 import importlib.util
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
@@ -37,10 +38,11 @@ def main():
             super().sh(cmd, str(stage / logname), gpu=gpu)
 
     job = WorkerJob(run, args.method, cfg, gpu)
-    official = job.S / "preds"
-    if not (job.S / "exp.toml").is_file():
-        raise FileNotFoundError(job.S / "exp.toml")
+    official_run = job.S
+    official = official_run / "preds"
     job.sw, job.S = stage, stage / "S"
+    job.S.mkdir(exist_ok=True)
+    shutil.copyfile(official_run / "exp.toml", job.S / "exp.toml")
     record = f"val_{args.worker}"
     launch.begin(run, record, [sys.executable, "-m", "runs.E73.code.parallel_val", *sys.argv[1:]],
                  entry="runs/E73/code/parallel_val.py", config_file=cfg_path.relative_to(driver.REPO).as_posix(),

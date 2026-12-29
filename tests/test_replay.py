@@ -87,6 +87,7 @@ ADDED = {
     "run.save_optim": (False, "#209 新增；false = ckpt 只存权重，即之前的做法"),
     "run.resume": ("", "#209 新增；空 = 从头训"),
     "run.sweep": ("all", "#209 新增；all = 逐个 ckpt 评 Val 再补评 Test，即之前驱动的做法"),
+    "run.require_complete_sweep": (False, "#344 新增；默认仍可从已成功验证的存档中选取"),
     "rloo.trace": (False, "#209 新增；只多记录，不影响训练"),
     "rloo.obs_every": (0, "#209 新增；只多记录，不影响训练"),
     "rloo.obs_n": (16, "#209 与 obs_every 同批新增；只在 obs_every > 0 时起作用"),

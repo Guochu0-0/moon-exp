@@ -41,7 +41,7 @@ PR_FIELDS = "number,state,headRefName,headRefOid,baseRefName,mergeCommit,title,c
 # 训练环境里要装 pytest（是否装、装在哪由用户定）；装好前可临时 PYTHONPATH 指向单独 pip --target 的目录。
 WB_PYTHON = "/opt/envs/wb/bin/python"
 TORCH_PYTHON = "/opt/envs/loftr/bin/python"
-TORCH_TESTS = ("tests/test_finetune.py", "tests/test_replay.py", "tests/test_py38.py")
+TORCH_TESTS = ("tests/test_finetune.py", "tests/test_replay.py", "tests/test_py38.py", "tests/test_roma_consistency.py")
 TEST_CMD = ("export CUDA_VISIBLE_DEVICES=; "
             f"timeout 3600 {WB_PYTHON} -m pytest -q -p no:cacheprovider tests "
             + " ".join(f"--ignore={t}" for t in TORCH_TESTS) + "; wb=$?; "

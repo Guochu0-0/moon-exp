@@ -1,0 +1,18 @@
+[
+ {
+  "start": "2026-12-29 06:46:51 +0800",
+  "end": "2026-12-29 07:57:22 +0800",
+  "status": "ok",
+  "commit": "b86e526db1cfa9af2e123a7a40b1b31936fea455",
+  "dirty": false,
+  "allow_dirty": false,
+  "host": "afb5eacb8165",
+  "cwd": "/remote-home/xufang/YGC/wt/moon-344",
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "cmd": [
+   "bash",
+   "runs/E73/code/baseline.sh"
+  ]
+ }
+]

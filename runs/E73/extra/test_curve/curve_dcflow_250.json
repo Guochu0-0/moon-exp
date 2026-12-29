@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "commit": "043d99e95ec783d2eff75e8ec97d00e164d653b6",
+    "dirty": false,
+    "host": "afb5eacb8165",
+    "written": "2026-12-29 19:53:31 +0800",
+    "data_version": "v2",
+    "split": "test",
+    "manifest_sha256": "d5aab7d63a1fd806049defe70d5b9b4b127aa5bf0922d8cc320b8375f373c17e",
+    "ransac_px": 3.0,
+    "config_sha256": "17ce546c4e4939f7cf3a9d5f459faa84eaa7eef0d2b0c99aa78b1aff6f7a57fb",
+    "weights_sha256": "c11217e303fb96ef6cee172f00c25c786bf89201c436795a508187ae9d9e0065",
+    "step": 250,
+    "prediction_sha256": "272d2096e7ceba43f697ea62a3dcb37f2f7bcce9093c014e951c383c1502892d",
+    "matches_sha256": "0d05ecdd26e7e3db8fd2c5d537796a864656f5706fbdf0c274896b3596d04242"
+  },
+  "test": {
+    "n": 1605,
+    "fail_rate": 0.0,
+    "median": 375.2702893598064,
+    "auc@3": 0.0,
+    "auc@5": 0.0,
+    "auc@10": 0.0,
+    "auc@20": 0.0,
+    "sr@1": 0.0,
+    "sr@2": 0.0,
+    "sr@3": 0.0,
+    "sr@5": 0.0,
+    "sr@10": 0.0,
+    "sr@20": 0.0,
+    "auc@3_ci": [
+      0.0,
+      0.0
+    ],
+    "auc@5_ci": [
+      0.0,
+      0.0
+    ],
+    "auc@10_ci": [
+      0.0,
+      0.0
+    ],
+    "auc@20_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@1_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@2_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@3_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@5_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@10_ci": [
+      0.0,
+      0.0
+    ],
+    "sr@20_ci": [
+      0.0,
+      0.0
+    ]
+  }
+}

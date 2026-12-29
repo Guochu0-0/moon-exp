@@ -17,8 +17,8 @@ def main():
     old = read(ROOT / "extra/summary.json")
     metrics = ["auc@3", "auc@5", "auc@10", "sr@3", "sr@5", "sr@10", "median"]
     rows = []
-    fig, axes = plt.subplots(3, 1, figsize=(10, 9), sharex=True, layout="constrained")
-    for method, color in zip(METHODS, ["#006497", "#c65316"]):
+    fig, grid = plt.subplots(3, 2, figsize=(12, 9), sharex=True, layout="constrained")
+    for method, color, axes in zip(METHODS, ["#006497", "#c65316"], grid.T):
         peak = read(ROOT / "sweep" / method / "peak.json")
         val = {0: old["anymatch"]["val_inlier_mean"]}
         val.update({r["step"]: r["summary"]["inlier_mean"] for r in peak["candidates"]})
@@ -37,15 +37,15 @@ def main():
         for ax, key in zip(axes[1:], ("auc@5", "sr@5")):
             ax.plot(steps, [100 * test[t][key] for t in steps], color=color, marker="o", ms=5)
             ax.scatter(chosen, test[chosen][key]*100, marker="*", s=180, color=color, zorder=4)
-    for ax, ylabel, baseline in zip(axes, ("Val inliers (%)", "Test AUC@5 (%)", "Test SR@5 (%)"),
-                                     (val[0], test[0]["auc@5"], test[0]["sr@5"])):
-        ax.axhline(100 * baseline, ls="--", color="0.45", lw=1, label="Pretrained")
-        ax.set_ylabel(ylabel)
-        ax.set_ylim(bottom=0)
-        ax.grid(alpha=.2)
-    axes[0].legend(ncol=3, loc="lower left")
-    axes[0].set_title("Moon-v2   /   Stars mark checkpoints selected by Val inlier ratio")
-    axes[-1].set_xlabel("Training step")
+        for ax, ylabel, baseline in zip(axes, ("Val inliers (%)", "Test AUC@5 (%)", "Test SR@5 (%)"),
+                                         (val[0], test[0]["auc@5"], test[0]["sr@5"])):
+            ax.axhline(100 * baseline, ls="--", color="0.45", lw=1)
+            ax.set_ylabel(ylabel)
+            ax.grid(alpha=.2)
+            ax.margins(y=.16)
+        axes[0].set_title(method.upper(), color=color, weight="bold")
+        axes[-1].set_xlabel("Training step")
+    fig.suptitle("Moon-v2    /    Dashed: pretrained    /    Star: Val selection    /    Independent y scales")
     fig.savefig(OUT / "curves.png", dpi=170)
     with (OUT / "metrics.csv").open("w", newline="") as f:
         writer = csv.writer(f)

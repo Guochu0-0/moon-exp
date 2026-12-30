@@ -165,7 +165,7 @@ def screened(loader, screens, device, log):
             t0 = None
 
 
-def main(argv=None):
+def main(argv=None, *, segment=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("config", help="runs/<id>/configs/<方法>.toml")
     ap.add_argument("--out", required=True)
@@ -260,6 +260,8 @@ def main(argv=None):
 
     def save(st, rolling=False):
         sync_check(st)
+        if segment is not None and not halted:
+            segment.save(st, final=st == total)
         if not main_:
             return
         sd = ema.state_dict() if ema else model.state_dict()
@@ -281,6 +283,12 @@ def main(argv=None):
     save_at = set(r["save_at"])
     halt, halted = Halt(r["halt_above"], r["halt_below"], r["halt_window"], verbose=main_), None
     step, t_start = 0, time.time()
+    if segment is not None:
+        if r["resume"] or ema or mon or o["accum"] != 1:
+            raise C.ConfigError("分段回调不能与 resume、模型 EMA、更新监控或梯度累积混用")
+        step = segment.start(cfg, rank, model, optim, loader, rng, terms, halt)
+        if not 0 <= step < total:
+            raise C.ConfigError("分段起点必须小于目标步")
     if r["resume"]:
         sd = torch.load(REPO / r["resume"], map_location="cpu")    # 绝对路径时 REPO / 不起作用
         if "train" not in sd:
@@ -304,7 +312,7 @@ def main(argv=None):
             if o_ is not None:
                 trw.obs(st, o_)
 
-    if not r["resume"]:
+    if not r["resume"] and not step:
         observe(0)
     screens = [t for _, t in terms if getattr(t, "screening", False)]     # 样本筛选（#245）
     scr_f = open(out / f"screen_r{rank}.jsonl", "a", buffering=1, encoding="utf-8") if screens else None

@@ -1,5 +1,6 @@
 """在 160 独占空闲的 0–3 卡分段跑 E74。python -m runs.E74.code.search probe|grid"""
 import json
+from copy import deepcopy
 import math
 import os
 from pathlib import Path
@@ -7,11 +8,13 @@ import subprocess
 import sys
 import time
 from contextlib import contextmanager
+from concurrent.futures import ThreadPoolExecutor
 from statistics import mean
 
 import torch
 
 from scripts.finetune.run import C, ENV, Job, PY, WB, launch, methods
+from moonlib.data_version import sha256
 
 R = Path("runs/E74").resolve()
 EXTRA = R / "extra"
@@ -25,19 +28,19 @@ def write(path, data):
     tmp.replace(path)
 
 
-def wait_idle():
+def wait_idle(devices=GPUS):
     start = time.monotonic()
     while True:
-        used = subprocess.check_output(["timeout", "15", "nvidia-smi", "-i", GPUS,
+        used = subprocess.check_output(["timeout", "15", "nvidia-smi", "-i", devices,
                                         "--query-gpu=memory.used", "--format=csv,noheader,nounits"], text=True)
-        if list(map(int, used.split())) == [0]*4:
+        if list(map(int, used.split())) == [0]*len(devices.split(",")):
             return time.monotonic() - start
         time.sleep(30)
 
 
 @contextmanager
 def phase(job, name, cmd, **info):
-    wait = wait_idle()
+    wait = wait_idle(str(job.gpu))
     cfg = job.cfg
     launch.begin(R, job.m, list(map(str, cmd)), entry="runs/E74/code/search.py", phase=name,
                  config_file=f"runs/E74/configs/{job.m}.toml", args=cfg,
@@ -100,15 +103,36 @@ def probe(job):
     (job.ck / "verified").touch()
 
 
+class TimedJob(Job):
+    def sh(self, cmd, logname, gpu=True):
+        wait = wait_idle(str(self.gpu)) if gpu else 0
+        started = time.monotonic()
+        try:
+            super().sh(cmd, logname, gpu)
+        finally:
+            row = dict(command=list(map(str, cmd)), gpu=self.gpu if gpu else None,
+                       wait_s=wait, elapsed_s=time.monotonic()-started)
+            with (self.ck / f"time_{self.gpu}.jsonl").open("a") as f:
+                print(json.dumps(row), file=f)
+
+
 def validate(job, begin, end):
+    cfg = deepcopy(job.cfg)
+    cfg["run"]["eval_gpus"] = list(range(4))
+    job = Job(R, job.m, cfg, GPUS)
     with phase(job, "val", sys.argv, begin_step=begin, stop_at=end):
         if not job.S.exists():
             job.sh([WB, "-m", "workbench", "--runs", job.sw, "new", "S", "--title",
                     f"E74/{job.m} ckpt sweep", "--data-version", "v2"], "sweep.log", gpu=False)
         steps = list(range(begin + 250, end+1, 250))
-        job.cfg["run"]["eval_gpus"] = list(range(4))
-        rows = job.sweep_val([job.ck / f"ckpt_{s}.pt" for s in steps], False)
-        job.cfg["run"]["eval_gpus"] = []
+        def worker(gpu):
+            worker_cfg = deepcopy(cfg)
+            worker_cfg["run"]["eval_gpus"] = []
+            worker_job = TimedJob(R, job.m, worker_cfg, gpu)
+            return worker_job.sweep_val([job.ck / f"ckpt_{s}.pt" for s in steps[gpu::4]], False)
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            rows = sorted((r for group in pool.map(worker, range(4)) for r in group), key=lambda r:r["step"])
         assert [r["step"] for r in rows] == steps
         for row in rows:
             summary = row["summary"]
@@ -132,6 +156,15 @@ def decide(curves, end, top, extra):
             for m, (p,g) in scores.items()}
 
 
+class Final(TimedJob):
+    def evaluate(self, split, st):
+        if split == "test":
+            frozen = json.loads((EXTRA / "frozen.json").read_text())[self.m]
+            if int(st) != frozen["step"] or sha256(self.ck / f"ckpt_{st}.pt") != frozen["sha256"]:
+                raise ValueError("Test 权重与冻结结果不符")
+        return super().evaluate(split, st)
+
+
 def grid(jobs):
     assert (R / "ckpt/_probe/verified").exists()
     curves = {m: {} for m in jobs}
@@ -142,8 +175,13 @@ def grid(jobs):
             job = jobs[m]
             if not (job.ck / f"done_{end}").exists():
                 train(job, begin, end, job.ck)
-            if (job.ck / "halt.json").exists():
-                halted[m] = json.loads((job.ck / "halt.json").read_text())
+            halt = job.ck / "halt.json"
+            reason = json.loads(halt.read_text()) if halt.exists() else None
+            if reason and begin < reason["step"] <= end:
+                halted[m] = reason
+                last = reason["step"] // 250 * 250
+                if last > begin and not (job.sw / f"val_{last}.json").exists():
+                    validate(job, begin, last)
                 continue
             path = job.sw / f"val_{end}.json"
             if not path.exists():
@@ -153,20 +191,28 @@ def grid(jobs):
         scores = decide(valid, end, top, extra)
         active = sorted(m for m in scores if scores[m]["reason"] != "out")
         write(EXTRA / f"round_{end}.json", dict(scores=scores, halted=halted, active=active, curves=curves))
-    frozen = {m: max(sorted(curves[m]), key=curves[m].get) for m in active}
+    frozen = {}
+    for m in active:
+        step = max(sorted(curves[m]), key=curves[m].get)
+        meta = jobs[m].S / "preds" / f"step{step}" / "val.meta.json"
+        frozen[m] = dict(step=step, sha256=json.loads(meta.read_text())["weights_sha256"])
     path = EXTRA / "frozen.json"
     if path.exists():
         assert json.loads(path.read_text()) == frozen
     else:
         write(path, frozen)
-    for m, step in frozen.items():
-        job = jobs[m]
+    for m, selected in frozen.items():
+        cfg = deepcopy(jobs[m].cfg)
+        cfg["run"]["require_complete_sweep"] = True
+        job = Final(R, m, cfg, 0)
         if (job.sw / "peak.json").exists():
+            assert json.loads((job.sw / "peak.json").read_text())["step"] == selected["step"]
             continue
         (job.ck / "train.done").touch()
-        cmd = [PY, "scripts/finetune/run.py", "runs/E74", "--method", m, "--eval-only"]
-        subprocess.run(cmd, env=dict(os.environ, GPU="0"), check=True)
-        assert json.loads((job.sw / "peak.json").read_text())["step"] == step
+        os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+        with phase(job, "test", sys.argv, frozen=selected):
+            job.run_evaluation()
+            assert json.loads((job.sw / "peak.json").read_text())["step"] == selected["step"]
 
 
 if __name__ == "__main__":

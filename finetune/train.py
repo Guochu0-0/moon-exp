@@ -286,7 +286,8 @@ def main(argv=None, *, segment=None):
     if segment is not None:
         if r["resume"] or ema or mon or o["accum"] != 1:
             raise C.ConfigError("分段回调不能与 resume、模型 EMA、更新监控或梯度累积混用")
-        step = segment.start(cfg, rank, model, optim, loader, rng, terms, halt)
+        step = segment.start(cfg=cfg, rank=rank, model=model, optim=optim, loader=loader,
+                             rng=rng, terms=terms, halt=halt)
         if not 0 <= step < total:
             raise C.ConfigError("分段起点必须小于目标步")
     if r["resume"]:

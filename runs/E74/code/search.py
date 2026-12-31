@@ -28,21 +28,30 @@ def write(path, data):
     tmp.replace(path)
 
 
+def idle_cards():
+    def query(kind, fields):
+        return subprocess.check_output(["timeout", "15", "nvidia-smi", f"--query-{kind}={fields}",
+                                        "--format=csv,noheader,nounits"], text=True).splitlines()
+
+    busy = set(query("compute-apps", "gpu_uuid"))
+    cards = [line.split(", ") for line in query("gpu", "index,uuid,memory.used")]
+    return {i for i, uuid, used in cards if uuid not in busy and int(used) < 100}
+
+
 def wait_idle(devices=GPUS):
     start = time.monotonic()
     while True:
-        used = subprocess.check_output(["timeout", "15", "nvidia-smi", "-i", devices,
-                                        "--query-gpu=memory.used", "--format=csv,noheader,nounits"], text=True)
-        if list(map(int, used.split())) == [0]*len(devices.split(",")):
+        if set(devices.split(",")) <= idle_cards():
             return time.monotonic() - start
         time.sleep(30)
 
 
 @contextmanager
-def phase(job, name, cmd, **info):
+def phase(job, name, cmd, record=None, **info):
+    record = record or job.m
     wait = wait_idle(str(job.gpu))
     cfg = job.cfg
-    launch.begin(R, job.m, list(map(str, cmd)), entry="runs/E74/code/search.py", phase=name,
+    launch.begin(R, record, list(map(str, cmd)), entry="runs/E74/code/search.py", phase=name,
                  config_file=f"runs/E74/configs/{job.m}.toml", args=cfg,
                  config=json.loads(Path(job.infer).read_text()), data_version="v2", wait_s=wait, **info)
     start = time.monotonic()
@@ -50,9 +59,9 @@ def phase(job, name, cmd, **info):
     try:
         yield
     except BaseException:
-        launch.end(R, job.m, "fail", elapsed_s=time.monotonic()-start)
+        launch.end(R, record, "fail", elapsed_s=time.monotonic()-start)
         raise
-    launch.end(R, job.m, "ok", elapsed_s=time.monotonic()-start)
+    launch.end(R, record, "ok", elapsed_s=time.monotonic()-start)
 
 
 def train(job, begin, end, out):

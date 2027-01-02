@@ -32,7 +32,7 @@ class Segment:
         return self.begin
 
     def save(self, step, final):
-        if not final and step != 12:
+        if not final and step != 12 and step not in (250, 1000, 3000, 6000):
             return
         path = self.path(step)
         tmp = path.with_suffix(".tmp")

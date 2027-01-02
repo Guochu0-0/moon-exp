@@ -137,7 +137,13 @@ def main():
         if not job.S.exists():
             job.sh([WB, "-m", "workbench", "--runs", job.sw, "new", "S", "--title",
                     f"E74/{m} ckpt sweep", "--data-version", "v2"], "sweep.log", gpu=False)
-        train(job, *map(int, args), job.ck)
+        begin, end = map(int, args)
+        for step in (250, 1000, 3000, 6000):
+            if begin < step < end and all((job.ck / f"state_{step}_{i}.pt").exists() for i in range(4)):
+                if not (job.ck / f"ready_{step}").exists():
+                    raise RuntimeError("恢复前先核对并归档该步之后的训练日志和评测产物")
+                begin = step
+        train(job, begin, end, job.ck)
 
 
 if __name__ == "__main__":
